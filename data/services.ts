@@ -4,6 +4,7 @@ import type { Service } from '@/types'
 export const services: Service[] = [
   {
     id: 'web-dev',
+    slug: 'web-development',
     icon: Globe,
     title: 'Web Development',
     shortDesc: 'High-performance websites built to convert.',
@@ -13,6 +14,7 @@ export const services: Service[] = [
   },
   {
     id: 'nextjs',
+    slug: 'nextjs-development',
     icon: Zap,
     title: 'Next.js Applications',
     shortDesc: 'Full-stack React apps with server-side power.',
@@ -22,6 +24,7 @@ export const services: Service[] = [
   },
   {
     id: 'ai',
+    slug: 'ai-automation',
     icon: Bot,
     title: 'AI Automation',
     shortDesc: 'Intelligent systems that work while you sleep.',
@@ -31,6 +34,7 @@ export const services: Service[] = [
   },
   {
     id: 'erp',
+    slug: 'erp-systems',
     icon: BarChart3,
     title: 'ERP Systems',
     shortDesc: 'End-to-end enterprise resource planning.',
@@ -40,6 +44,7 @@ export const services: Service[] = [
   },
   {
     id: 'crm',
+    slug: 'crm-solutions',
     icon: Users,
     title: 'CRM Solutions',
     shortDesc: 'Know your customers. Grow your revenue.',
@@ -49,6 +54,7 @@ export const services: Service[] = [
   },
   {
     id: 'saas',
+    slug: 'saas-development',
     icon: Cloud,
     title: 'SaaS Development',
     shortDesc: 'Scalable software-as-a-service products.',
@@ -58,6 +64,7 @@ export const services: Service[] = [
   },
   {
     id: 'api',
+    slug: 'api-integrations',
     icon: Plug,
     title: 'API Integrations',
     shortDesc: 'Connect everything. Automate anything.',
@@ -67,6 +74,7 @@ export const services: Service[] = [
   },
   {
     id: 'seo',
+    slug: 'seo-optimisation',
     icon: Search,
     title: 'SEO Optimisation',
     shortDesc: 'Rank higher. Get found. Grow organically.',

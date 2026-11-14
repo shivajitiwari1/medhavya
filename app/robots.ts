@@ -5,6 +5,6 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       { userAgent: '*', allow: '/', disallow: ['/api/'] },
     ],
-    sitemap: 'https://ssgrouptech.com/sitemap.xml',
+    sitemap: 'https://medhavya.com/sitemap.xml',
   }
 }

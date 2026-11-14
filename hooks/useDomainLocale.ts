@@ -8,9 +8,9 @@ export function useDomainLocale(): Locale {
 
   useEffect(() => {
     const hostname = window.location.hostname
-    // in.ssgrouptech.com → Indian pricing (₹)
-    // ssgrouptech.com (without "in." subdomain) → Global pricing ($)
-    if (hostname === 'ssgrouptech.com' || hostname === 'www.ssgrouptech.com') {
+    // in.medhavya.com → Indian pricing (₹)
+    // medhavya.com (without "in." subdomain) → Global pricing ($)
+    if (hostname === 'medhavya.com' || hostname === 'www.medhavya.com') {
       setLocale('GLOBAL')
     } else {
       setLocale('IN')

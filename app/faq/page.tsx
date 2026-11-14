@@ -3,13 +3,13 @@ import Link from 'next/link'
 import { faqs } from '@/data/faq'
 
 export const metadata: Metadata = {
-  title: 'FAQ | SSGroupTech — Frequently Asked Questions',
-  description: 'Answers to common questions about SSGroupTech services, timelines, payment terms, tech stack, and support.',
-  alternates: { canonical: 'https://ssgrouptech.com/faq' },
+  title: 'FAQ — Frequently Asked Questions',
+  description: 'Answers to common questions about Medhavya services, timelines, payment terms, tech stack, and support.',
+  alternates: { canonical: 'https://medhavya.com/faq' },
   openGraph: {
-    url: 'https://ssgrouptech.com/faq',
-    title: 'FAQ | SSGroupTech — Frequently Asked Questions',
-    description: 'Answers about SSGroupTech services, timelines, payment terms, revisions, and post-launch support.',
+    url: 'https://medhavya.com/faq',
+    title: 'FAQ | Medhavya — Frequently Asked Questions',
+    description: 'Answers about Medhavya services, timelines, payment terms, revisions, and post-launch support.',
   },
 }
 
@@ -27,8 +27,8 @@ const breadcrumb = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://ssgrouptech.com' },
-    { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://ssgrouptech.com/faq' },
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://medhavya.com' },
+    { '@type': 'ListItem', position: 2, name: 'FAQ', item: 'https://medhavya.com/faq' },
   ],
 }
 

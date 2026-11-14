@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy | SSGroupTech',
-  description: 'How SSGroupTech collects, uses, and protects your personal information.',
-  alternates: { canonical: 'https://ssgrouptech.com/privacy' },
+  title: 'Privacy Policy',
+  description: 'How Medhavya collects, uses, and protects your personal information.',
+  alternates: { canonical: 'https://medhavya.com/privacy' },
 }
 
 export default function PrivacyPage() {
@@ -56,12 +56,12 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">6. Your Rights</h2>
-            <p>You have the right to request access to, correction of, or deletion of any personal data we hold about you. To exercise these rights, email us at <a href="mailto:ssgrouptechindia@gmail.com" className="text-brand-orange hover:underline">ssgrouptechindia@gmail.com</a>.</p>
+            <p>You have the right to request access to, correction of, or deletion of any personal data we hold about you. To exercise these rights, email us at <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange hover:underline">shivajitiwari@medhavya.com</a>.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">7. Contact</h2>
-            <p>For any privacy-related questions, contact us at <a href="mailto:ssgrouptechindia@gmail.com" className="text-brand-orange hover:underline">ssgrouptechindia@gmail.com</a>.</p>
+            <p>For any privacy-related questions, contact us at <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange hover:underline">shivajitiwari@medhavya.com</a>.</p>
           </section>
         </div>
 

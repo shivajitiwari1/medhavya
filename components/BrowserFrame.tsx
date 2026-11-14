@@ -6,6 +6,7 @@ interface BrowserFrameProps {
   url: string
   category: string
   className?: string
+  priority?: boolean
 }
 
 const categoryLabel: Record<string, string> = {
@@ -16,31 +17,41 @@ const categoryLabel: Record<string, string> = {
 }
 
 const categoryColor: Record<string, string> = {
-  web: 'bg-blue-500',
-  erp: 'bg-orange-500',
-  ai: 'bg-purple-500',
-  saas: 'bg-teal-500',
+  web: 'bg-blue-500/90',
+  erp: 'bg-orange-500/90',
+  ai: 'bg-purple-500/90',
+  saas: 'bg-teal-500/90',
 }
 
-export default function BrowserFrame({ src, alt, url, category, className = '' }: BrowserFrameProps) {
+export default function BrowserFrame({
+  src,
+  alt,
+  url,
+  category,
+  className = '',
+  priority = false,
+}: BrowserFrameProps) {
   const domain = url.replace(/^https?:\/\//, '').replace(/\/.*$/, '')
 
   return (
-    <div className={`rounded-xl overflow-hidden border border-white/10 shadow-2xl ${className}`}>
+    <div
+      className={`overflow-hidden rounded-xl border border-white/10 bg-[#0a0f19] shadow-2xl ${className}`}
+    >
       {/* Browser chrome */}
-      <div className="bg-[#1a1f2e] px-3 py-2 flex items-center gap-2">
-        {/* Traffic lights */}
+      <div className="flex items-center gap-2 bg-[#141a27] px-3 py-2">
         <div className="flex items-center gap-1.5">
-          <span className="w-3 h-3 rounded-full bg-[#FF5F57]" />
-          <span className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-          <span className="w-3 h-3 rounded-full bg-[#28C840]" />
+          <span className="size-2.5 rounded-full bg-[#FF5F57]" />
+          <span className="size-2.5 rounded-full bg-[#FFBD2E]" />
+          <span className="size-2.5 rounded-full bg-[#28C840]" />
         </div>
-        {/* URL bar */}
-        <div className="flex-1 bg-[#0d1117] rounded-md px-3 py-1 flex items-center gap-2 mx-2">
-          <span className="text-[10px] text-[#6b7280] truncate">{domain}</span>
+        <div className="mx-2 flex flex-1 items-center justify-center rounded-md bg-[#0a0f19] px-3 py-1">
+          <span className="truncate text-[10px] text-[#8b98ad]">{domain}</span>
         </div>
-        {/* Category badge */}
-        <span className={`text-[10px] font-semibold text-white px-2 py-0.5 rounded-full shrink-0 ${categoryColor[category] ?? 'bg-gray-500'}`}>
+        <span
+          className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white ${
+            categoryColor[category] ?? 'bg-gray-500'
+          }`}
+        >
           {categoryLabel[category] ?? category}
         </span>
       </div>
@@ -51,8 +62,9 @@ export default function BrowserFrame({ src, alt, url, category, className = '' }
           src={src}
           alt={alt}
           fill
-          className="object-cover object-top group-hover:scale-105 transition-transform duration-500"
-          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          priority={priority}
+          className="object-cover object-top transition-transform duration-700 group-hover:scale-[1.035]"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
         />
       </div>
     </div>

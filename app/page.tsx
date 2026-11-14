@@ -12,19 +12,19 @@ import ContactCTA from '@/sections/home/ContactCTA'
 import { faqs } from '@/data/faq'
 
 export const metadata: Metadata = {
-  title: 'SSGroupTech | AI-Powered Software Development Company India',
+  title: 'Medhavya | AI-Powered Software Development Company India',
   description:
-    'SSGroupTech builds Next.js apps, ERP systems, AI automation, SaaS platforms & CRM solutions for startups and enterprises worldwide. India-based, global delivery.',
-  alternates: { canonical: 'https://ssgrouptech.com' },
+    'Medhavya builds Next.js apps, ERP systems, AI automation, SaaS platforms & CRM solutions for startups and enterprises worldwide. India-based, global delivery.',
+  alternates: { canonical: 'https://medhavya.com' },
   openGraph: {
-    url: 'https://ssgrouptech.com',
-    title: 'SSGroupTech | AI-Powered Software Development Company India',
+    url: 'https://medhavya.com',
+    title: 'Medhavya | AI-Powered Software Development Company India',
     description:
-      'SSGroupTech builds Next.js apps, ERP systems, AI automation, SaaS platforms & CRM solutions for startups and enterprises worldwide.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'SSGroupTech' }],
+      'Medhavya builds Next.js apps, ERP systems, AI automation, SaaS platforms & CRM solutions for startups and enterprises worldwide.',
+    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Medhavya' }],
   },
   twitter: {
-    title: 'SSGroupTech | AI-Powered Software Development Company India',
+    title: 'Medhavya | AI-Powered Software Development Company India',
     description: 'Next.js, ERP, AI automation, SaaS & CRM development. India-based, global delivery.',
   },
 }
@@ -32,11 +32,11 @@ export const metadata: Metadata = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: 'SSGroupTech',
-  url: 'https://ssgrouptech.com',
+  name: 'Medhavya',
+  url: 'https://medhavya.com',
   potentialAction: {
     '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: 'https://ssgrouptech.com/?q={search_term_string}' },
+    target: { '@type': 'EntryPoint', urlTemplate: 'https://medhavya.com/?q={search_term_string}' },
     'query-input': 'required name=search_term_string',
   },
 }

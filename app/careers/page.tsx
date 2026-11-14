@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Careers | Join SSGroupTech — Work on AI & Web Projects',
-  description: 'Join SSGroupTech. We are looking for talented developers, designers, and AI engineers to work on exciting software projects worldwide.',
-  alternates: { canonical: 'https://ssgrouptech.com/careers' },
+  title: 'Careers — Work on AI, ERP & Web Projects',
+  description: 'Join Medhavya. We are looking for talented developers, designers, and AI engineers to work on exciting software projects worldwide.',
+  alternates: { canonical: 'https://medhavya.com/careers' },
 }
 
 const openRoles = [
@@ -40,7 +40,7 @@ export default function CareersPage() {
             Build the Future <span className="text-gradient">With Us</span>
           </h1>
           <p className="text-[var(--text-muted)] text-lg leading-relaxed max-w-2xl">
-            SSGroupTech is a remote-first software agency working with clients across India, USA, UK, and UAE.
+            Medhavya is a remote-first software agency working with clients across India, USA, UK, and UAE.
             We build ERP systems, AI-powered tools, SaaS platforms, and high-performance web applications.
             If you love solving real business problems with clean code, we want to hear from you.
           </p>
@@ -71,7 +71,7 @@ export default function CareersPage() {
                   <span className="text-brand-orange text-sm font-medium">{role.type}</span>
                 </div>
                 <a
-                  href={`mailto:ssgrouptechindia@gmail.com?subject=Application: ${encodeURIComponent(role.title)}`}
+                  href={`mailto:shivajitiwari@medhavya.com?subject=Application: ${encodeURIComponent(role.title)}`}
                   className="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-deep text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors flex-shrink-0"
                 >
                   Apply Now
@@ -96,7 +96,7 @@ export default function CareersPage() {
             We&apos;re always open to talented people. Send us your CV and tell us how you&apos;d contribute.
           </p>
           <a
-            href="mailto:ssgrouptechindia@gmail.com?subject=General Application — SSGroupTech"
+            href="mailto:shivajitiwari@medhavya.com?subject=General Application — Medhavya"
             className="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-deep text-white font-semibold px-8 py-3 rounded-xl transition-colors"
           >
             Send Your CV

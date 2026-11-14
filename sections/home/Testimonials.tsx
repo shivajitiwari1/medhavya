@@ -1,93 +1,232 @@
 'use client'
-import { motion } from 'framer-motion'
-import { Star } from 'lucide-react'
+
+import { useCallback, useEffect, useState } from 'react'
 import Image from 'next/image'
+import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowLeft, ArrowRight, Quote, Star } from 'lucide-react'
+import SectionHeading from '@/components/SectionHeading'
 import { testimonials } from '@/data/testimonials'
-import { useInView } from '@/hooks/useInView'
+import { cn } from '@/lib/utils'
 
 export default function Testimonials() {
-  const { ref, isInView } = useInView()
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const total = testimonials.length
+  const active = testimonials[index]
+
+  const go = useCallback(
+    (direction: 1 | -1) => {
+      setIndex((current) => (current + direction + total) % total)
+    },
+    [total]
+  )
+
+  useEffect(() => {
+    if (paused) return
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % total)
+    }, 9000)
+    return () => window.clearInterval(timer)
+  }, [paused, total])
 
   return (
-    <section className="py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+    <section className="section" aria-labelledby="testimonials-heading">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="Client words"
+          title={
+            <>
+              Relationships built on
+              <br />
+              <span className="text-gradient">shipped work.</span>
+            </>
+          }
+          description="No stock quotes, no invented logos. These are long-term clients who trusted us with their platforms — and stayed."
+          action={
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Previous testimonial"
+                className="btn btn-ghost btn-sm size-10 !p-0"
+              >
+                <ArrowLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Next testimonial"
+                className="btn btn-ghost btn-sm size-10 !p-0"
+              >
+                <ArrowRight size={16} />
+              </button>
+            </div>
+          }
+        />
+
+        <div
+          className="grid gap-4 lg:grid-cols-[1.45fr_0.55fr]"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+          onKeyDown={(event) => {
+            if (event.key === 'ArrowLeft') go(-1)
+            if (event.key === 'ArrowRight') go(1)
+          }}
         >
-          <span className="text-[color:var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">
-            Testimonials
-          </span>
-          <h2 className="text-4xl lg:text-5xl font-display font-bold text-[var(--text-primary)] mt-3">
-            Clients Who <span className="text-gradient">Trust Us</span>
-          </h2>
-          <p className="text-[var(--text-muted)] mt-4 max-w-xl mx-auto">
-            Real feedback from real clients — long-term relationships built on consistent delivery.
-          </p>
-        </motion.div>
+          <div className="surface-strong relative flex min-h-[27rem] flex-col overflow-hidden p-7 sm:p-10 lg:min-h-[30rem] lg:p-12">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-brand-orange/10 blur-[90px]"
+            />
+            <Quote
+              aria-hidden="true"
+              className="relative size-9 rotate-180 text-brand-orange/45 sm:size-11"
+            />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {testimonials.map((t, i) => (
-            <motion.div
-              key={t.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.1 }}
-              className="glass rounded-2xl p-6 flex flex-col"
-            >
-              {/* Top row: stars + duration badge */}
-              <div className="flex items-center justify-between mb-4">
-                <div className="flex gap-1">
-                  {Array.from({ length: t.rating }).map((_, j) => (
-                    <Star key={j} size={13} className="fill-brand-orange text-brand-orange" />
-                  ))}
-                </div>
-                {t.duration && (
-                  <span className="text-[10px] font-semibold text-[color:var(--accent-orange)] bg-brand-orange/10 px-2 py-0.5 rounded-full">
-                    {t.duration}
-                  </span>
-                )}
-              </div>
-
-              {/* Quote */}
-              <p className="text-[var(--text-muted)] text-sm leading-relaxed mb-4 flex-1">
-                &ldquo;{t.quote}&rdquo;
-              </p>
-
-              {/* Project tag */}
-              {t.project && (
-                <span className="text-[10px] font-medium text-[var(--text-dim)] border border-[var(--border-glass)] px-2 py-0.5 rounded-full self-start mb-4">
-                  {t.project}
-                </span>
-              )}
-
-              {/* Author */}
-              <div className="flex items-center gap-3 pt-4 border-t border-[var(--border-glass)]">
-                {t.imageUrl ? (
-                  <Image
-                    src={t.imageUrl}
-                    alt={t.author}
-                    width={40}
-                    height={40}
-                    className="rounded-full object-cover flex-shrink-0"
-                  />
-                ) : (
-                  <div className="w-10 h-10 rounded-full bg-brand-orange/20 flex items-center justify-center flex-shrink-0">
-                    <span className="text-sm font-bold text-[color:var(--accent-orange)]">
-                      {t.author.split(' ').map(n => n[0]).join('').slice(0, 2)}
-                    </span>
+            <div className="relative flex-1" aria-live="polite">
+              <AnimatePresence mode="wait">
+                <motion.figure
+                  key={active.id}
+                  initial={{ opacity: 0, y: 14 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                  className="flex h-full flex-col"
+                >
+                  <div className="mt-5 flex items-center gap-1" aria-label={`${active.rating} out of 5 stars`}>
+                    {Array.from({ length: active.rating }).map((_, star) => (
+                      <Star key={star} size={14} className="fill-brand-orange text-brand-orange" />
+                    ))}
                   </div>
-                )}
-                <div>
-                  <div className="font-semibold text-[var(--text-primary)] text-sm">{t.author}</div>
-                  <div className="text-xs text-[var(--text-muted)]">{t.role}</div>
-                  <div className="text-xs text-[var(--text-dim)]">{t.company}</div>
-                </div>
+
+                  <blockquote className="mt-5 max-w-3xl font-display text-xl font-medium leading-[1.55] tracking-[-0.01em] text-[var(--text-primary)] sm:text-2xl sm:leading-[1.5]">
+                    &ldquo;{active.quote}&rdquo;
+                  </blockquote>
+
+                  <figcaption className="mt-auto flex flex-wrap items-center gap-4 pt-8">
+                    {active.imageUrl ? (
+                      <Image
+                        src={active.imageUrl}
+                        alt={active.author}
+                        width={52}
+                        height={52}
+                        className="size-13 rounded-full border border-[var(--border-glass)] object-cover"
+                      />
+                    ) : (
+                      <span className="flex size-13 items-center justify-center rounded-full bg-brand-orange/15 font-display text-lg font-bold text-[color:var(--accent-orange)]">
+                        {active.author
+                          .split(' ')
+                          .map((part) => part[0])
+                          .join('')
+                          .slice(0, 2)}
+                      </span>
+                    )}
+                    <div>
+                      <p className="text-sm font-semibold text-[var(--text-primary)]">{active.author}</p>
+                      <p className="text-xs text-[var(--text-muted)]">
+                        {active.role} · {active.company}
+                      </p>
+                    </div>
+                    <div className="ms-auto flex flex-wrap items-center gap-2">
+                      {active.project && <span className="chip">{active.project}</span>}
+                      {active.duration && (
+                        <span className="chip border-brand-orange/25 text-[color:var(--accent-orange)]">
+                          {active.duration}
+                        </span>
+                      )}
+                    </div>
+                  </figcaption>
+                </motion.figure>
+              </AnimatePresence>
+            </div>
+
+            <div className="relative mt-8 flex items-center justify-between gap-4 border-t border-[var(--border-glass)] pt-5">
+              <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-[var(--text-dim)]">
+                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+              </span>
+              <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose a testimonial">
+                {testimonials.map((testimonial, dotIndex) => (
+                  <button
+                    key={testimonial.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={dotIndex === index}
+                    aria-label={`Testimonial from ${testimonial.author}`}
+                    onClick={() => setIndex(dotIndex)}
+                    className={cn(
+                      'h-1.5 rounded-full transition-all duration-300',
+                      dotIndex === index
+                        ? 'w-8 bg-brand-orange'
+                        : 'w-2.5 bg-[var(--border-strong)] hover:bg-brand-orange/50'
+                    )}
+                  />
+                ))}
               </div>
-            </motion.div>
-          ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            {testimonials.map((testimonial, clientIndex) => {
+              const isActive = clientIndex === index
+              return (
+                <button
+                  key={testimonial.id}
+                  type="button"
+                  onClick={() => setIndex(clientIndex)}
+                  aria-pressed={isActive}
+                  className={cn(
+                    'group flex flex-1 items-center gap-3.5 rounded-2xl border p-3.5 text-left transition-all duration-300 sm:p-4',
+                    isActive
+                      ? 'border-brand-orange/35 bg-brand-orange/[0.07] shadow-[0_18px_40px_-30px_rgba(249,115,22,0.8)]'
+                      : 'border-[var(--border-glass)] bg-[var(--surface)] hover:border-brand-orange/20 hover:bg-[var(--surface-hover)]'
+                  )}
+                >
+                  {testimonial.imageUrl ? (
+                    <Image
+                      src={testimonial.imageUrl}
+                      alt=""
+                      width={44}
+                      height={44}
+                      className={cn(
+                        'size-11 rounded-full border object-cover transition-opacity',
+                        isActive ? 'border-brand-orange/40' : 'border-[var(--border-glass)] opacity-80'
+                      )}
+                    />
+                  ) : (
+                    <span className="flex size-11 items-center justify-center rounded-full bg-brand-orange/15 text-sm font-bold text-[color:var(--accent-orange)]">
+                      {testimonial.author[0]}
+                    </span>
+                  )}
+                  <span className="min-w-0 flex-1">
+                    <span
+                      className={cn(
+                        'block truncate text-sm font-semibold transition-colors',
+                        isActive
+                          ? 'text-[color:var(--accent-orange)]'
+                          : 'text-[var(--text-primary)] group-hover:text-[color:var(--accent-orange)]'
+                      )}
+                    >
+                      {testimonial.author}
+                    </span>
+                    <span className="mt-0.5 block truncate text-xs text-[var(--text-muted)]">
+                      {testimonial.role}
+                    </span>
+                  </span>
+                  <ArrowRight
+                    size={14}
+                    className={cn(
+                      'shrink-0 transition-all duration-300',
+                      isActive
+                        ? 'translate-x-0 text-[color:var(--accent-orange)] opacity-100'
+                        : '-translate-x-1 text-[var(--text-dim)] opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
+                    )}
+                  />
+                </button>
+              )
+            })}
+          </div>
         </div>
       </div>
     </section>

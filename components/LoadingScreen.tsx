@@ -7,14 +7,27 @@ export default function LoadingScreen() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return
-    if (!sessionStorage.getItem('ss-loaded')) {
-      setShow(true)
-      const t = setTimeout(() => {
-        setShow(false)
-        sessionStorage.setItem('ss-loaded', '1')
-      }, 1800)
-      return () => clearTimeout(t)
+
+    let seen = false
+    try {
+      seen = sessionStorage.getItem('medhavya-loaded') === '1'
+    } catch {
+      // Private browsing can block storage; show the intro only for this visit.
     }
+
+    if (seen) return
+
+    setShow(true)
+    const timer = window.setTimeout(() => {
+      setShow(false)
+      try {
+        sessionStorage.setItem('medhavya-loaded', '1')
+      } catch {
+        // Ignore storage failures.
+      }
+    }, 1100)
+
+    return () => window.clearTimeout(timer)
   }, [])
 
   return (
@@ -22,26 +35,27 @@ export default function LoadingScreen() {
       {show && (
         <motion.div
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.5, ease: 'easeOut' } }}
+          exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeOut' } }}
           className="fixed inset-0 z-[99999] flex flex-col items-center justify-center"
           style={{ backgroundColor: '#080C14' }}
+          aria-hidden="true"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.88 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="font-display font-bold text-4xl mb-8 tracking-tight"
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="mb-7 font-display text-4xl font-bold tracking-tight"
           >
-            <span className="text-gradient">SS</span>
-            <span className="text-white">Group</span>
+            <span className="text-gradient">Medh</span>
+            <span className="text-white">avya</span>
           </motion.div>
 
-          <div className="w-48 h-[3px] bg-white/10 rounded-full overflow-hidden">
+          <div className="h-[3px] w-44 overflow-hidden rounded-full bg-white/10">
             <motion.div
               initial={{ width: '0%' }}
               animate={{ width: '100%' }}
-              transition={{ duration: 1.5, ease: 'easeInOut' }}
-              className="h-full bg-brand-orange rounded-full"
+              transition={{ duration: 0.9, ease: 'easeInOut' }}
+              className="h-full rounded-full bg-brand-orange"
             />
           </div>
         </motion.div>

@@ -1,7 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const runtime = 'edge'
-export const alt = 'SSGroupTech — AI-Powered Software Development'
+export const alt = 'Medhavya — AI-Powered Software Development'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -51,8 +50,8 @@ export default async function OGImage() {
 
         {/* Logo */}
         <div style={{ display: 'flex', alignItems: 'center', marginBottom: 32 }}>
-          <span style={{ color: '#F97316', fontSize: 52, fontWeight: 800, letterSpacing: -1 }}>SS</span>
-          <span style={{ color: '#F8FAFC', fontSize: 52, fontWeight: 800, letterSpacing: -1 }}>GroupTech</span>
+          <span style={{ color: '#F97316', fontSize: 52, fontWeight: 800, letterSpacing: -1 }}>Medh</span>
+          <span style={{ color: '#F8FAFC', fontSize: 52, fontWeight: 800, letterSpacing: -1 }}>avya</span>
         </div>
 
         {/* Tagline */}
@@ -93,7 +92,7 @@ export default async function OGImage() {
             letterSpacing: 1,
           }}
         >
-          ssgrouptech.com
+          medhavya.com
         </div>
       </div>
     ),

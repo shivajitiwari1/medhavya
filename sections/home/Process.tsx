@@ -1,77 +1,90 @@
 'use client'
+
 import { motion } from 'framer-motion'
-import { useInView } from '@/hooks/useInView'
+import { ArrowRight } from 'lucide-react'
+import SectionHeading from '@/components/SectionHeading'
 
 const steps = [
   {
     number: '01',
-    title: 'Discovery',
-    desc: 'We learn your business, goals, and technical requirements inside out.',
+    title: 'Discover',
+    tag: 'Week 0–1',
+    desc: 'Workshops with the people who will use the product. We map the real workflow, constraints and success metrics.',
   },
   {
     number: '02',
-    title: 'Design',
-    desc: 'Wireframes, UI design, and architecture planning before a single line of code.',
+    title: 'Architect',
+    tag: 'Week 1–2',
+    desc: 'Data model, system boundaries, UX flows and a delivery plan you can actually hold us to.',
   },
   {
     number: '03',
-    title: 'Develop',
-    desc: 'Agile sprints with weekly demos so you see progress at every stage.',
+    title: 'Design',
+    tag: 'Week 2–3',
+    desc: 'High-fidelity interfaces and a clickable prototype. Approved before a line of production code is written.',
   },
   {
     number: '04',
-    title: 'Test',
-    desc: 'Rigorous QA across devices, browsers, and real user scenarios.',
+    title: 'Build',
+    tag: 'Week 3–10',
+    desc: 'Two-week sprints, weekly demos and a live staging link. You see progress instead of status reports.',
   },
   {
     number: '05',
     title: 'Launch',
-    desc: 'Seamless deployment with zero downtime and full handover documentation.',
+    tag: 'Launch week',
+    desc: 'QA across devices, data migration, cutover and monitoring. Then documentation and a clean handover.',
   },
 ]
 
 export default function Process() {
-  const { ref, isInView } = useInView()
-
   return (
-    <section className="py-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-[color:var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">
-            Our Process
-          </span>
-          <h2 className="text-4xl lg:text-5xl font-display font-bold text-[var(--text-primary)] mt-3">
-            How We <span className="text-gradient">Deliver Excellence</span>
-          </h2>
-        </motion.div>
+    <section id="process" className="section scroll-mt-24">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="How we work"
+          title={
+            <>
+              A process with
+              <br />
+              <span className="text-gradient">no black boxes.</span>
+            </>
+          }
+          description="Five clear stages, shared visibility and weekly proof of progress. You always know where the project stands — and what happens next."
+          action={
+            <div className="hidden items-center gap-2 rounded-full border border-[var(--border-glass)] px-4 py-2 text-xs text-[var(--text-muted)] sm:flex">
+              Typical build: 4–12 weeks
+              <ArrowRight size={13} className="text-[color:var(--accent-orange)]" />
+            </div>
+          }
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-8">
-          {steps.map((step, i) => (
+        <div className="relative grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4">
+          <div
+            className="pointer-events-none absolute left-0 right-0 top-[2.15rem] hidden h-px bg-gradient-to-r from-transparent via-brand-orange/30 to-transparent lg:block"
+            aria-hidden="true"
+          />
+          {steps.map((step, index) => (
             <motion.div
               key={step.number}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: i * 0.15 }}
-              className="text-center relative"
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-50px' }}
+              transition={{ delay: index * 0.07 }}
+              className="relative rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5 transition-colors hover:border-brand-orange/30 lg:border-0 lg:bg-transparent lg:p-0"
             >
-              <div className="w-14 h-14 mx-auto mb-4 rounded-full border-2 border-brand-orange flex items-center justify-center glow-orange">
-                <span className="font-display font-bold text-[color:var(--accent-orange)] text-sm">
+              <div className="flex items-center justify-between lg:block">
+                <span className="relative z-10 inline-flex size-[4.3rem] items-center justify-center rounded-full border border-brand-orange/30 bg-[var(--bg-primary)] font-display text-lg font-bold text-[color:var(--accent-orange)]">
                   {step.number}
                 </span>
+                <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[var(--text-dim)] lg:mt-4 lg:block">
+                  {step.tag}
+                </span>
               </div>
-              {i < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-7 left-[calc(50%+28px)] right-[calc(-50%+28px)] h-[2px] bg-gradient-to-r from-brand-orange/50 to-transparent" />
-              )}
-              <h3 className="font-display font-semibold text-[var(--text-primary)] mb-2">
+              <h3 className="mt-4 font-display text-lg font-semibold text-[var(--text-primary)] lg:mt-4">
                 {step.title}
               </h3>
-              <p className="text-sm text-[var(--text-muted)] leading-relaxed">{step.desc}</p>
+              <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">{step.desc}</p>
             </motion.div>
           ))}
         </div>

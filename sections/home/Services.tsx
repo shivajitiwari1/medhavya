@@ -1,53 +1,89 @@
 'use client'
+
+import Link from 'next/link'
 import { motion } from 'framer-motion'
+import { ArrowUpRight } from 'lucide-react'
 import { services } from '@/data/services'
-import { useInView } from '@/hooks/useInView'
+import SectionHeading from '@/components/SectionHeading'
 
 export default function ServicesSection() {
-  const { ref, isInView } = useInView()
-
   return (
-    <section className="py-24 bg-[var(--bg-secondary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <span className="text-[color:var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">
-            What We Do
-          </span>
-          <h2 className="text-4xl lg:text-5xl font-display font-bold text-[var(--text-primary)] mt-3 mb-4">
-            Services Built for <span className="text-gradient">Real Results</span>
-          </h2>
-          <p className="text-[var(--text-muted)] max-w-2xl mx-auto">
-            Every service we offer is engineered for performance, scalability, and business growth.
-          </p>
-        </motion.div>
+    <section className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
+      <div className="container-page">
+        <SectionHeading
+          eyebrow="What we do"
+          title={
+            <>
+              Services built for
+              <br />
+              <span className="text-gradient">real outcomes.</span>
+            </>
+          }
+          description="Eight focused capabilities, one senior team. We plug into your business and own the outcome — from first sketch to production scale."
+          action={
+            <Link href="/services" className="btn btn-ghost btn-sm">
+              All services <ArrowUpRight size={14} />
+            </Link>
+          }
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {services.map((service, i) => {
+        <div className="grid gap-4 lg:grid-cols-6">
+          {services.map((service, index) => {
             const Icon = service.icon
+            const featured = index < 2
+
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.08 }}
-                whileHover={{ y: -6 }}
-                className="glass rounded-2xl p-6 cursor-default transition-colors duration-300 group hover:border-brand-orange/40"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-60px' }}
+                transition={{ duration: 0.45, delay: (index % 3) * 0.06 }}
+                className={featured ? 'lg:col-span-3' : 'lg:col-span-2'}
               >
-                <div className="w-12 h-12 bg-brand-orange/10 rounded-xl flex items-center justify-center mb-4 group-hover:bg-brand-orange/20 transition-colors duration-200">
-                  <Icon size={22} className="text-brand-orange" />
-                </div>
-                <h3 className="font-display font-semibold text-[var(--text-primary)] mb-2">
-                  {service.title}
-                </h3>
-                <p className="text-sm text-[var(--text-muted)] leading-relaxed">
-                  {service.shortDesc}
-                </p>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="card-hover group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-6 sm:p-7"
+                >
+                  <div
+                    className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-orange/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    aria-hidden="true"
+                  />
+                  <div className="mb-6 flex items-start justify-between">
+                    <span className="icon-tile">
+                      <Icon size={20} />
+                    </span>
+                    <span className="font-mono text-[0.65rem] text-[var(--text-dim)]">
+                      0{index + 1}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-xl font-semibold tracking-tight text-[var(--text-primary)] transition-colors group-hover:text-[color:var(--accent-orange)]">
+                    {service.title}
+                  </h3>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
+                    {featured ? service.description : service.shortDesc}
+                  </p>
+
+                  {featured && (
+                    <ul className="mt-5 flex flex-wrap gap-2">
+                      {service.benefits.slice(0, 3).map((benefit) => (
+                        <li key={benefit} className="chip">
+                          {benefit}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="mt-auto flex items-center justify-between pt-6">
+                    <span className="link-arrow opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      Explore service
+                    </span>
+                    <span className="ml-auto inline-flex size-8 items-center justify-center rounded-full border border-[var(--border-glass)] text-[var(--text-muted)] transition-all duration-300 group-hover:border-brand-orange/40 group-hover:text-[color:var(--accent-orange)]">
+                      <ArrowUpRight size={14} />
+                    </span>
+                  </div>
+                </Link>
               </motion.div>
             )
           })}

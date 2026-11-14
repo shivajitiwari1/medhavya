@@ -1,147 +1,185 @@
 'use client'
-import { motion } from 'framer-motion'
+
 import Link from 'next/link'
-import { ArrowRight, MessageCircle } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { ArrowRight, ArrowUpRight, Play, Sparkles, TrendingUp } from 'lucide-react'
+import BrowserFrame from '@/components/BrowserFrame'
 
-const services = [
-  'Web Applications',
-  'AI Automation',
-  'ERP Systems',
-  'SaaS Platforms',
-  'API Integrations',
+const proof = [
+  { value: '50+', label: 'Products shipped' },
+  { value: '98%', label: 'Client retention' },
+  { value: '7+', label: 'Years building' },
+  { value: '4.9/5', label: 'Average rating' },
 ]
 
-const stats = [
-  { value: '50+', label: 'Projects Delivered' },
-  { value: '98%', label: 'Client Retention' },
-  { value: '5+', label: 'Years Experience' },
-]
+const clients = ['Oasis Group', 'SSB Group', 'Trumark Homes', 'Lifecor', 'Tensai', 'PropTech NCR']
 
 export default function Hero() {
-  const [serviceIndex, setServiceIndex] = useState(0)
-
-  useEffect(() => {
-    const t = setInterval(
-      () => setServiceIndex((i) => (i + 1) % services.length),
-      2500
-    )
-    return () => clearInterval(t)
-  }, [])
-
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-      {/* Animated orb background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{ opacity: [0.3, 0.6, 0.3] }}
-          transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-          className="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-orange/20 rounded-full blur-[120px]"
-        />
-        <motion.div
-          animate={{ opacity: [0.2, 0.5, 0.2] }}
-          transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-brand-navy/40 rounded-full blur-[120px]"
-        />
-        <motion.div
-          animate={{ opacity: [0.1, 0.3, 0.1] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut', delay: 2 }}
-          className="absolute top-1/2 left-1/2 w-64 h-64 bg-brand-glow/15 rounded-full blur-[100px]"
-        />
+    <section className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-40">
+      {/* Background */}
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <div className="absolute inset-0 grid-lines" />
+        <div className="absolute -left-40 top-24 size-[28rem] rounded-full bg-brand-orange/12 blur-[130px]" />
+        <div className="absolute -right-32 top-1/3 size-[32rem] rounded-full bg-[#1e3a5f]/35 blur-[140px]" />
+        <div className="absolute bottom-0 left-1/3 h-64 w-96 rounded-full bg-brand-orange/6 blur-[100px]" />
+        <div className="absolute inset-0 noise" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        {/* Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-        >
-          <span className="inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-sm font-medium text-[color:var(--accent-orange)] mb-8">
-            <span className="w-2 h-2 bg-brand-orange rounded-full animate-pulse" />
-            AI-First Software Agency
-          </span>
-        </motion.div>
+      <div className="container-page relative">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.04fr_0.96fr] lg:gap-12">
+          {/* Copy */}
+          <div>
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/20 bg-emerald-500/[0.07] px-3.5 py-1.5">
+              <span className="relative flex size-1.5">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
+              </span>
+              <span className="font-mono text-[0.66rem] font-medium uppercase tracking-[0.14em] text-emerald-400">
+                AI-first studio · 2 slots open
+              </span>
+            </div>
 
-        {/* Headline */}
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.1 }}
-          className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold text-[var(--text-primary)] leading-tight mb-4"
-        >
-          We Build Software That
-          <br />
-          <span className="text-gradient">Works While You Sleep</span>
-        </motion.h1>
+            <h1 className="heading-xl mt-6">
+              We build software
+              <br />
+              that works
+              <br />
+              <span className="text-gradient">while you sleep.</span>
+            </h1>
 
-        {/* Typewriter sub-line */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-xl text-[var(--text-muted)] mb-10 h-8 flex items-center justify-center gap-2"
-        >
-          <span>Specialising in</span>
-          <motion.span
-            key={serviceIndex}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3 }}
-            className="text-[color:var(--accent-orange)] font-semibold"
-          >
-            {services[serviceIndex]}
-          </motion.span>
-        </motion.div>
+            <p className="lead mt-7 max-w-xl">
+              Custom ERP, SaaS and AI automation for teams that have outgrown off-the-shelf
+              tools. Strategy, design and engineering under one roof — built to scale from
+              day one.
+            </p>
 
-        {/* CTAs */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
-        >
-          <Link
-            href="/contact"
-            className="flex items-center gap-2 bg-brand-orange hover:bg-brand-deep text-white font-semibold px-8 py-4 rounded-xl transition-all duration-200 hover:-translate-y-0.5"
-            style={{ boxShadow: '0 0 0 0 transparent' }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.boxShadow = '0 10px 40px rgba(249,115,22,0.35)'
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.boxShadow = '0 0 0 0 transparent'
-            }}
-          >
-            Start Your Project <ArrowRight size={18} />
-          </Link>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link href="/contact" className="btn btn-primary">
+                Start a project
+                <ArrowRight size={17} />
+              </Link>
+              <Link href="/portfolio" className="btn btn-ghost">
+                <Play size={14} className="text-[color:var(--accent-orange)]" />
+                See our work
+              </Link>
+            </div>
+
+            <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[var(--text-dim)]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1 rounded-full bg-brand-orange" />
+                Free 30-min discovery call
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1 rounded-full bg-brand-orange" />
+                Reply within 2 hours
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="size-1 rounded-full bg-brand-orange" />
+                No lock-in contracts
+              </span>
+            </p>
+          </div>
+
+          {/* Visual */}
+          <div className="relative mx-auto w-full max-w-[560px] lg:mx-0">
+            <div
+              className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brand-orange/20 via-transparent to-brand-orange/5 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative rounded-[1.6rem] border border-[var(--border-glass)] bg-[var(--bg-secondary)]/70 p-3 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-4">
+              <BrowserFrame
+                src="/images/projects/thumb-stockerp.jpeg"
+                alt="Stock Inventory ERP dashboard built by Medhavya"
+                url="https://ssberp.ssgrouptech.com"
+                category="erp"
+                priority
+              />
+
+              {/* Floating: project live */}
+              <div className="absolute -left-3 top-16 flex items-center gap-2 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-2 shadow-xl backdrop-blur-md sm:-left-5">
+                <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                  <Sparkles size={13} />
+                </span>
+                <span>
+                  <span className="block text-[0.62rem] uppercase tracking-wider text-[var(--text-dim)]">
+                    Live product
+                  </span>
+                  <span className="block text-[0.78rem] font-semibold text-[var(--text-primary)]">
+                    Stock ERP
+                  </span>
+                </span>
+              </div>
+
+              {/* Floating: metric */}
+              <div className="absolute -bottom-5 -right-2 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-4 py-3 shadow-2xl backdrop-blur-md sm:-right-5">
+                <div className="flex items-center gap-2 text-emerald-400">
+                  <TrendingUp size={14} />
+                  <span className="font-mono text-[0.62rem] uppercase tracking-wider">
+                    Ops efficiency
+                  </span>
+                </div>
+                <div className="mt-1 flex items-baseline gap-2">
+                  <span className="font-display text-2xl font-bold text-[var(--text-primary)]">
+                    +38%
+                  </span>
+                  <span className="text-[0.62rem] text-[var(--text-dim)]">after launch</span>
+                </div>
+                <div className="mt-2 flex h-7 items-end gap-1" aria-hidden="true">
+                  {[35, 48, 42, 62, 58, 76, 88, 94].map((height, index) => (
+                    <span
+                      key={index}
+                      className="w-1.5 rounded-t-sm bg-gradient-to-t from-brand-orange/30 to-brand-orange"
+                      style={{ height: `${height}%` }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Floating: stack chip */}
+              <div className="absolute -right-2 top-28 hidden items-center gap-2 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-1.5 text-[0.65rem] font-medium text-[var(--text-muted)] shadow-lg backdrop-blur-md sm:flex">
+                <span className="size-1.5 rounded-full bg-brand-orange" />
+                Next.js · PostgreSQL
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Proof stats */}
+        <div className="mt-16 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--border-glass)] sm:grid-cols-4 lg:mt-20">
+          {proof.map((item) => (
+            <div key={item.label} className="bg-[var(--bg-primary)]/60 px-5 py-5 backdrop-blur-sm sm:px-6">
+              <div className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-[1.7rem]">
+                {item.value}
+              </div>
+              <div className="mt-0.5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-[var(--text-dim)]">
+                {item.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Client strip */}
+        <div className="mt-10 flex flex-col items-center gap-4 border-t border-[var(--border-glass)] pt-8 sm:flex-row sm:justify-between">
+          <p className="font-mono text-[0.6rem] uppercase tracking-[0.18em] text-[var(--text-dim)]">
+            Trusted by teams at
+          </p>
+          <ul className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {clients.map((client) => (
+              <li
+                key={client}
+                className="font-display text-sm font-medium text-[var(--text-muted)] opacity-80 transition-opacity hover:opacity-100"
+              >
+                {client}
+              </li>
+            ))}
+          </ul>
           <Link
             href="/portfolio"
-            className="flex items-center gap-2 glass hover:border-brand-orange/30 text-[var(--text-primary)] font-semibold px-8 py-4 rounded-xl transition-all duration-200"
+            className="hidden items-center gap-1 text-xs font-medium text-[var(--text-muted)] transition-colors hover:text-[color:var(--accent-orange)] sm:inline-flex"
           >
-            View Our Work
+            All work <ArrowUpRight size={13} />
           </Link>
-        </motion.div>
-
-        {/* Floating stat chips */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.5 }}
-          className="flex flex-wrap items-center justify-center gap-4"
-        >
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              animate={{ y: [0, -8, 0] }}
-              transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: i * 0.6 }}
-              className="glass px-6 py-4 rounded-2xl text-center min-w-[120px]"
-            >
-              <div className="text-2xl font-display font-bold text-gradient">{stat.value}</div>
-              <div className="text-xs text-[var(--text-muted)] mt-0.5">{stat.label}</div>
-            </motion.div>
-          ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   )

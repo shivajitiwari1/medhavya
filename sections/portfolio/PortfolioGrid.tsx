@@ -1,23 +1,19 @@
 'use client'
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ExternalLink } from 'lucide-react'
+import { ExternalLink, Play } from 'lucide-react'
 import BrowserFrame from '@/components/BrowserFrame'
+import VideoModal from '@/components/VideoModal'
 import { projects } from '@/data/portfolio'
+import type { Project } from '@/types'
 import { cn } from '@/lib/utils'
 
 const filters = ['all', 'web', 'erp', 'ai', 'saas'] as const
 type Filter = (typeof filters)[number]
 
-const categoryColors: Record<string, string> = {
-  web: 'from-brand-navy/60 to-blue-900/20',
-  erp: 'from-brand-navy/60 to-brand-orange/15',
-  ai: 'from-purple-900/40 to-brand-orange/10',
-  saas: 'from-teal-900/40 to-brand-navy/40',
-}
-
 export default function PortfolioGrid() {
   const [active, setActive] = useState<Filter>('all')
+  const [playing, setPlaying] = useState<Project | null>(null)
 
   const filtered =
     active === 'all' ? projects : projects.filter((p) => p.category === active)
@@ -57,13 +53,27 @@ export default function PortfolioGrid() {
                 whileHover={{ y: -4 }}
                 className="glass rounded-2xl overflow-hidden group"
               >
-                {/* Browser frame thumbnail */}
-                <BrowserFrame
-                  src={project.imageUrl}
-                  alt={project.title}
-                  url={project.liveUrl ?? '#'}
-                  category={project.category}
-                />
+                {/* Browser frame thumbnail — click to play the walkthrough */}
+                <div className="relative">
+                  <BrowserFrame
+                    src={project.imageUrl}
+                    alt={project.title}
+                    url={project.liveUrl ?? '#'}
+                    category={project.category}
+                  />
+
+                  {project.videoUrl && (
+                    <button
+                      onClick={() => setPlaying(project)}
+                      aria-label={`Play ${project.title} video walkthrough`}
+                      className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 cursor-pointer"
+                    >
+                      <span className="flex items-center justify-center w-14 h-14 rounded-full bg-brand-orange text-white shadow-xl">
+                        <Play size={22} className="ml-0.5" fill="currentColor" />
+                      </span>
+                    </button>
+                  )}
+                </div>
 
                 {/* Content */}
                 <div className="p-5">
@@ -88,6 +98,16 @@ export default function PortfolioGrid() {
 
                   {/* Buttons */}
                   <div className="flex gap-2">
+                    {project.videoUrl && (
+                      <button
+                        onClick={() => setPlaying(project)}
+                        className="flex-1 flex items-center justify-center gap-1.5 text-xs py-2 glass rounded-lg font-medium text-[var(--text-primary)] hover:text-[color:var(--accent-orange)] transition-colors duration-200"
+                      >
+                        <Play size={12} fill="currentColor" />
+                        Watch Demo
+                      </button>
+                    )}
+
                     {project.liveUrl ? (
                       <a
                         href={project.liveUrl}
@@ -99,9 +119,11 @@ export default function PortfolioGrid() {
                         Live Preview
                       </a>
                     ) : (
-                      <span className="flex-1 text-center text-xs py-2 glass rounded-lg text-[var(--text-dim)]">
-                        Coming Soon
-                      </span>
+                      !project.videoUrl && (
+                        <span className="flex-1 text-center text-xs py-2 glass rounded-lg text-[var(--text-dim)]">
+                          Coming Soon
+                        </span>
+                      )
                     )}
                   </div>
                 </div>
@@ -110,6 +132,18 @@ export default function PortfolioGrid() {
           </AnimatePresence>
         </motion.div>
       </div>
+
+      <AnimatePresence>
+        {playing?.videoUrl && (
+          <VideoModal
+            key={playing.id}
+            title={playing.title}
+            videoUrl={playing.videoUrl}
+            liveUrl={playing.liveUrl}
+            onClose={() => setPlaying(null)}
+          />
+        )}
+      </AnimatePresence>
     </section>
   )
 }

@@ -2,6 +2,7 @@ import type { LucideIcon } from 'lucide-react'
 
 export interface Service {
   id: string
+  slug: string
   icon: LucideIcon
   title: string
   shortDesc: string
@@ -17,6 +18,7 @@ export interface Project {
   techStack: string[]
   category: 'web' | 'erp' | 'ai' | 'saas'
   imageUrl: string
+  videoUrl?: string
   liveUrl?: string
   githubUrl?: string
   featured?: boolean
