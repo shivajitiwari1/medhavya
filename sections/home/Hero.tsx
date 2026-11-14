@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Play, Sparkles, TrendingUp } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Play, Sparkles } from 'lucide-react'
 import BrowserFrame from '@/components/BrowserFrame'
 
 const proof = [
@@ -88,57 +88,57 @@ export default function Hero() {
             />
             <div className="relative rounded-[1.6rem] border border-[var(--border-glass)] bg-[var(--bg-secondary)]/70 p-3 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-4">
               <BrowserFrame
-                src="/images/projects/thumb-stockerp.jpeg"
-                alt="Stock Inventory ERP dashboard built by Medhavya"
-                url="https://ssberp.ssgrouptech.com"
-                category="erp"
+                src="/images/projects/thumb-oasis.jpeg"
+                alt="Oasis Group real estate website designed and built by Medhavya"
+                url="https://oasis-group-rosy.vercel.app"
+                category="web"
                 priority
               />
 
-              {/* Floating: project live */}
+              {/* Floating: featured project */}
               <div className="absolute -left-3 top-16 flex items-center gap-2 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-2 shadow-xl backdrop-blur-md sm:-left-5">
                 <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
                   <Sparkles size={13} />
                 </span>
                 <span>
                   <span className="block text-[0.62rem] uppercase tracking-wider text-[var(--text-dim)]">
-                    Live product
+                    Featured project
                   </span>
                   <span className="block text-[0.78rem] font-semibold text-[var(--text-primary)]">
-                    Stock ERP
+                    Oasis Group
                   </span>
                 </span>
               </div>
 
-              {/* Floating: metric */}
-              <div className="absolute -bottom-5 -right-2 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-4 py-3 shadow-2xl backdrop-blur-md sm:-right-5">
+              {/* Floating: live link */}
+              <a
+                href="https://oasis-group-rosy.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/live absolute -bottom-5 -right-2 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-4 py-3 shadow-2xl backdrop-blur-md transition-colors hover:border-brand-orange/40 sm:-right-5"
+              >
                 <div className="flex items-center gap-2 text-emerald-400">
-                  <TrendingUp size={14} />
+                  <span className="relative flex size-1.5">
+                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                    <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
+                  </span>
                   <span className="font-mono text-[0.62rem] uppercase tracking-wider">
-                    Ops efficiency
+                    Live website
                   </span>
                 </div>
-                <div className="mt-1 flex items-baseline gap-2">
-                  <span className="font-display text-2xl font-bold text-[var(--text-primary)]">
-                    +38%
-                  </span>
-                  <span className="text-[0.62rem] text-[var(--text-dim)]">after launch</span>
+                <div className="mt-1.5 flex items-center gap-2 text-[0.86rem] font-semibold text-[var(--text-primary)]">
+                  View the project
+                  <ArrowUpRight
+                    size={14}
+                    className="text-[color:var(--accent-orange)] transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5"
+                  />
                 </div>
-                <div className="mt-2 flex h-7 items-end gap-1" aria-hidden="true">
-                  {[35, 48, 42, 62, 58, 76, 88, 94].map((height, index) => (
-                    <span
-                      key={index}
-                      className="w-1.5 rounded-t-sm bg-gradient-to-t from-brand-orange/30 to-brand-orange"
-                      style={{ height: `${height}%` }}
-                    />
-                  ))}
-                </div>
-              </div>
+              </a>
 
               {/* Floating: stack chip */}
               <div className="absolute -right-2 top-28 hidden items-center gap-2 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-1.5 text-[0.65rem] font-medium text-[var(--text-muted)] shadow-lg backdrop-blur-md sm:flex">
                 <span className="size-1.5 rounded-full bg-brand-orange" />
-                Next.js · PostgreSQL
+                Next.js · Tailwind CSS
               </div>
             </div>
           </div>

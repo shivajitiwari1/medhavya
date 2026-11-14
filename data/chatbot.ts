@@ -28,9 +28,9 @@ export const chatKnowledge: ChatKnowledgeEntry[] = [
   },
   {
     id: 'about',
-    keywords: ['who are you', 'about medhavya', 'about you', 'company', 'founded', 'where are you', 'location', 'lucknow', 'india', 'team'],
+    keywords: ['who are you', 'about medhavya', 'about you', 'company', 'founded', 'where are you', 'location', 'noida', 'india', 'team'],
     answer:
-      'Medhavya is an AI-first software studio based in Lucknow, India, founded in 2019. We design and build production web apps, AI automation, ERPs, CRMs and SaaS products for clients in India, the US, UK, UAE and Australia. The team is deliberately small and senior — you work directly with the people building your product.',
+      'Medhavya is an AI-first software studio based in Noida, India, founded in 2019. We design and build production web apps, AI automation, ERPs, CRMs and SaaS products for clients in India, the US, UK, UAE and Australia. The team is deliberately small and senior — you work directly with the people building your product.',
     links: [
       { label: 'About Medhavya', href: '/about' },
       { label: 'Selected work', href: '/portfolio' },

@@ -137,7 +137,7 @@ export default function Footer() {
               <span className="block font-mono text-[0.6rem] uppercase tracking-wider text-[var(--text-dim)]">
                 Studio
               </span>
-              Lucknow, India · Remote worldwide
+              Noida, India · Remote worldwide
             </span>
           </div>
         </div>

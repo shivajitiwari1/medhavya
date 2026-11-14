@@ -259,7 +259,7 @@ export async function POST(request: NextRequest) {
           </p>
           <a href="https://wa.me/918595692452" style="display: inline-block; background: #22c55e; color: #ffffff; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-size: 13px; font-weight: 600;">Chat on WhatsApp</a>
           <p style="margin: 26px 0 0; padding-top: 16px; border-top: 1px solid #1e293b; color: #475569; font-size: 11px;">
-            Medhavya &middot; Lucknow, India &middot; <a href="https://medhavya.com" style="color: #f97316; text-decoration: none;">medhavya.com</a>
+            Medhavya &middot; Noida, India &middot; <a href="https://medhavya.com" style="color: #f97316; text-decoration: none;">medhavya.com</a>
           </p>
         </div>
       </div>

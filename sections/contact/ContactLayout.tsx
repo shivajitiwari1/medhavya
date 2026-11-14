@@ -315,7 +315,7 @@ export default function ContactLayout() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <MapPin size={13} className="text-[color:var(--accent-orange)]" />
-                Lucknow, India · remote worldwide
+                Noida, India · remote worldwide
               </span>
             </div>
 

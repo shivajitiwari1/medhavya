@@ -37,7 +37,7 @@ A custom ERP is designed around how YOUR business actually operates — not how 
 
 Generic software often has a 1-day lag in inventory updates. Custom ERP systems built on modern stacks (like Next.js + PostgreSQL) offer real-time dashboards showing stock levels, low-stock alerts, and supplier order status — all on your phone.
 
-**Indian SME example:** A hardware distributor in Lucknow reduced stock-out incidents by 60% after moving to a custom inventory module that auto-triggered purchase orders at threshold levels.
+**Indian SME example:** A hardware distributor in Noida reduced stock-out incidents by 60% after moving to a custom inventory module that auto-triggered purchase orders at threshold levels.
 
 ## Benefit 3: Integrated Financial Reporting
 
