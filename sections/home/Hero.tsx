@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Code2, Play, Sparkles } from 'lucide-react'
 import BrowserFrame from '@/components/BrowserFrame'
@@ -89,69 +88,32 @@ export default function Hero() {
             />
             <div className="relative rounded-[1.6rem] border border-[var(--border-glass)] bg-[var(--bg-secondary)]/70 p-3 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-4">
               <BrowserFrame
-                src="/images/projects/thumb-oasis.jpeg"
-                alt="Oasis Group real estate website designed and built by Medhavya"
-                url="https://oasis-group-rosy.vercel.app"
-                category="web"
+                src="/images/hero/hero-user.png"
+                alt="AI-powered website and software development by Medhavya"
+                url="https://medhavya.com"
+                category="ai"
                 priority
               />
 
-              {/* Floating: featured project */}
+              {/* Floating: capability badge */}
               <div className="absolute -left-3 top-16 flex items-center gap-2 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-2 shadow-xl backdrop-blur-md sm:-left-5">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <span className="flex size-7 items-center justify-center rounded-lg bg-brand-orange/10 text-[color:var(--accent-orange)]">
                   <Sparkles size={13} />
                 </span>
                 <span>
                   <span className="block text-[0.62rem] uppercase tracking-wider text-[var(--text-dim)]">
-                    Featured project
+                    What we build
                   </span>
                   <span className="block text-[0.78rem] font-semibold text-[var(--text-primary)]">
-                    Oasis Group
+                    AI · Web · ERP · SaaS
                   </span>
                 </span>
               </div>
 
-              {/* Floating: live link */}
-              <a
-                href="https://oasis-group-rosy.vercel.app"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/live absolute -bottom-5 -right-2 rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-4 py-3 shadow-2xl backdrop-blur-md transition-colors hover:border-brand-orange/40 sm:-right-5"
-              >
-                <div className="flex items-center gap-2 text-emerald-400">
-                  <span className="relative flex size-1.5">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
-                  </span>
-                  <span className="font-mono text-[0.62rem] uppercase tracking-wider">
-                    Live website
-                  </span>
-                </div>
-                <div className="mt-1.5 flex items-center gap-2 text-[0.86rem] font-semibold text-[var(--text-primary)]">
-                  View the project
-                  <ArrowUpRight
-                    size={14}
-                    className="text-[color:var(--accent-orange)] transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5"
-                  />
-                </div>
-              </a>
-
               {/* Floating: stack chip */}
               <div className="absolute -right-2 top-28 hidden items-center gap-2 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-1.5 text-[0.65rem] font-medium text-[var(--text-muted)] shadow-lg backdrop-blur-md sm:flex">
                 <span className="size-1.5 rounded-full bg-brand-orange" />
-                Next.js · Tailwind CSS
-              </div>
-
-              {/* Floating: user overlay */}
-              <div className="absolute -top-4 -right-3 z-20 w-28 overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-elevated)] shadow-2xl sm:-top-6 sm:-right-5 sm:w-36">
-                <Image
-                  src="/images/hero/hero-user.png"
-                  alt="Client using a website built by Medhavya"
-                  width={1774}
-                  height={887}
-                  className="h-auto w-full object-cover"
-                  priority
-                />
+                Next.js · TypeScript · AI
               </div>
             </div>
 
