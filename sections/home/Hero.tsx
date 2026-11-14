@@ -1,5 +1,6 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, ArrowUpRight, Code2, Play, Sparkles } from 'lucide-react'
 import BrowserFrame from '@/components/BrowserFrame'
@@ -139,6 +140,18 @@ export default function Hero() {
               <div className="absolute -right-2 top-28 hidden items-center gap-2 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-1.5 text-[0.65rem] font-medium text-[var(--text-muted)] shadow-lg backdrop-blur-md sm:flex">
                 <span className="size-1.5 rounded-full bg-brand-orange" />
                 Next.js · Tailwind CSS
+              </div>
+
+              {/* Floating: user overlay */}
+              <div className="absolute -top-4 -right-3 z-20 w-28 overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-elevated)] shadow-2xl sm:-top-6 sm:-right-5 sm:w-36">
+                <Image
+                  src="/images/hero/hero-user.png"
+                  alt="Client using a website built by Medhavya"
+                  width={1774}
+                  height={887}
+                  className="h-auto w-full object-cover"
+                  priority
+                />
               </div>
             </div>
 
