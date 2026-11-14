@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowRight, ArrowUpRight, Play, Sparkles } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Code2, Play, Sparkles } from 'lucide-react'
 import BrowserFrame from '@/components/BrowserFrame'
 
 const proof = [
@@ -139,6 +139,56 @@ export default function Hero() {
               <div className="absolute -right-2 top-28 hidden items-center gap-2 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-1.5 text-[0.65rem] font-medium text-[var(--text-muted)] shadow-lg backdrop-blur-md sm:flex">
                 <span className="size-1.5 rounded-full bg-brand-orange" />
                 Next.js · Tailwind CSS
+              </div>
+            </div>
+
+            {/* Capabilities: AI + full-stack */}
+            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--border-glass)] sm:grid-cols-2">
+              <div className="bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
+                <div className="flex items-center gap-2">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                    <Sparkles size={13} />
+                  </span>
+                  <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
+                    AI automation
+                  </span>
+                </div>
+                <p className="mt-2.5 text-[0.72rem] leading-relaxed text-[var(--text-muted)]">
+                  Agents, RAG and copilots wired into the product — not bolted on.
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {['OpenAI', 'LangChain', 'RAG'].map((tech) => (
+                    <span key={tech} className="chip">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
+                <div className="flex items-center gap-2">
+                  <span className="flex size-7 items-center justify-center rounded-lg bg-brand-orange/10 text-[color:var(--accent-orange)]">
+                    <Code2 size={13} />
+                  </span>
+                  <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
+                    Full-stack
+                  </span>
+                </div>
+                <p className="mt-2.5 text-[0.72rem] leading-relaxed text-[var(--text-muted)]">
+                  Typed, tested and deployed on modern infrastructure.
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-1.5">
+                  {['Next.js', 'React', 'TypeScript', 'Tailwind', 'Node.js', 'PostgreSQL', 'AWS', 'Vercel'].map(
+                    (tech) => (
+                      <span key={tech} className="chip">
+                        {tech}
+                      </span>
+                    )
+                  )}
+                </div>
+                <p className="mt-2 text-[0.58rem] leading-relaxed text-[var(--text-dim)]">
+                  Also Python · MongoDB · Prisma · Redis · Docker
+                </p>
               </div>
             </div>
           </div>
