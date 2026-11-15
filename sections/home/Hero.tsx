@@ -83,71 +83,75 @@ export default function Hero() {
           {/* Visual */}
           <div className="relative mx-auto w-full max-w-[560px] lg:mx-0">
             <div
-              className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-brand-orange/20 via-transparent to-brand-orange/5 blur-2xl"
+              className="absolute -inset-5 rounded-[2.2rem] bg-[radial-gradient(60%_60%_at_70%_20%,rgba(249,115,22,0.18),transparent_70%)] blur-2xl"
               aria-hidden="true"
             />
-            <div className="relative rounded-[1.6rem] border border-[var(--border-glass)] bg-[var(--bg-secondary)]/70 p-3 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-4">
+            <div className="relative rounded-[1.75rem] border border-[var(--border-glass)] bg-[var(--bg-secondary)]/70 p-2.5 shadow-[0_40px_90px_-40px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-3">
               <BrowserFrame
                 src="/images/hero/hero-user.png"
-                alt="AI-powered website and software development by Medhavya"
+                alt="Custom ERP, SaaS and AI automation designed and engineered by Medhavya"
                 url="https://medhavya.com"
                 category="ai"
+                badge="AI · ERP · SaaS"
+                badgeClassName="bg-brand-orange"
+                aspectRatio="2 / 1"
                 priority
               />
 
-              {/* Floating: capability badge */}
-              <div className="absolute -left-3 top-16 flex items-center gap-2 rounded-xl border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-2 shadow-xl backdrop-blur-md sm:-left-5">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-brand-orange/10 text-[color:var(--accent-orange)]">
-                  <Sparkles size={13} />
+              <div className="flex items-center justify-between gap-3 px-1 pb-0.5 pt-3">
+                <span className="font-mono text-[0.58rem] uppercase tracking-[0.16em] text-[var(--text-dim)]">
+                  What we build
                 </span>
-                <span>
-                  <span className="block text-[0.62rem] uppercase tracking-wider text-[var(--text-dim)]">
-                    What we build
-                  </span>
-                  <span className="block text-[0.78rem] font-semibold text-[var(--text-primary)]">
-                    AI · Web · ERP · SaaS
-                  </span>
-                </span>
-              </div>
-
-              {/* Floating: stack chip */}
-              <div className="absolute -right-2 top-28 hidden items-center gap-2 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)]/95 px-3 py-1.5 text-[0.65rem] font-medium text-[var(--text-muted)] shadow-lg backdrop-blur-md sm:flex">
-                <span className="size-1.5 rounded-full bg-brand-orange" />
-                Next.js · TypeScript · AI
+                <Link
+                  href="/services"
+                  className="inline-flex items-center gap-1 text-[0.72rem] font-medium text-[var(--text-muted)] transition-colors hover:text-[color:var(--accent-orange)]"
+                >
+                  All capabilities
+                  <ArrowUpRight size={12} />
+                </Link>
               </div>
             </div>
 
             {/* Capabilities: AI + full-stack */}
-            <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--border-glass)] sm:grid-cols-2">
-              <div className="bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
-                <div className="flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
-                    <Sparkles size={13} />
-                  </span>
-                  <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
-                    AI automation
-                  </span>
+            <div className="mt-8 grid gap-px overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--border-glass)] sm:grid-cols-2">
+              <div className="flex h-full flex-col bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                      <Sparkles size={13} />
+                    </span>
+                    <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
+                      AI automation
+                    </span>
+                  </div>
+                  <span className="font-mono text-[0.55rem] text-[var(--text-dim)]">01</span>
                 </div>
                 <p className="mt-2.5 text-[0.72rem] leading-relaxed text-[var(--text-muted)]">
                   Agents, RAG and copilots wired into the product — not bolted on.
                 </p>
                 <div className="mt-2.5 flex flex-wrap gap-1.5">
-                  {['OpenAI', 'LangChain', 'RAG'].map((tech) => (
+                  {['OpenAI', 'LangChain', 'RAG', 'Agents'].map((tech) => (
                     <span key={tech} className="chip">
                       {tech}
                     </span>
                   ))}
                 </div>
+                <p className="mt-auto pt-2.5 text-[0.58rem] leading-relaxed text-[var(--text-dim)]">
+                  Also Groq · Pinecone · pgvector
+                </p>
               </div>
 
-              <div className="bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
-                <div className="flex items-center gap-2">
-                  <span className="flex size-7 items-center justify-center rounded-lg bg-brand-orange/10 text-[color:var(--accent-orange)]">
-                    <Code2 size={13} />
-                  </span>
-                  <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
-                    Full-stack
-                  </span>
+              <div className="flex h-full flex-col bg-[var(--bg-secondary)]/80 p-4 backdrop-blur-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="flex size-7 items-center justify-center rounded-lg bg-brand-orange/10 text-[color:var(--accent-orange)]">
+                      <Code2 size={13} />
+                    </span>
+                    <span className="font-mono text-[0.6rem] font-semibold uppercase tracking-[0.14em] text-[var(--text-primary)]">
+                      Full-stack
+                    </span>
+                  </div>
+                  <span className="font-mono text-[0.55rem] text-[var(--text-dim)]">02</span>
                 </div>
                 <p className="mt-2.5 text-[0.72rem] leading-relaxed text-[var(--text-muted)]">
                   Typed, tested and deployed on modern infrastructure.
@@ -161,7 +165,7 @@ export default function Hero() {
                     )
                   )}
                 </div>
-                <p className="mt-2 text-[0.58rem] leading-relaxed text-[var(--text-dim)]">
+                <p className="mt-auto pt-2.5 text-[0.58rem] leading-relaxed text-[var(--text-dim)]">
                   Also Python · MongoDB · Prisma · Redis · Docker
                 </p>
               </div>

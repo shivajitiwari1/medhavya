@@ -7,6 +7,12 @@ interface BrowserFrameProps {
   category: string
   className?: string
   priority?: boolean
+  /** Override the badge label shown in the browser chrome. */
+  badge?: string
+  /** Override the badge colour classes (defaults to the category colour). */
+  badgeClassName?: string
+  /** CSS aspect-ratio for the screenshot area. Defaults to 16/9. */
+  aspectRatio?: string
 }
 
 const categoryLabel: Record<string, string> = {
@@ -30,6 +36,9 @@ export default function BrowserFrame({
   category,
   className = '',
   priority = false,
+  badge,
+  badgeClassName,
+  aspectRatio = '16 / 9',
 }: BrowserFrameProps) {
   const domain = url.replace(/^https?:\/\//, '').replace(/\/.*$/, '')
 
@@ -49,15 +58,15 @@ export default function BrowserFrame({
         </div>
         <span
           className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold text-white ${
-            categoryColor[category] ?? 'bg-gray-500'
+            badgeClassName ?? categoryColor[category] ?? 'bg-gray-500'
           }`}
         >
-          {categoryLabel[category] ?? category}
+          {badge ?? categoryLabel[category] ?? category}
         </span>
       </div>
 
       {/* Screenshot */}
-      <div className="relative overflow-hidden" style={{ aspectRatio: '16/9' }}>
+      <div className="relative overflow-hidden" style={{ aspectRatio }}>
         <Image
           src={src}
           alt={alt}
