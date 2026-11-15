@@ -64,7 +64,7 @@ function ProjectCard({
 
         <h3
           className={`mt-3 font-display font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[color:var(--accent-orange)] ${
-            featured ? 'text-xl sm:text-2xl' : 'text-base'
+            featured ? 'text-lg md:text-xl xl:text-2xl' : 'text-base'
           }`}
         >
           {project.title}
@@ -135,21 +135,16 @@ export default function PortfolioPreview() {
           }
         />
 
-        <div className="grid gap-4 lg:grid-cols-[1.22fr_1fr]">
-          {featured[0] && (
-            <ProjectCard project={featured[0]} featured onPlay={setPlaying} index={0} />
-          )}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            {featured.slice(1).map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                featured={false}
-                onPlay={setPlaying}
-                index={index + 1}
-              />
-            ))}
-          </div>
+        <div className="grid gap-4 md:grid-cols-3">
+          {featured.map((project, index) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              featured={index === 0}
+              onPlay={setPlaying}
+              index={index}
+            />
+          ))}
         </div>
       </div>
 
