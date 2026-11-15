@@ -130,7 +130,7 @@ export default function PortfolioPreview() {
           description="Every project below is live and used by real teams. Explore the walkthroughs to see the systems behind the screenshots."
           action={
             <Link href="/portfolio" className="btn btn-ghost btn-sm">
-              All 16 projects <ArrowUpRight size={14} />
+              All 18 projects <ArrowUpRight size={14} />
             </Link>
           }
         />

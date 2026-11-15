@@ -170,7 +170,6 @@ export const projects: Project[] = [
     liveUrl: 'https://tensai-five.vercel.app',
   },
   {
-    // Live demo deployment is offline — video walkthrough only.
     id: 'hearthstone',
     title: 'Hearthstone Builders',
     description:
@@ -179,5 +178,25 @@ export const projects: Project[] = [
     category: 'web',
     imageUrl: '/images/projects/thumb-realestate.jpeg',
     videoUrl: '/videos/04-hearthstone-builders.webm',
+  },
+  {
+    id: 'cuisinao',
+    title: 'Cuisinao — Global Recipe Platform',
+    description:
+      'Recipe discovery platform with 1,050+ authentic recipes across 244 cuisines, diet and meal filters, favourites, and a CMS-managed content pipeline.',
+    techStack: ['React', 'Node.js', 'GraphQL', 'MySQL'],
+    category: 'web',
+    imageUrl: '/images/projects/thumb-cuisinao.jpeg',
+    liveUrl: 'https://cuisinao.com',
+  },
+  {
+    id: 'petaparts',
+    title: 'PetaParts — B2B Truck Parts E-commerce',
+    description:
+      'B2B e-commerce store for truck collision and heavy-duty parts, with a custom Magento 2 theme, product filtering, and a multi-category checkout.',
+    techStack: ['Magento 2', 'PHP', 'MySQL', 'jQuery'],
+    category: 'web',
+    imageUrl: '/images/projects/thumb-petaparts.jpeg',
+    liveUrl: 'https://www.petaparts.com',
   },
 ]

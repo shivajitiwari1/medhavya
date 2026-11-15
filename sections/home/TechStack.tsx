@@ -19,8 +19,9 @@ function TechPill({ name, short, group }: { name: string; short: string; group: 
 }
 
 export default function TechStack() {
-  const firstRow = technologies.slice(0, 9)
-  const secondRow = technologies.slice(9)
+  const half = Math.ceil(technologies.length / 2)
+  const firstRow = technologies.slice(0, half)
+  const secondRow = technologies.slice(half)
 
   return (
     <section className="section overflow-hidden border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">

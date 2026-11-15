@@ -28,7 +28,7 @@ export const services: Service[] = [
     icon: Bot,
     title: 'AI Automation',
     shortDesc: 'Intelligent systems that work while you sleep.',
-    description: 'Custom AI integrations using OpenAI, LangChain, and automation pipelines that save thousands of hours.',
+    description: 'Custom AI integrations using OpenAI, LangGraph, LangChain and AWS Bedrock — automation pipelines that save thousands of hours.',
     benefits: ['OpenAI / LLM integration', 'Workflow automation', 'Chatbot & AI agents', 'Data extraction & processing'],
     category: 'ai',
   },

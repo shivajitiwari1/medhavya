@@ -146,9 +146,9 @@ export const chatKnowledge: ChatKnowledgeEntry[] = [
   },
   {
     id: 'nextjs',
-    keywords: ['next.js', 'nextjs', 'react', 'typescript', 'app router', 'server components', 'framework'],
+    keywords: ['next.js', 'nextjs', 'react', 'typescript', 'app router', 'server components', 'framework', 'nestjs', 'fastapi', 'graphql'],
     answer:
-      'Next.js 15 with TypeScript is our default for web products. It gives server rendering for SEO, fast page loads and a clean path to APIs. We also use PostgreSQL/Prisma, Node.js, Tailwind CSS and deploy to Vercel or AWS.',
+      'Next.js with TypeScript is our default for web products. It gives server rendering for SEO, fast page loads and a clean path to APIs. We also use NestJS, Python/FastAPI, PostgreSQL/Prisma, GraphQL and Tailwind CSS, and deploy to Vercel, AWS or Azure.',
     links: [
       { label: 'Next.js development', href: '/services/nextjs-development' },
       { label: 'See our stack', href: '/#tech' },
@@ -177,9 +177,9 @@ export const chatKnowledge: ChatKnowledgeEntry[] = [
   },
   {
     id: 'tech',
-    keywords: ['technology', 'tech stack', 'stack', 'tools', 'database', 'postgres', 'node', 'tailwind', 'hosting', 'aws', 'vercel'],
+    keywords: ['technology', 'tech stack', 'stack', 'tools', 'database', 'postgres', 'node', 'tailwind', 'hosting', 'aws', 'vercel', 'azure', 'langgraph', 'bedrock', 'fastapi', 'nestjs'],
     answer:
-      'Core stack: Next.js 15, React 19, TypeScript, Tailwind CSS, Node.js, PostgreSQL/Prisma, MongoDB when it fits, plus OpenAI and LangChain for AI. We deploy on Vercel or AWS and set up CI/CD, monitoring and SSL as part of delivery.',
+      'Core stack: Next.js, React, TypeScript, Tailwind CSS, Node.js/NestJS, Python/FastAPI, PostgreSQL/Prisma, MongoDB and GraphQL. For AI we use OpenAI, LangGraph, LangChain, RAG, MCP and AWS Bedrock. We deploy on Vercel, AWS or Azure with CI/CD, monitoring and SSL included.',
     links: [{ label: 'Technology we use', href: '/#tech' }],
   },
   {
@@ -224,7 +224,7 @@ export const chatKnowledge: ChatKnowledgeEntry[] = [
     id: 'portfolio',
     keywords: ['portfolio', 'projects', 'examples', 'case study', 'case studies', 'work', 'demos', 'previous clients'],
     answer:
-      'There are 16 live projects on the portfolio, including an electricity-bill portal for a 350-home community, a stock ERP, a school ERP, an AI trading platform and a life-insurance SaaS. Each card links to a live demo or walkthrough video.',
+      'There are 18 live projects on the portfolio, including an electricity-bill portal for a 350-home community, a stock ERP, a school ERP, an AI trading platform, a life-insurance SaaS, a global recipe platform and a B2B parts store. Each card links to a live demo or walkthrough video.',
     links: [
       { label: 'View portfolio', href: '/portfolio' },
       { label: 'Client testimonials', href: '/#testimonials' },

@@ -121,7 +121,7 @@ export const servicePages: ServicePage[] = [
       { step: '04', title: 'Testing & Tuning', desc: 'AI systems are tested on real data with human review. We fine-tune prompts and logic until accuracy meets your requirements.' },
       { step: '05', title: 'Deployment & Training', desc: 'We deploy, train your team, and monitor the system for the first 30 days to ensure reliability.' },
     ],
-    technologies: ['OpenAI GPT-4o', 'LangChain', 'Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'WhatsApp Business API', 'Gmail API', 'Zapier/n8n'],
+    technologies: ['OpenAI GPT-4o', 'LangGraph', 'LangChain', 'AWS Bedrock', 'RAG', 'MCP', 'Python', 'FastAPI', 'Next.js', 'PostgreSQL', 'WhatsApp Business API'],
     faqs: [
       { q: 'How accurate is AI document processing?', a: 'With proper training and validation, we achieve 95-98% accuracy on structured documents (invoices, purchase orders). We always include a human review step for exceptions.' },
       { q: 'Will AI replace our employees?', a: 'No — AI handles repetitive, low-value tasks so your team can focus on work that requires human judgment. It\'s an efficiency tool, not a replacement.' },

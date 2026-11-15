@@ -58,7 +58,7 @@ Always describe these as starting ranges, not final quotes. Final pricing depend
 Discover → Architect → Design → Build → Launch. Written scope, Figma approval before development, weekly demos, live staging link, QA, documentation and handover. Websites: 2–3 weeks. Web apps/CRMs: 4–8 weeks. ERPs: 4–12 weeks. SaaS MVPs: 12–16 weeks. Payments: 50% upfront, 50% on delivery; enterprise milestones. Support: 30 days Starter, 90 days Growth, up to 1 year Enterprise, then monthly retainers. Source code ownership stays with the client.
 
 ## Technology
-Next.js 15, React 19, TypeScript, Tailwind CSS, Node.js, PostgreSQL/Prisma, MongoDB when appropriate, OpenAI, LangChain, Stripe, Razorpay, WhatsApp Business API, Vercel and AWS.
+Next.js, React 19, TypeScript, Tailwind CSS, Node.js/NestJS, Python/FastAPI, PostgreSQL/Prisma, MongoDB, GraphQL, OpenAI, LangGraph, LangChain, RAG, MCP, AWS Bedrock, Stripe, Razorpay, WhatsApp Business API, Vercel, AWS and Azure.
 
 ## Selected work
 ${projectLines}
