@@ -20,7 +20,7 @@ export default function ServicesGrid() {
           action={
             <span className="chip">
               <span className="size-1.5 rounded-full bg-emerald-500" />
-              2 delivery slots open this quarter
+              Scoped in writing before work starts
             </span>
           }
         />

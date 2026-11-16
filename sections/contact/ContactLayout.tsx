@@ -215,8 +215,6 @@ export default function ContactLayout() {
   }
 
   const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '918595692452'
-  const calendlyUrl =
-    process.env.NEXT_PUBLIC_CALENDLY_URL ?? 'https://calendly.com/ssgroup'
 
   return (
     <section className="pb-24 pt-10 sm:pt-14">
@@ -336,15 +334,13 @@ export default function ContactLayout() {
                   <Icon size={15} />
                 </a>
               ))}
-              <a
-                href={calendlyUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/book-demo"
                 className="ms-auto inline-flex items-center gap-1.5 text-xs font-medium text-[color:var(--accent-orange)] hover:underline"
               >
                 <Calendar size={13} />
                 Book a call
-              </a>
+              </Link>
             </div>
           </div>
 
@@ -392,8 +388,9 @@ export default function ContactLayout() {
                         Message received{submittedName ? `, ${submittedName}` : ''}.
                       </h3>
                       <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-[var(--text-muted)]">
-                        A teammate will reply within <strong className="text-[var(--text-primary)]">two business hours</strong>.
-                        A copy of your brief is on its way to your inbox.
+                        A teammate will review your brief and reply within{' '}
+                        <strong className="text-[var(--text-primary)]">two business hours</strong>{' '}
+                        (Mon–Fri, 9:00–18:00 IST).
                       </p>
                       <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
                         <button

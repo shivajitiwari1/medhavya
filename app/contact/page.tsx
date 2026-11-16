@@ -3,20 +3,21 @@ import ContactHero from '@/sections/contact/ContactHero'
 import ContactLayout from '@/sections/contact/ContactLayout'
 
 export const metadata: Metadata = {
-  title: 'Contact Us — Get a Free Project Quote',
+  title: 'Contact Us — Book a Free Consultation',
   description:
-    'Contact Medhavya to start your project. Book a free 30-min discovery call, WhatsApp us on +91-8595692452, or send a message. Fast response guaranteed.',
+    'Contact Medhavya about business software, AI automation or a custom project. Book a free consultation, WhatsApp us on +91-8595692452, or send a message. We aim to reply within two business hours.',
   alternates: { canonical: 'https://medhavya.com/contact' },
   openGraph: {
     url: 'https://medhavya.com/contact',
-    title: 'Contact Medhavya | Get a Free Project Quote',
+    title: 'Contact Medhavya | Book a Free Consultation',
     description:
-      'Start your software project with Medhavya. Free discovery call, WhatsApp support & fast response guaranteed.',
+      'Discuss a product demo, AI automation workflow or custom business software with Medhavya.',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Contact Medhavya' }],
   },
   twitter: {
-    title: 'Contact Medhavya | Get a Free Project Quote',
-    description: 'Book a free discovery call or WhatsApp Medhavya to start your software project today.',
+    title: 'Contact Medhavya | Book a Free Consultation',
+    description:
+      'Book a free consultation or WhatsApp Medhavya about your business software requirements.',
   },
 }
 

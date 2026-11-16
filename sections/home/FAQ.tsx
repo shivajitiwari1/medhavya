@@ -23,8 +23,9 @@ export default function FAQ() {
               <span className="text-gradient">before the first call.</span>
             </h2>
             <p className="lead mt-4 max-w-md">
-              Straight answers on timelines, budgets, technology and support. If yours
-              isn&apos;t here, ask our assistant or send a two-line brief.
+              Straight answers on Medhavya, StockFlow, AI automation, custom software,
+              security and support. If yours isn&apos;t here, ask our assistant or book
+              a free consultation.
             </p>
 
             <div className="mt-7 space-y-3">
@@ -41,7 +42,7 @@ export default function FAQ() {
                     Ask Medha, our site assistant
                   </span>
                   <span className="mt-0.5 block text-xs text-[var(--text-muted)]">
-                    Instant answers on services, pricing and process
+                    Instant answers on products, automation, pricing and support
                   </span>
                 </span>
                 <span className="font-mono text-[0.6rem] uppercase tracking-[0.14em] text-[color:var(--accent-orange)]">
@@ -50,7 +51,7 @@ export default function FAQ() {
               </button>
 
               <Link
-                href="/contact"
+                href="/book-demo"
                 className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/25 hover:bg-[var(--surface-hover)]"
               >
                 <span className="icon-tile size-10 !rounded-lg">
@@ -58,10 +59,10 @@ export default function FAQ() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-semibold text-[var(--text-primary)]">
-                    Send a project brief
+                    Book a free consultation
                   </span>
                   <span className="mt-0.5 block text-xs text-[var(--text-muted)]">
-                    Replies within two business hours
+                    Tell us what you need. Replies within two business hours.
                   </span>
                 </span>
               </Link>
@@ -98,9 +99,9 @@ export default function FAQ() {
 
             <div className="mt-6 flex flex-col gap-3 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-5 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-sm text-[var(--text-muted)]">
-                Still weighing options? A 20-minute call usually settles it.
+                Still weighing options? A free 20-minute consultation usually settles it.
               </p>
-              <Link href="/contact" className="btn btn-primary btn-sm shrink-0">
+              <Link href="/book-demo" className="btn btn-primary btn-sm shrink-0">
                 Book a call
               </Link>
             </div>

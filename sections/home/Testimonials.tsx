@@ -41,7 +41,7 @@ export default function Testimonials() {
               <span className="text-gradient">shipped work.</span>
             </>
           }
-          description="No stock quotes, no invented logos. These are long-term clients who trusted us with their platforms — and stayed."
+          description="Genuine feedback from long-term clients across photography, residential construction and e-commerce. Industry and project context is shown where verified."
           action={
             <div className="flex items-center gap-2">
               <button
@@ -130,6 +130,7 @@ export default function Testimonials() {
                       </p>
                     </div>
                     <div className="ms-auto flex flex-wrap items-center gap-2">
+                      {active.industry && <span className="chip">{active.industry}</span>}
                       {active.project && <span className="chip">{active.project}</span>}
                       {active.duration && (
                         <span className="chip border-brand-orange/25 text-[color:var(--accent-orange)]">

@@ -1,55 +1,53 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { ArrowUpRight, Brain, CalendarCheck, Layers, LifeBuoy, Users } from 'lucide-react'
-import { useAnimatedCounter } from '@/hooks/useAnimatedCounter'
+import {
+  ArrowUpRight,
+  Briefcase,
+  Layers,
+  LifeBuoy,
+  ShieldCheck,
+  Sparkles,
+  Workflow,
+} from 'lucide-react'
 import SectionHeading from '@/components/SectionHeading'
 
-const stats = [
-  { target: 50, suffix: '+', label: 'Products shipped' },
-  { target: 30, suffix: '+', label: 'Long-term clients' },
-  { target: 7, suffix: '+', label: 'Years building' },
-  { target: 6, suffix: '', label: 'Countries served' },
-]
-
-const principles = [
+const strengths = [
   {
-    icon: Users,
-    title: 'Senior team, no handoffs',
-    desc: 'The people in your kickoff call are the people writing the code. No account managers relaying messages.',
+    icon: Sparkles,
+    title: 'Practical AI integration',
+    description:
+      'AI is added where it removes a real repetitive step — not because a page needs a chatbot. We define approved content, escalation and human review up front.',
   },
   {
-    icon: Brain,
-    title: 'AI-first, not AI-bolted',
-    desc: 'Automation and intelligence are designed into the architecture from day one — not added as a feature later.',
+    icon: Briefcase,
+    title: 'Business-focused software',
+    description:
+      'We start with your workflow, roles and decisions. The software follows the way the business operates instead of forcing the team into a generic template.',
   },
   {
-    icon: CalendarCheck,
-    title: 'Delivery you can see',
-    desc: 'Weekly demos, shared boards and transparent decisions. You always know what is shipping and why.',
+    icon: Layers,
+    title: 'Scalable SaaS architecture',
+    description:
+      'Product data, permissions and integrations are designed to grow beyond the first version. We avoid shortcuts that make the second branch or tenth user painful.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Secure application development',
+    description:
+      'Role-based access, server-side validation, protected secrets and controlled data flows are part of the build. We do not claim certifications we have not obtained.',
+  },
+  {
+    icon: Workflow,
+    title: 'Automation of repetitive tasks',
+    description:
+      'Enquiry follow-ups, stock alerts, document handoffs and reporting can run consistently, while people keep control of exceptions and commercial decisions.',
   },
   {
     icon: LifeBuoy,
-    title: 'Support after launch',
-    desc: 'Every build ships with documentation, monitoring and a real support window. We stay accountable.',
+    title: 'Ongoing support and improvements',
+    description:
+      'Launch is not the end of the relationship. Optional monthly support covers monitoring, maintenance and small improvements within a clear scope.',
   },
 ]
-
-function StatCounter({ target, suffix, label }: { target: number; suffix: string; label: string }) {
-  const { count, ref } = useAnimatedCounter(target)
-  return (
-    <div ref={ref} className="px-5 py-6 sm:px-7">
-      <div className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-        {count}
-        <span className="text-[color:var(--accent-orange)]">{suffix}</span>
-      </div>
-      <div className="mt-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[var(--text-dim)]">
-        {label}
-      </div>
-    </div>
-  )
-}
 
 export default function WhyUs() {
   return (
@@ -59,76 +57,48 @@ export default function WhyUs() {
           eyebrow="Why Medhavya"
           title={
             <>
-              A studio built for
+              Technology That Solves
               <br />
-              <span className="text-gradient">serious software.</span>
+              <span className="text-gradient">Real Business Problems.</span>
             </>
           }
-          description="We are small on purpose. That means senior attention, fewer layers, and a direct line between your business problem and the people solving it."
+          description="No invented statistics, awards or certification badges. The value is in the workflow, the implementation and the support after launch."
           action={
             <Link href="/about" className="btn btn-ghost btn-sm">
-              Meet the studio <ArrowUpRight size={14} />
+              About Medhavya <ArrowUpRight size={14} />
             </Link>
           }
         />
 
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--border-glass)] lg:grid-cols-4"
-        >
-          {stats.map((stat) => (
-            <div key={stat.label} className="bg-[var(--bg-secondary)]">
-              <StatCounter {...stat} />
-            </div>
+        <div className="grid gap-px overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--border-glass)] sm:grid-cols-2 lg:grid-cols-3">
+          {strengths.map(({ icon: Icon, title, description }) => (
+            <article key={title} className="group bg-[var(--bg-primary)] p-6 transition-colors hover:bg-[var(--surface)] sm:p-7">
+              <span className="icon-tile size-10 !rounded-lg">
+                <Icon size={17} />
+              </span>
+              <h3 className="mt-5 font-display text-base font-semibold text-[var(--text-primary)]">
+                {title}
+              </h3>
+              <p className="mt-2 text-[0.82rem] leading-relaxed text-[var(--text-muted)]">
+                {description}
+              </p>
+            </article>
           ))}
-        </motion.div>
+        </div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-          <div>
-            <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-brand-orange/10 text-[color:var(--accent-orange)]">
-              <Layers size={22} />
-            </div>
-            <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)] sm:text-3xl">
-              How working with us actually feels.
-            </h3>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
-              No bloated proposals. No disappearing developers. Just a focused team that
-              treats your product like its own — and tells you the truth about scope.
-            </p>
-            <Link href="/#process" className="link-arrow mt-6">
-              See our process <ArrowUpRight size={14} />
+        <div className="mt-6 grid gap-4 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5 sm:grid-cols-[1.2fr_0.8fr] sm:items-center sm:px-6">
+          <p className="text-sm leading-relaxed text-[var(--text-muted)]">
+            <span className="font-semibold text-[var(--text-primary)]">Honest by default.</span>{' '}
+            Products under development are marked coming soon. Automated workflows keep a
+            human handover. Quotes are written before work starts.
+          </p>
+          <div className="flex flex-wrap gap-3 sm:justify-end">
+            <Link href="/pricing" className="btn btn-ghost btn-sm">
+              See pricing approach
             </Link>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2">
-            {principles.map((principle, index) => {
-              const Icon = principle.icon
-              return (
-                <motion.div
-                  key={principle.title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ delay: index * 0.06 }}
-                  className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5 transition-colors hover:border-brand-orange/25"
-                >
-                  <div className="flex items-center justify-between">
-                    <Icon size={17} className="text-[color:var(--accent-orange)]" />
-                    <span className="font-mono text-[0.6rem] text-[var(--text-dim)]">
-                      0{index + 1}
-                    </span>
-                  </div>
-                  <h4 className="mt-4 text-sm font-semibold text-[var(--text-primary)]">
-                    {principle.title}
-                  </h4>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
-                    {principle.desc}
-                  </p>
-                </motion.div>
-              )
-            })}
+            <Link href="/contact" className="btn btn-primary btn-sm">
+              Talk to us
+            </Link>
           </div>
         </div>
       </div>

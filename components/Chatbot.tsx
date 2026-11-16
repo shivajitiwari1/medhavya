@@ -31,12 +31,12 @@ const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    "Hi, I'm Medha — Medhavya's AI assistant. Ask me about services, pricing, timelines or how we work. For a scoped quote, I'll point you to the right next step.",
+    "Hi, I'm Medha — Medhavya's AI assistant. Ask me about our products, AI automation, published pricing or the demo process. For a scoped recommendation, I'll point you to the right next step.",
   followUps: [
-    'What do you build?',
-    'How much does a website cost?',
-    'How long does an ERP take?',
-    'Can you work with US clients?',
+    'What products do you offer?',
+    'How much does StockFlow cost?',
+    'What can you automate?',
+    'Can I use Document AI today?',
   ],
 }
 
@@ -522,7 +522,7 @@ export default function Chatbot() {
                   }}
                   rows={1}
                   maxLength={600}
-                  placeholder="Ask about services, pricing, timelines..."
+                  placeholder="Ask about products, automation, pricing..."
                   aria-label="Message Medha"
                   className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-1.5 py-1.5 text-[0.8rem] leading-relaxed text-[var(--text-primary)] outline-none placeholder:text-[var(--text-dim)]"
                 />

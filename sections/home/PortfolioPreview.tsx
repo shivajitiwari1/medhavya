@@ -1,164 +1,190 @@
-'use client'
-
-import { useState } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowUpRight, ExternalLink, Play } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Check, ExternalLink, Sparkles } from 'lucide-react'
 import BrowserFrame from '@/components/BrowserFrame'
-import VideoModal from '@/components/VideoModal'
 import SectionHeading from '@/components/SectionHeading'
+import { products } from '@/data/products'
 import { projects } from '@/data/portfolio'
-import type { Project } from '@/types'
+import { demoHref } from '@/lib/site'
+import { cn } from '@/lib/utils'
 
-function ProjectCard({
-  project,
-  featured,
-  onPlay,
-  index,
-}: {
-  project: Project
-  featured: boolean
-  onPlay: (project: Project) => void
-  index: number
-}) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-3 transition-colors hover:border-brand-orange/30"
-    >
-      <div className="relative">
-        <BrowserFrame
-          src={project.imageUrl}
-          alt={`${project.title} — project preview`}
-          url={project.liveUrl ?? '#'}
-          category={project.category}
-          priority={featured}
-        />
-        {project.videoUrl && (
-          <button
-            type="button"
-            onClick={() => onPlay(project)}
-            aria-label={`Play ${project.title} walkthrough`}
-            className="absolute inset-0 flex items-center justify-center rounded-xl bg-black/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100 focus-visible:opacity-100"
-          >
-            <span className="flex size-14 items-center justify-center rounded-full bg-brand-orange text-white shadow-xl">
-              <Play size={20} fill="currentColor" className="ml-0.5" />
-            </span>
-          </button>
-        )}
-      </div>
+const clientProjectIds = ['oasis-venetia', 'stock-erp', 'trading-platform']
 
-      <div className={featured ? 'flex flex-1 flex-col p-4 sm:p-5' : 'flex flex-1 flex-col p-3 sm:p-4'}>
-        <div className="flex items-center justify-between gap-3">
-          <span className="chip">{project.category === 'ai' ? 'FinTech / AI' : project.category.toUpperCase()}</span>
-          {project.liveUrl && (
-            <span className="inline-flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-wider text-emerald-500">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-              Live
-            </span>
-          )}
-        </div>
-
-        <h3
-          className={`mt-3 font-display font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[color:var(--accent-orange)] ${
-            featured ? 'text-lg md:text-xl xl:text-2xl' : 'text-base'
-          }`}
-        >
-          {project.title}
-        </h3>
-        <p
-          className={`mt-2 text-[var(--text-muted)] ${
-            featured ? 'max-w-lg text-sm leading-relaxed' : 'line-clamp-2 text-xs leading-relaxed'
-          }`}
-        >
-          {project.description}
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-1.5">
-          {project.techStack.slice(0, featured ? 4 : 3).map((tech) => (
-            <span key={tech} className="chip">
-              {tech}
-            </span>
-          ))}
-        </div>
-
-        <div className="mt-auto flex items-center gap-2 pt-5">
-          {project.videoUrl && (
-            <button
-              type="button"
-              onClick={() => onPlay(project)}
-              className="btn btn-ghost btn-sm flex-1"
-            >
-              <Play size={12} fill="currentColor" /> Watch demo
-            </button>
-          )}
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary btn-sm flex-1"
-            >
-              Live site <ExternalLink size={12} />
-            </a>
-          )}
-        </div>
-      </div>
-    </motion.article>
-  )
+const productStyles = {
+  'early-access': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400',
+  service: 'border-sky-500/25 bg-sky-500/10 text-sky-300',
+  'coming-soon': 'border-orange-500/25 bg-orange-500/10 text-orange-300',
 }
 
 export default function PortfolioPreview() {
-  const [playing, setPlaying] = useState<Project | null>(null)
-  const featured = projects.filter((project) => project.featured).slice(0, 3)
+  const clientProjects = clientProjectIds
+    .map((id) => projects.find((project) => project.id === id))
+    .filter((project): project is NonNullable<typeof project> => Boolean(project))
 
   return (
-    <section className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
+    <section id="work" className="section scroll-mt-24">
       <div className="container-page">
         <SectionHeading
-          eyebrow="Selected work"
+          eyebrow="Products & client work"
           title={
             <>
-              Products in production,
+              Built by Medhavya.
               <br />
-              <span className="text-gradient">not just pixels.</span>
+              <span className="text-gradient">Clearly separated.</span>
             </>
           }
-          description="Every project below is live and used by real teams. Explore the walkthroughs to see the systems behind the screenshots."
+          description="Medhavya-owned products are listed separately from client projects. We do not present a client’s system as our own SaaS product."
           action={
             <Link href="/portfolio" className="btn btn-ghost btn-sm">
-              All 18 projects <ArrowUpRight size={14} />
+              View all client work <ArrowUpRight size={14} />
             </Link>
           }
         />
 
-        <div className="grid gap-4 md:grid-cols-3">
-          {featured.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              featured={index === 0}
-              onPlay={setPlaying}
-              index={index}
-            />
-          ))}
+        <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-10">
+          <div>
+            <div className="flex items-center justify-between border-b border-[var(--border-glass)] pb-3">
+              <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                A. Medhavya Products
+              </h3>
+              <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-[var(--text-dim)]">
+                Owned & operated
+              </span>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {products.map((product) => {
+                const Icon = product.icon
+                return (
+                  <article
+                    key={product.id}
+                    className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/30"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex items-start gap-3">
+                        <span className="icon-tile size-9 !rounded-lg">
+                          <Icon size={15} />
+                        </span>
+                        <div>
+                          <h4 className="font-display text-sm font-semibold text-[var(--text-primary)]">
+                            {product.name}
+                          </h4>
+                          <p className="mt-0.5 font-mono text-[0.52rem] uppercase tracking-[0.1em] text-[var(--text-dim)]">
+                            {product.category}
+                          </p>
+                        </div>
+                      </div>
+                      <span className={cn('shrink-0 rounded-full border px-2 py-0.5 text-[0.5rem] font-semibold uppercase tracking-[0.08em]', productStyles[product.availability])}>
+                        {product.availabilityLabel}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-[0.76rem] leading-relaxed text-[var(--text-muted)]">
+                      {product.description}
+                    </p>
+                    <div className="mt-3 flex items-center gap-3">
+                      <Link href={`/products/${product.slug}`} className="link-arrow !text-[0.7rem]">
+                        Product page <ArrowRight size={11} />
+                      </Link>
+                      {product.availability !== 'coming-soon' && (
+                        <Link
+                          href={demoHref(product.name)}
+                          className="text-[0.7rem] font-medium text-[var(--text-muted)] transition-colors hover:text-[color:var(--accent-orange)]"
+                        >
+                          Book a demo
+                        </Link>
+                      )}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-brand-orange/15 bg-brand-orange/[0.05] p-3.5">
+              <Sparkles size={14} className="mt-0.5 shrink-0 text-[color:var(--accent-orange)]" />
+              <p className="text-[0.7rem] leading-relaxed text-[var(--text-muted)]">
+                StockFlow is onboarding early-access businesses. Document AI is in
+                development. Demo requests are reviewed manually.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between border-b border-[var(--border-glass)] pb-3">
+              <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                B. Client Projects
+              </h3>
+              <span className="font-mono text-[0.58rem] uppercase tracking-[0.12em] text-[var(--text-dim)]">
+                Built for clients
+              </span>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {clientProjects.map((project, index) => (
+                <article
+                  key={project.id}
+                  className={cn(
+                    'group flex flex-col overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-2.5 transition-colors hover:border-brand-orange/30',
+                    index === 0 && 'sm:col-span-2'
+                  )}
+                >
+                  <BrowserFrame
+                    src={project.imageUrl}
+                    alt={`${project.title} — client project preview`}
+                    url={project.liveUrl ?? '#'}
+                    category={project.category}
+                    priority={index === 0}
+                    aspectRatio={index === 0 ? '2.1 / 1' : '16 / 10'}
+                  />
+                  <div className="flex flex-1 flex-col p-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="chip !text-[0.55rem]">Client project</span>
+                      {project.liveUrl && (
+                        <span className="inline-flex items-center gap-1 font-mono text-[0.5rem] uppercase tracking-wider text-emerald-500">
+                          <span className="size-1 rounded-full bg-emerald-500" />
+                          Live
+                        </span>
+                      )}
+                    </div>
+                    <h4 className="mt-2 font-display text-sm font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[color:var(--accent-orange)]">
+                      {project.title}
+                    </h4>
+                    <p className="mt-1.5 line-clamp-2 text-[0.7rem] leading-relaxed text-[var(--text-muted)]">
+                      {project.description}
+                    </p>
+                    <div className="mt-auto flex items-center justify-between gap-2 pt-3">
+                      <div className="flex flex-wrap gap-1">
+                        {project.techStack.slice(0, 2).map((tech) => (
+                          <span key={tech} className="chip !px-1.5 !py-0.5 !text-[0.5rem]">
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex shrink-0 items-center gap-1 text-[0.62rem] font-semibold text-[color:var(--accent-orange)]"
+                        >
+                          View live <ExternalLink size={9} />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div className="mt-4 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-3.5">
+              <p className="flex items-start gap-2 text-[0.7rem] leading-relaxed text-[var(--text-muted)]">
+                <Check size={12} className="mt-0.5 shrink-0 text-[color:var(--accent-orange)]" />
+                Client projects were built for their respective owners and are not
+                Medhavya-owned SaaS products. Links open the delivered systems where
+                publicly available.
+              </p>
+            </div>
+          </div>
         </div>
       </div>
-
-      <AnimatePresence>
-        {playing?.videoUrl && (
-          <VideoModal
-            key={playing.id}
-            title={playing.title}
-            videoUrl={playing.videoUrl}
-            liveUrl={playing.liveUrl}
-            onClose={() => setPlaying(null)}
-          />
-        )}
-      </AnimatePresence>
     </section>
   )
 }

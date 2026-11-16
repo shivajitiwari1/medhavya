@@ -4,9 +4,9 @@ import { useInView } from '@/hooks/useInView'
 
 const milestones = [
   { value: '2019', label: 'Founded' },
-  { value: '50+', label: 'Projects' },
-  { value: '30+', label: 'Clients' },
-  { value: '100%', label: 'Remote-Ready' },
+  { value: '03', label: 'Product lines' },
+  { value: '04', label: 'Automation services' },
+  { value: '06', label: 'Industry focus areas' },
 ]
 
 export default function AboutStory() {
@@ -33,13 +33,13 @@ export default function AboutStory() {
               <span className="text-gradient">For Business</span>
             </h1>
             <p className="text-[var(--text-muted)] leading-relaxed mb-4">
-              Medhavya was founded with one mission: make enterprise-grade software accessible to
-              every business — from corner-shop startups to multi-crore factories.
+              Medhavya was founded with one mission: make practical business software accessible
+              to every growing business — from small retail teams to established factories.
             </p>
             <p className="text-[var(--text-muted)] leading-relaxed mb-4">
               We got tired of watching great businesses struggle with clunky spreadsheets,
               disconnected systems, and agencies that overpromised and underdelivered. So we built
-              the agency we always wished existed.
+              the company we always wished existed.
             </p>
             <p className="text-[var(--text-muted)] leading-relaxed">
               Today, Medhavya powers businesses across manufacturing, retail, services, and

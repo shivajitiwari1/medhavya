@@ -1,13 +1,13 @@
 'use client'
 import { motion } from 'framer-motion'
-import { Lightbulb, Award, Timer, Handshake } from 'lucide-react'
+import { Lightbulb, BadgeCheck, Timer, Handshake } from 'lucide-react'
 import { useInView } from '@/hooks/useInView'
 
 const values = [
-  { icon: Lightbulb, title: 'Innovation', desc: 'We never stop exploring better ways to solve problems.' },
-  { icon: Award, title: 'Quality', desc: 'Good enough is never good enough. We ship excellence.' },
-  { icon: Timer, title: 'Speed', desc: "We move fast without breaking things. Or your trust." },
-  { icon: Handshake, title: 'Partnership', desc: 'Your success is the only metric we track.' },
+  { icon: Lightbulb, title: 'Practical innovation', desc: 'We look for the simplest change that removes real work, not novelty for its own sake.' },
+  { icon: BadgeCheck, title: 'Craft', desc: 'We scope, review and test before calling something done.' },
+  { icon: Timer, title: 'Momentum', desc: 'Short feedback loops, written decisions and no silent delays.' },
+  { icon: Handshake, title: 'Candour', desc: 'If a product or custom build is the wrong fit, we say so before work starts.' },
 ]
 
 export default function AboutValues() {

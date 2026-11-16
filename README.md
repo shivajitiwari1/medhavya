@@ -1,18 +1,21 @@
-# Medhavya — AI-first software studio
+# Medhavya — AI automation, SaaS products and business software
 
-Marketing site and project enquiry system for **[medhavya.com](https://medhavya.com)**.
-Built with Next.js 15 (App Router), React 19, TypeScript and Tailwind CSS v4.
+Marketing site and demo-request system for **[medhavya.com](https://medhavya.com)**.
+Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
 
 ## What is inside
 
-- **Marketing site** — home, services, per-service detail pages, portfolio, about, blog,
-  careers, FAQ, contact and legal pages.
-- **Project enquiry form** — validated server route that sends an owner notification and
-  a branded auto-reply over Hostinger SMTP.
-- **Medha chatbot** — a Groq-backed assistant grounded in the site's published services,
-  pricing, process and FAQ data, with a local keyword fallback when the API is unavailable.
+- **Marketing site** — home, products (StockFlow, AI Lead Assistant, Document AI), AI
+  automation services, industry solutions, pricing, custom software services, portfolio,
+  about, blog, documentation, FAQ, contact and legal pages.
+- **Demo request form** — validated lead route that stores enquiries, sends an owner
+  notification and a branded auto-reply over Hostinger SMTP, and supports optional webhook
+  delivery and UTM tracking.
+- **Medha chatbot** — a Groq-backed assistant grounded in the site's published products,
+  availability, pricing, process and FAQ data, with a local keyword fallback when the API
+  is unavailable.
 - **SEO** — metadata and Open Graph images per route, JSON-LD (Organization, Service,
-  FAQ, Article, Breadcrumb), sitemap, robots and an IndexNow endpoint.
+  Product, FAQ, Article, Breadcrumb), sitemap, robots and an IndexNow endpoint.
 - **Design system** — dark-first glassmorphism with an orange/navy palette, light-mode
   support, motion, accessible focus states and reduced-motion handling.
 
@@ -29,12 +32,12 @@ The site runs at <http://localhost:3000>.
 ## Environment variables
 
 Copy `.env.example` to `.env.local` and fill in the values. Only `SMTP_*` and
-`GROQ_API_KEY` are required for the contact form and live chatbot; everything else has a
+`GROQ_API_KEY` are needed for email delivery and the live chatbot; everything else has a
 sensible default.
 
 | Variable | Purpose |
 | --- | --- |
-| `CONTACT_EMAIL` | Inbox that receives project enquiries |
+| `CONTACT_EMAIL` | Inbox that receives enquiries |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | Outgoing mail server (Hostinger: `smtp.hostinger.com`, `465`, `true`) |
 | `SMTP_USER`, `SMTP_PASS` | Mailbox login. `SMTP_PASS` enables SMTP; without it Gmail fallback is used if configured |
 | `SMTP_FROM` | Optional From address (defaults to `SMTP_USER`) |
@@ -42,12 +45,15 @@ sensible default.
 | `GROQ_API_KEY` | Server-side Groq key for the chatbot |
 | `GROQ_MODEL` | Groq model ID (default `openai/gpt-oss-120b`) |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number in international format, digits only |
-| `NEXT_PUBLIC_CALENDLY_URL` | Booking link shown on the contact page |
+| `LEAD_NOTIFICATION_EMAIL` | Optional owner-notification recipient (defaults to `CONTACT_EMAIL`) |
+| `LEAD_STORAGE_DIR` | Persistent directory for JSONL lead storage in production |
+| `LEAD_WEBHOOK_URL` | Optional CRM or automation webhook for new leads |
+| `LEAD_WEBHOOK_SECRET` | Shared secret sent as `x-medhavya-lead-secret` |
 | `GOOGLE_SITE_VERIFICATION` | Optional Search Console verification token |
 | `INDEXNOW_SECRET` | Bearer token for `/api/indexnow`; the endpoint is disabled without it |
 
-Secrets never reach the browser: `SMTP_PASS` and `GROQ_API_KEY` are only read inside
-server routes.
+Secrets never reach the browser: `SMTP_PASS`, `GROQ_API_KEY` and the lead storage settings
+are only read inside server routes.
 
 ## Scripts
 
@@ -61,25 +67,24 @@ npm run lint     # ESLint
 ## Project structure
 
 ```text
-app/            routes, metadata, API routes (contact, chat, indexnow)
-components/     shared UI (Navbar, Footer, Chatbot, Logo, ...)
+app/            routes, metadata, API routes (leads, contact, chat, indexnow)
+components/     shared UI (Navbar, Footer, DemoForm, ProductPreview, Chatbot, Logo, ...)
 sections/       page-level composed sections
-data/           canonical content: services, pricing, portfolio, blog, chatbot knowledge
-lib/            mailer, chatbot matching, system prompt, utilities
+data/           canonical content: products, automation, solutions, pricing, portfolio, blog, chatbot
+lib/            mailer, lead validation/storage, chatbot matching, system prompt, utilities
 public/         images, client logos and portfolio walkthrough videos
 ```
 
-Content lives in `data/`. Update pricing, services, portfolio entries or chatbot answers
-there and every page — plus the assistant's grounding prompt — stays in sync.
+Content lives in `data/`. Pricing is centralised in `data/pricing.ts`, so plan and package
+changes flow to the pricing page, product pages and assistant prompt.
 
 ## Security
 
-- Secrets (`SMTP_PASS`, `GROQ_API_KEY`, `INDEXNOW_SECRET`) are read only in server
-  routes and never shipped to the browser.
-- Both public API routes require JSON, enforce payload limits, validate and length-cap
-  every field, apply per-IP rate limits and reject cross-origin browser requests.
-- The contact route escapes all HTML, strips header newlines, uses a honeypot and sends
-  over TLS with certificate verification. File and URL access is disabled in Nodemailer.
+- Secrets are read only in server routes and never shipped to the browser.
+- Public API routes require JSON, enforce payload limits, validate and length-cap every
+  field, apply per-IP rate limits and reject cross-origin browser requests.
+- The demo and contact routes escape all HTML, strip header newlines, use a honeypot and
+  send over TLS with certificate verification. File and URL access is disabled in Nodemailer.
 - The chatbot treats model output as untrusted: only `http(s)`, `mailto:`, `tel:` and
   internal paths can become links, so a prompt-injected reply cannot emit a
   `javascript:` URL.
@@ -88,7 +93,6 @@ there and every page — plus the assistant's grounding prompt — stays in sync
 - Production responses set HSTS, `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy`, `Permissions-Policy`, COOP and a partial CSP that hardens framing,
   forms and plugin embedding. API responses are `no-store` and `noindex`.
-- `npm audit --omit=dev` reports zero known vulnerabilities in production dependencies.
 - Report security issues to `shivajitiwari@medhavya.com`; see
   `/.well-known/security.txt`.
 

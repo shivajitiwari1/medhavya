@@ -6,20 +6,21 @@ import AboutValues from '@/sections/about/AboutValues'
 import ContactCTA from '@/sections/home/ContactCTA'
 
 export const metadata: Metadata = {
-  title: 'About Us — AI-First Software Agency in India',
+  title: 'About Us — AI Automation & Business Software Company',
   description:
-    'Learn about Medhavya — our story, mission, AI-first philosophy, and the values behind our software development agency in India.',
+    'Learn about Medhavya — our story, mission and the values behind our business software, SaaS products and AI automation work.',
   alternates: { canonical: 'https://medhavya.com/about' },
   openGraph: {
     url: 'https://medhavya.com/about',
-    title: 'About Medhavya | AI-First Software Agency India',
+    title: 'About Medhavya | AI Automation & Business Software',
     description:
-      "Meet the team behind Medhavya — India's AI-first software development agency delivering ERP, SaaS, and web solutions worldwide.",
+      'Meet the team behind Medhavya — business software, SaaS products and AI automation for growing companies.',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'About Medhavya' }],
   },
   twitter: {
-    title: 'About Medhavya | AI-First Software Agency India',
-    description: 'Meet the team behind Medhavya — AI-first software agency delivering ERP, SaaS & web solutions worldwide.',
+    title: 'About Medhavya | AI Automation & Business Software',
+    description:
+      'Business software, SaaS products and AI automation built around real workflows.',
   },
 }
 
@@ -38,7 +39,7 @@ const aboutSchema = {
   name: 'Medhavya',
   url: 'https://medhavya.com',
   description:
-    "India's AI-first software development agency specialising in Next.js, ERP, AI automation, SaaS and CRM solutions.",
+    'Business software, SaaS products and AI automation, with custom ERP, CRM and web application development for growing companies.',
   areaServed: ['India', 'USA', 'UK', 'UAE', 'Worldwide'],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',

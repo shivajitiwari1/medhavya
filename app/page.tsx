@@ -1,53 +1,56 @@
 import type { Metadata } from 'next'
 import Hero from '@/sections/home/Hero'
-import ServicesSection from '@/sections/home/Services'
+import Products from '@/sections/home/Products'
+import AIAutomation from '@/sections/home/AIAutomation'
+import IndustrySolutions from '@/sections/home/IndustrySolutions'
 import WhyUs from '@/sections/home/WhyUs'
-import TechStack from '@/sections/home/TechStack'
 import Process from '@/sections/home/Process'
 import PortfolioPreview from '@/sections/home/PortfolioPreview'
-import Testimonials from '@/sections/home/Testimonials'
 import Pricing from '@/sections/home/Pricing'
+import Testimonials from '@/sections/home/Testimonials'
 import FAQ from '@/sections/home/FAQ'
 import ContactCTA from '@/sections/home/ContactCTA'
 import { faqs } from '@/data/faq'
+import { products } from '@/data/products'
+import { faqSchema, pageMetadata } from '@/lib/seo'
+import { SITE_URL } from '@/lib/site'
 
-export const metadata: Metadata = {
-  title: 'Medhavya | AI-Powered Software Development Company India',
+export const metadata: Metadata = pageMetadata({
+  title: 'AI Automation, SaaS Products & Business Software',
   description:
-    'Medhavya builds Next.js apps, ERP systems, AI automation, SaaS platforms & CRM solutions for startups and enterprises worldwide. India-based, global delivery.',
-  alternates: { canonical: 'https://medhavya.com' },
-  openGraph: {
-    url: 'https://medhavya.com',
-    title: 'Medhavya | AI-Powered Software Development Company India',
-    description:
-      'Medhavya builds Next.js apps, ERP systems, AI automation, SaaS platforms & CRM solutions for startups and enterprises worldwide.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Medhavya' }],
-  },
-  twitter: {
-    title: 'Medhavya | AI-Powered Software Development Company India',
-    description: 'Next.js, ERP, AI automation, SaaS & CRM development. India-based, global delivery.',
-  },
-}
+    'Medhavya builds inventory software, AI automation and custom business systems. Explore StockFlow, AI lead workflows and practical automation for growing businesses.',
+  path: '/',
+  keywords: [
+    'AI automation services',
+    'business software company India',
+    'inventory management software',
+    'stock management software',
+    'WhatsApp business automation',
+    'custom ERP software',
+    'SaaS development',
+    'business process automation',
+  ],
+})
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'Medhavya',
-  url: 'https://medhavya.com',
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: { '@type': 'EntryPoint', urlTemplate: 'https://medhavya.com/?q={search_term_string}' },
-    'query-input': 'required name=search_term_string',
-  },
+  url: SITE_URL,
+  inLanguage: 'en',
+  publisher: { '@id': `${SITE_URL}/#organization` },
 }
 
-const faqSchema = {
+const productListSchema = {
   '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqs.map((faq) => ({
-    '@type': 'Question',
-    name: faq.question,
-    acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+  '@type': 'ItemList',
+  name: 'Medhavya business software products',
+  itemListElement: products.map((product, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: product.name,
+    url: `${SITE_URL}/products/${product.slug}`,
+    description: product.description,
   })),
 }
 
@@ -55,15 +58,17 @@ export default function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
       <Hero />
-      <ServicesSection />
+      <Products />
+      <AIAutomation />
+      <IndustrySolutions />
       <WhyUs />
-      <TechStack />
       <Process />
       <PortfolioPreview />
-      <Testimonials />
       <Pricing />
+      <Testimonials />
       <FAQ />
       <ContactCTA />
     </>

@@ -6,18 +6,18 @@ import { useInView } from '@/hooks/useInView'
 const pillars = [
   {
     icon: Bot,
-    title: 'AI-First by Default',
-    desc: 'Every system we build has automation and intelligence embedded from day one — not bolted on later.',
+    title: 'AI Where It Helps',
+    desc: 'We apply AI to repetitive, rule-based work it can genuinely improve — and keep human judgement where it belongs.',
   },
   {
     icon: Zap,
-    title: 'Speed Without Compromise',
-    desc: 'Fast delivery cycles with zero sacrifice on code quality, security, or scalability.',
+    title: 'Delivery With Care',
+    desc: 'We scope in writing, test with realistic scenarios and avoid promising dates or outcomes before the work is understood.',
   },
   {
     icon: Shield,
-    title: 'Built to Last',
-    desc: "We write code we'd stake our reputation on. Clean architecture. Comprehensive docs. No tech debt.",
+    title: 'Built to Be Operated',
+    desc: 'Clear architecture, role-based access and handover notes, so your team can run the system after launch.',
   },
 ]
 
@@ -37,7 +37,7 @@ export default function AboutMission() {
             Our Mission
           </span>
           <h2 className="text-4xl lg:text-5xl font-display font-bold text-[var(--text-primary)] mt-3">
-            An <span className="text-gradient">AI-First Philosophy</span>
+            An <span className="text-gradient">Automation Mindset</span>
           </h2>
         </motion.div>
 

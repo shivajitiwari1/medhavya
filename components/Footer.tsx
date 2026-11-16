@@ -2,29 +2,38 @@ import Link from 'next/link'
 import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react'
 import Logo from './Logo'
 import { GitHubIcon, LinkedInIcon, XIcon } from './BrandIcons'
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_E164,
+  COMPANY_LOCATION,
+  whatsappUrl,
+} from '@/lib/site'
 
 const footerLinks = {
-  Services: [
-    { label: 'Web Development', href: '/services/web-development' },
-    { label: 'Next.js Development', href: '/services/nextjs-development' },
-    { label: 'AI Automation', href: '/services/ai-automation' },
-    { label: 'ERP Systems', href: '/services/erp-systems' },
-    { label: 'CRM Solutions', href: '/services/crm-solutions' },
-    { label: 'SaaS Development', href: '/services/saas-development' },
+  Products: [
+    { label: 'StockFlow', href: '/products/stockflow' },
+    { label: 'AI Lead Assistant', href: '/products/ai-lead-assistant' },
+    { label: 'Document AI', href: '/products/document-ai' },
   ],
-  Studio: [
-    { label: 'About us', href: '/about' },
-    { label: 'Selected work', href: '/portfolio' },
-    { label: 'Careers', href: '/careers' },
+  Solutions: [
+    { label: 'Inventory Management', href: '/products/stockflow' },
+    { label: 'Business Automation', href: '/ai-automation' },
+    { label: 'CRM and Lead Management', href: '/products/ai-lead-assistant' },
+    { label: 'Custom ERP', href: '/services/erp-systems' },
+  ],
+  Company: [
+    { label: 'About', href: '/about' },
+    { label: 'Portfolio', href: '/portfolio' },
     { label: 'Contact', href: '/contact' },
   ],
   Resources: [
-    { label: 'Insights', href: '/blog' },
-    { label: 'FAQ', href: '/faq' },
-    { label: 'Pricing', href: '/#pricing' },
-    { label: 'Privacy', href: '/privacy' },
-    { label: 'Terms', href: '/terms' },
-    { label: 'Refund policy', href: '/refund' },
+    { label: 'Blog', href: '/blog' },
+    { label: 'FAQs', href: '/faq' },
+    { label: 'Documentation', href: '/documentation' },
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms and Conditions', href: '/terms' },
+    { label: 'Refund Policy', href: '/refund' },
   ],
 }
 
@@ -41,23 +50,27 @@ export default function Footer() {
       <div className="pointer-events-none absolute -right-24 bottom-0 size-72 rounded-full bg-brand-orange/5 blur-[100px]" />
 
       <div className="container-page relative">
-        {/* Top */}
-        <div className="grid gap-12 border-b border-[var(--border-glass)] py-14 lg:grid-cols-[1.4fr_2fr] lg:py-16">
+        <div className="grid gap-12 border-b border-[var(--border-glass)] py-14 lg:grid-cols-[1.2fr_2.2fr] lg:py-16">
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
-              An AI-first software studio building ERP, SaaS and automation products for
-              businesses that have outgrown spreadsheets. Designed in India, shipped worldwide.
+              Medhavya builds intelligent business software, subscription-based products
+              and AI automation solutions that help businesses simplify operations,
+              manage customers and grow faster.
             </p>
 
-            <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/8 px-3 py-1.5">
-              <span className="relative flex size-1.5">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
-              </span>
-              <span className="text-[0.7rem] font-medium text-emerald-400">
-                Accepting projects for Q1 2027
-              </span>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link href="/book-demo" className="btn btn-primary btn-sm">
+                Book a Demo <ArrowUpRight size={13} />
+              </Link>
+              <a
+                href={whatsappUrl()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost btn-sm"
+              >
+                WhatsApp Us
+              </a>
             </div>
 
             <div className="mt-6 flex gap-2">
@@ -76,7 +89,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
             {Object.entries(footerLinks).map(([title, links]) => (
               <div key={title}>
                 <h3 className="mb-4 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[var(--text-dim)]">
@@ -99,10 +112,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Contact band */}
         <div className="grid gap-6 border-b border-[var(--border-glass)] py-8 sm:grid-cols-3">
           <a
-            href="mailto:shivajitiwari@medhavya.com"
+            href={`mailto:${CONTACT_EMAIL}`}
             className="group flex items-center gap-3 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
           >
             <span className="icon-tile size-9 rounded-lg">
@@ -112,11 +124,11 @@ export default function Footer() {
               <span className="block font-mono text-[0.6rem] uppercase tracking-wider text-[var(--text-dim)]">
                 Email
               </span>
-              shivajitiwari@medhavya.com
+              {CONTACT_EMAIL}
             </span>
           </a>
           <a
-            href="tel:+918595692452"
+            href={`tel:${CONTACT_PHONE_E164}`}
             className="group flex items-center gap-3 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
           >
             <span className="icon-tile size-9 rounded-lg">
@@ -126,7 +138,7 @@ export default function Footer() {
               <span className="block font-mono text-[0.6rem] uppercase tracking-wider text-[var(--text-dim)]">
                 Phone
               </span>
-              +91 85956 92452
+              {CONTACT_PHONE}
             </span>
           </a>
           <div className="flex items-center gap-3 text-sm text-[var(--text-muted)]">
@@ -135,27 +147,26 @@ export default function Footer() {
             </span>
             <span>
               <span className="block font-mono text-[0.6rem] uppercase tracking-wider text-[var(--text-dim)]">
-                Studio
+                Location
               </span>
-              Noida, India · Remote worldwide
+              {COMPANY_LOCATION}
             </span>
           </div>
         </div>
 
-        {/* Bottom */}
         <div className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--text-dim)]">
-            © {new Date().getFullYear()} Medhavya. All rights reserved.
+            © {new Date().getFullYear()} Medhavya. All rights reserved. Prices are indicative.
           </p>
-          <div className="flex items-center gap-5 text-xs text-[var(--text-dim)]">
+          <div className="flex flex-wrap items-center gap-5 text-xs text-[var(--text-dim)]">
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               Built with care in India
             </span>
             <Link
-              href="/contact"
+              href="/book-demo"
               className="inline-flex items-center gap-1 text-[var(--text-muted)] transition-colors hover:text-[color:var(--accent-orange)]"
             >
-              Start a project <ArrowUpRight size={12} />
+              Book a demo <ArrowUpRight size={12} />
             </Link>
           </div>
         </div>

@@ -25,56 +25,66 @@ const SITE_URL = 'https://medhavya.com'
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'Medhavya | AI-Powered Software Development Company India',
+    default: 'Medhavya | AI Automation, SaaS Products & Business Software',
     template: '%s | Medhavya',
   },
   description:
-    'Medhavya is an AI-first software development company in India building custom Next.js apps, AI automation, ERP systems, SaaS platforms and CRM solutions for startups and enterprises worldwide.',
+    'Medhavya builds intelligent business software, SaaS products and AI automation solutions for growing businesses. Explore StockFlow, lead automation and custom ERP, CRM and software development.',
   keywords: [
-    'software development company India',
-    'Next.js development agency',
-    'AI automation software India',
-    'ERP system development',
-    'SaaS development company India',
-    'CRM software development',
-    'web development agency India',
-    'API integration services',
-    'custom software development India',
+    'AI automation services',
+    'SaaS products India',
+    'inventory management software',
+    'stock management software',
+    'WhatsApp business automation',
+    'AI lead assistant',
+    'document processing automation',
+    'custom ERP software',
+    'CRM development',
+    'SaaS development',
+    'business process automation',
+    'business software company India',
     'Medhavya',
-    'Medhavya Technologies',
-    'Medhavya software agency India',
-    'software agency Noida',
-    'React development company',
-    'Node.js development India',
-    'mobile app development India',
-    'digital transformation India',
+    'Medhavya StockFlow',
   ],
   authors: [{ name: 'Medhavya', url: SITE_URL }],
   creator: 'Medhavya',
   publisher: 'Medhavya',
-  category: 'Technology',
+  category: 'Business Software',
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
     siteName: 'Medhavya',
     url: SITE_URL,
-    title: 'Medhavya | AI-Powered Software Development Company India',
+    title: 'Medhavya | AI Automation, SaaS Products & Business Software',
     description:
-      'Premier software development agency in India. Next.js, AI automation, ERP, SaaS & CRM solutions for global clients.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Medhavya — AI-Powered Software Development' }],
+      'Run your business smarter with AI and business software. Explore Medhavya products, automation and custom business systems.',
+    images: [
+      {
+        url: '/opengraph-image',
+        width: 1200,
+        height: 630,
+        alt: 'Medhavya — AI Automation, SaaS Products & Business Software',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     site: '@medhavya',
     creator: '@medhavya',
-    title: 'Medhavya | AI-Powered Software Development Company India',
+    title: 'Medhavya | AI Automation, SaaS Products & Business Software',
     description:
-      'Premier software agency in India — Next.js, AI automation, ERP & SaaS development.',
+      'SaaS products, AI automation and custom business software for growing businesses.',
     images: ['/opengraph-image'],
   },
   alternates: {
@@ -97,7 +107,7 @@ export const viewport: Viewport = {
 
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
+  '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE_URL}/#organization`,
   name: 'Medhavya',
   alternateName: ['Medhavya Technologies', 'Medhavya Software'],
@@ -110,13 +120,21 @@ const organizationSchema = {
   },
   image: `${SITE_URL}/opengraph-image`,
   description:
-    'Medhavya is an AI-first software development company in India specialising in Next.js, AI automation, ERP systems, SaaS platforms, CRM solutions, and web development for global clients.',
+    'Medhavya builds AI automation, SaaS products and business software, including inventory management, lead workflows, document automation and custom ERP, CRM and web applications.',
   foundingDate: '2019',
-  numberOfEmployees: { '@type': 'QuantitativeValue', value: 10 },
   knowsAbout: [
-    'Next.js Development', 'React Development', 'AI Automation',
-    'ERP Systems', 'SaaS Development', 'CRM Solutions',
-    'Web Development', 'API Integration', 'SEO Optimisation',
+    'AI Automation',
+    'SaaS Products',
+    'Inventory Management Software',
+    'Stock Management Software',
+    'WhatsApp Business Automation',
+    'Lead Management Automation',
+    'Document Processing Automation',
+    'Custom ERP Software',
+    'CRM Solutions',
+    'Business Software Development',
+    'Next.js Application Development',
+    'API Integration',
   ],
   areaServed: [
     { '@type': 'Country', name: 'India' },
@@ -129,9 +147,8 @@ const organizationSchema = {
     {
       '@type': 'ContactPoint',
       telephone: '+91-8595692452',
-      contactType: 'customer service',
+      contactType: 'sales',
       availableLanguage: ['English', 'Hindi'],
-      contactOption: 'TollFree',
     },
     {
       '@type': 'ContactPoint',
@@ -155,27 +172,61 @@ const organizationSchema = {
   },
   email: 'shivajitiwari@medhavya.com',
   telephone: '+91-8595692452',
-  priceRange: '$$',
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-  ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Software Development Services',
+    name: 'Business software and AI automation',
     itemListElement: [
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Web Development' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Next.js Application Development' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'AI Automation' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'ERP Systems' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'CRM Solutions' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SaaS Development' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'API Integrations' } },
-      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'SEO Optimisation' } },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'SoftwareApplication',
+          name: 'Medhavya StockFlow',
+          applicationCategory: 'BusinessApplication',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Medhavya AI Lead Assistant',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'SoftwareApplication',
+          name: 'Medhavya Document AI',
+          applicationCategory: 'BusinessApplication',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'WhatsApp Business Automation',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'AI Website Assistant',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Document Processing Automation',
+        },
+      },
+      {
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: 'Custom ERP and CRM Development',
+        },
+      },
     ],
   },
 }

@@ -41,6 +41,9 @@ test-recordings/
 test-record.mjs
 *.mp4
 
+# local lead storage used outside production
+.data/
+
 # vercel
 .vercel
 

@@ -5,19 +5,19 @@ import ContactCTA from '@/sections/home/ContactCTA'
 import { services } from '@/data/services'
 
 export const metadata: Metadata = {
-  title: 'Software Development Services — Next.js, AI, ERP & SaaS',
+  title: 'Business Software Services — AI Automation, ERP, CRM & Web',
   description:
-    'End-to-end software development services: Next.js web apps, AI automation, ERP systems, CRM solutions, SaaS platforms, API integrations & SEO. India-based, global clients.',
+    'Custom software development services: Next.js web apps, AI automation, ERP systems, CRM solutions, SaaS platforms, API integrations and SEO. India-based, working with clients worldwide.',
   alternates: { canonical: 'https://medhavya.com/services' },
   openGraph: {
     url: 'https://medhavya.com/services',
-    title: 'Software Development Services | Next.js, AI, ERP & SaaS — Medhavya',
-    description: 'Next.js, AI automation, ERP, CRM, SaaS, API integrations & SEO services from Medhavya.',
+    title: 'Business Software Services | AI, ERP, CRM & Web — Medhavya',
+    description: 'Next.js, AI automation, ERP, CRM, SaaS, API integrations and SEO services from Medhavya.',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Medhavya Services' }],
   },
   twitter: {
-    title: 'Software Development Services | Medhavya',
-    description: "Next.js, AI, ERP, CRM, SaaS, API & SEO services from India's AI-first software agency.",
+    title: 'Business Software Services | Medhavya',
+    description: 'Next.js, AI automation, ERP, CRM, SaaS, API and SEO services from Medhavya.',
   },
 }
 

@@ -2,10 +2,10 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Medhavya — AI-Powered Software Development',
+    name: 'Medhavya — AI Automation, SaaS Products & Business Software',
     short_name: 'Medhavya',
     description:
-      'AI-first software studio building Next.js applications, AI automation, ERP systems, SaaS platforms and CRM solutions for global clients.',
+      'AI automation, subscription-style business products and custom ERP, CRM and software for growing companies.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

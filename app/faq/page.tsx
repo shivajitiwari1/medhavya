@@ -66,12 +66,12 @@ export default function FAQPage() {
 
         <div className="mt-16 glass rounded-2xl p-8 text-center">
           <h2 className="text-xl font-display font-bold text-[var(--text-primary)] mb-3">Still have questions?</h2>
-          <p className="text-[var(--text-muted)] text-sm mb-6">Book a free 30-min discovery call and we&apos;ll answer everything.</p>
+          <p className="text-[var(--text-muted)] text-sm mb-6">Book a free consultation and we&apos;ll answer your questions.</p>
           <Link
-            href="/contact"
+            href="/book-demo"
             className="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-deep text-white font-semibold px-8 py-3 rounded-xl transition-colors"
           >
-            Get in Touch
+            Book a Free Demo
           </Link>
         </div>
 

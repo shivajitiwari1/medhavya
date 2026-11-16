@@ -11,6 +11,7 @@ export const testimonials: Testimonial[] = [
     imageUrl: '/images/clients/client-francisco.png',
     duration: '4 years together',
     project: 'Full-Stack Platform Development',
+    industry: 'Photography & creative services',
   },
   {
     id: '2',
@@ -22,6 +23,7 @@ export const testimonials: Testimonial[] = [
     imageUrl: '/images/clients/client-frankie.png',
     duration: '2 years together',
     project: 'CMS & Backend API Development',
+    industry: 'Photography & digital media',
   },
   {
     id: '3',
@@ -33,6 +35,7 @@ export const testimonials: Testimonial[] = [
     imageUrl: '/images/clients/client-felix.png',
     duration: '2.5 years together',
     project: 'Internal Tools & Web Applications',
+    industry: 'Residential construction & real estate',
   },
   {
     id: '4',
@@ -44,5 +47,6 @@ export const testimonials: Testimonial[] = [
     imageUrl: '/images/clients/client-ryan.png',
     duration: '2 years together',
     project: 'Analytics Dashboard & API Integration',
+    industry: 'Health & wellness e-commerce',
   },
 ]

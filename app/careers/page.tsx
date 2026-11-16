@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Briefcase, Layers, MessageSquare, Sparkles } fro
 export const metadata: Metadata = {
   title: 'Careers — Work With Medhavya',
   description:
-    'Medhavya is a remote-first software studio. We have no open positions right now, but we keep strong developer, designer and AI profiles on file. Send your work.',
+    'Medhavya is a remote-first business software company. We have no open positions right now, but we keep strong developer, designer and AI profiles on file. Send your work.',
   alternates: { canonical: 'https://medhavya.com/careers' },
   openGraph: {
     url: 'https://medhavya.com/careers',
@@ -62,9 +62,9 @@ export default function CareersPage() {
               <span className="text-gradient">Real products.</span>
             </h1>
             <p className="lead mt-6 max-w-2xl">
-              Medhavya is a remote-first software studio working with clients across India, the
-              USA, UK and UAE. We build ERP systems, AI-powered tools, SaaS platforms and
-              high-performance websites.
+              Medhavya is a remote-first business software company working with clients across India,
+              the USA, UK and UAE. We build business products, AI automation and custom ERP,
+              CRM and web applications.
             </p>
             <p className="lead mt-3 max-w-2xl">
               We are not hiring for a specific role today — but we are always glad to meet people

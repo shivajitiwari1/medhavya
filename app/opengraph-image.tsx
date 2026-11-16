@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 
-export const alt = 'Medhavya — AI-Powered Software Development'
+export const alt = 'Medhavya — AI Automation, SaaS Products & Business Software'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -66,7 +66,7 @@ export default async function OGImage() {
             marginBottom: 20,
           }}
         >
-          AI-Powered Software Development
+          Run Your Business Smarter with AI & Software
         </div>
 
         {/* Sub-tagline */}
@@ -78,7 +78,7 @@ export default async function OGImage() {
             maxWidth: 700,
           }}
         >
-          Next.js · ERP · AI Automation · SaaS · CRM · API Integration
+          SaaS Products · AI Automation · ERP · CRM · Custom Software
         </div>
 
         {/* Domain */}
