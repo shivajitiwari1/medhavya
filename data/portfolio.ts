@@ -5,10 +5,10 @@ export const projects: Project[] = [
     id: 'oasis-venetia',
     title: 'Oasis Venetia Heights — Electricity Bill Portal',
     description:
-      'Live electricity bill management portal for a 350+ family residential community in Greater Noida. Residents view monthly bills, pay online via Razorpay, and track payment history.',
+      'Live electricity bill management portal for a 350+ family residential community in Greater Noida. Residents pay bills online via Razorpay, while the admin dashboard handles billing, payments and reports.',
     techStack: ['Next.js', 'Node.js', 'PostgreSQL', 'Razorpay'],
     category: 'erp',
-    imageUrl: '/images/projects/thumb-oasisvenetia.png',
+    imageUrl: '/images/projects/thumb-oasisvenetia-dashboard.png',
     videoUrl: '/videos/11-oasis-venetia-electricity-portal.webm',
     liveUrl: 'https://www.oasisvenetia.in',
     featured: true,
