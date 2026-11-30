@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { COMPANY_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Refund & Cancellation Policy',
@@ -27,7 +28,7 @@ export default function RefundPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">Overview</h2>
-            <p>Medhavya is committed to delivering high-quality software solutions. We handle refund requests fairly and transparently. Please read this policy carefully before engaging our services.</p>
+            <p>{COMPANY_NAME} (Medhavya) is committed to delivering high-quality software solutions. We handle refund requests fairly and transparently. Please read this policy carefully before engaging our services.</p>
           </section>
 
           <section>

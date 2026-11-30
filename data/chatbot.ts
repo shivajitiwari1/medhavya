@@ -54,7 +54,7 @@ export const chatKnowledge: ChatKnowledgeEntry[] = [
       'team',
     ],
     answer:
-      'Medhavya is a business software and AI automation company based in Noida, India, founded in 2019. We build subscription-style products, implement AI automation and develop custom ERP, CRM and business applications for clients in India and internationally. You work directly with the people doing the work.',
+      'MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) is a business software and AI automation company based in Noida, India, founded in 2019. We build subscription-style products, implement AI automation and develop custom ERP, CRM and business applications for clients in India and internationally. You work directly with the people doing the work.',
     links: [
       { label: 'About Medhavya', href: '/about' },
       { label: 'Selected work', href: '/portfolio' },

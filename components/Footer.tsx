@@ -7,6 +7,7 @@ import {
   CONTACT_PHONE,
   CONTACT_PHONE_E164,
   COMPANY_LOCATION,
+  COMPANY_NAME,
   whatsappUrl,
 } from '@/lib/site'
 
@@ -54,7 +55,8 @@ export default function Footer() {
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
-              Medhavya builds intelligent business software, subscription-based products
+              <span className="font-semibold text-[var(--text-primary)]">{COMPANY_NAME}</span>{' '}
+              (Medhavya) builds intelligent business software, subscription-based products
               and AI automation solutions that help businesses simplify operations,
               manage customers and grow faster.
             </p>
@@ -156,7 +158,7 @@ export default function Footer() {
 
         <div className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-[var(--text-dim)]">
-            © {new Date().getFullYear()} Medhavya. All rights reserved. Prices are indicative.
+            © {new Date().getFullYear()} {COMPANY_NAME}. All rights reserved. Prices are indicative.
           </p>
           <div className="flex flex-wrap items-center gap-5 text-xs text-[var(--text-dim)]">
             <span className="hidden items-center gap-1.5 sm:inline-flex">

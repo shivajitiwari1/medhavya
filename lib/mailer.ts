@@ -101,5 +101,5 @@ export function getTransporter(): { transporter: Transporter; from: string } {
 }
 
 export function mailFromHeader(user: string): string {
-  return `"Medhavya" <${user}>`
+  return `"MEDHAVYA DIGITAL SOLUTIONS LLP" <${user}>`
 }

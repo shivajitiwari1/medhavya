@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import FloatingActions from '@/components/FloatingActions'
 import Chatbot from '@/components/Chatbot'
+import { COMPANY_NAME } from '@/lib/site'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -46,9 +47,9 @@ export const metadata: Metadata = {
     'Medhavya',
     'Medhavya StockFlow',
   ],
-  authors: [{ name: 'Medhavya', url: SITE_URL }],
-  creator: 'Medhavya',
-  publisher: 'Medhavya',
+  authors: [{ name: COMPANY_NAME, url: SITE_URL }],
+  creator: COMPANY_NAME,
+  publisher: COMPANY_NAME,
   category: 'Business Software',
   robots: {
     index: true,
@@ -109,8 +110,9 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'ProfessionalService'],
   '@id': `${SITE_URL}/#organization`,
-  name: 'Medhavya',
-  alternateName: ['Medhavya Technologies', 'Medhavya Software'],
+  name: COMPANY_NAME,
+  legalName: COMPANY_NAME,
+  alternateName: ['Medhavya'],
   url: SITE_URL,
   logo: {
     '@type': 'ImageObject',

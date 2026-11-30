@@ -4,7 +4,7 @@ export const faqs: FAQItem[] = [
   {
     question: 'What is Medhavya?',
     answer:
-      'Medhavya is a business software and AI automation company based in Noida, India. We build subscription-style software products, implement AI automation for business workflows, and develop custom ERP, CRM and web applications for clients in India and internationally.',
+      'MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) is a business software and AI automation company based in Noida, India. We build subscription-style software products, implement AI automation for business workflows, and develop custom ERP, CRM and web applications for clients in India and internationally.',
   },
   {
     question: 'What is SaaS software?',

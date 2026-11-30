@@ -4,6 +4,7 @@ import AboutMission from '@/sections/about/AboutMission'
 import AboutProcess from '@/sections/about/AboutProcess'
 import AboutValues from '@/sections/about/AboutValues'
 import ContactCTA from '@/sections/home/ContactCTA'
+import { COMPANY_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'About Us — AI Automation & Business Software Company',
@@ -36,7 +37,9 @@ const breadcrumb = {
 const aboutSchema = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  name: 'Medhavya',
+  name: COMPANY_NAME,
+  legalName: COMPANY_NAME,
+  alternateName: ['Medhavya'],
   url: 'https://medhavya.com',
   description:
     'Business software, SaaS products and AI automation, with custom ERP, CRM and web application development for growing companies.',

@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { servicePages } from '@/data/servicePages'
 import { services } from '@/data/services'
+import { COMPANY_NAME } from '@/lib/site'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -73,7 +74,7 @@ export default async function ServicePage({ params }: Props) {
     '@type': 'Service',
     name: service.title,
     description: service.description,
-    provider: { '@type': 'Organization', name: 'Medhavya', url: 'https://medhavya.com' },
+    provider: { '@type': 'Organization', name: COMPANY_NAME, legalName: COMPANY_NAME, url: 'https://medhavya.com' },
     areaServed: 'Worldwide',
     serviceType: 'Software Development',
     url: `https://medhavya.com/services/${service.slug}`,

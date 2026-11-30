@@ -3,6 +3,7 @@ import ServicesHero from '@/sections/services/ServicesHero'
 import ServicesGrid from '@/sections/services/ServicesGrid'
 import ContactCTA from '@/sections/home/ContactCTA'
 import { services } from '@/data/services'
+import { COMPANY_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Business Software Services — AI Automation, ERP, CRM & Web',
@@ -41,7 +42,7 @@ const serviceListSchema = {
       '@type': 'Service',
       name: s.title,
       description: s.description,
-      provider: { '@type': 'Organization', name: 'Medhavya', url: 'https://medhavya.com' },
+      provider: { '@type': 'Organization', name: COMPANY_NAME, legalName: COMPANY_NAME, url: 'https://medhavya.com' },
       areaServed: 'Worldwide',
       serviceType: 'Software Development',
     },

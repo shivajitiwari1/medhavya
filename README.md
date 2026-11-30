@@ -1,4 +1,4 @@
-# Medhavya — AI automation, SaaS products and business software
+# MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) — AI automation, SaaS products and business software
 
 Marketing site and demo-request system for **[medhavya.com](https://medhavya.com)**.
 Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.

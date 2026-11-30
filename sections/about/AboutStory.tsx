@@ -33,7 +33,7 @@ export default function AboutStory() {
               <span className="text-gradient">For Business</span>
             </h1>
             <p className="text-[var(--text-muted)] leading-relaxed mb-4">
-              Medhavya was founded with one mission: make practical business software accessible
+              MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) was founded with one mission: make practical business software accessible
               to every growing business — from small retail teams to established factories.
             </p>
             <p className="text-[var(--text-muted)] leading-relaxed mb-4">

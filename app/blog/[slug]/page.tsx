@@ -13,6 +13,7 @@ import { blogPosts } from '@/data/blog'
 import ReadingProgress from '@/components/ReadingProgress'
 import ShareButtons from '@/components/ShareButtons'
 import { cn } from '@/lib/utils'
+import { COMPANY_NAME } from '@/lib/site'
 
 interface Props {
   params: Promise<{ slug: string }>
@@ -252,10 +253,11 @@ export default async function BlogPostPage({ params }: Props) {
     keywords: post.tags.join(', '),
     datePublished: post.publishedAt,
     dateModified: post.publishedAt,
-    author: { '@type': 'Organization', name: 'Medhavya', url: 'https://medhavya.com' },
+    author: { '@type': 'Organization', name: COMPANY_NAME, url: 'https://medhavya.com' },
     publisher: {
       '@type': 'Organization',
-      name: 'Medhavya',
+      name: COMPANY_NAME,
+      legalName: COMPANY_NAME,
       logo: { '@type': 'ImageObject', url: 'https://medhavya.com/icon' },
     },
     url: canonicalUrl,

@@ -259,7 +259,7 @@ export async function POST(request: NextRequest) {
           </p>
           <a href="https://wa.me/918595692452" style="display: inline-block; background: #22c55e; color: #ffffff; text-decoration: none; padding: 11px 20px; border-radius: 8px; font-size: 13px; font-weight: 600;">Chat on WhatsApp</a>
           <p style="margin: 26px 0 0; padding-top: 16px; border-top: 1px solid #1e293b; color: #475569; font-size: 11px;">
-            Medhavya &middot; Noida, India &middot; <a href="https://medhavya.com" style="color: #f97316; text-decoration: none;">medhavya.com</a>
+            MEDHAVYA DIGITAL SOLUTIONS LLP &middot; Medhavya &middot; Noida, India &middot; <a href="https://medhavya.com" style="color: #f97316; text-decoration: none;">medhavya.com</a>
           </p>
         </div>
       </div>
@@ -270,8 +270,8 @@ export async function POST(request: NextRequest) {
         from: mailFromHeader(from),
         to: email,
         replyTo: recipient,
-        subject: headerSafe(`We received your message, ${firstName} — Medhavya`).slice(0, 160),
-        text: `Hi ${firstName},\n\nThanks for contacting Medhavya. We received your enquiry about ${safeService} and will reply within two business hours (Mon–Fri, 9:00–18:00 IST).\n\nYour message:\n${message}\n\n— Medhavya\nhttps://medhavya.com`,
+        subject: headerSafe(`We received your message, ${firstName} — MEDHAVYA DIGITAL SOLUTIONS LLP`).slice(0, 160),
+        text: `Hi ${firstName},\n\nThanks for contacting MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya). We received your enquiry about ${safeService} and will reply within two business hours (Mon–Fri, 9:00–18:00 IST).\n\nYour message:\n${message}\n\n— MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya)\nhttps://medhavya.com`,
         html: confirmationHtml,
       })
     } catch (error) {

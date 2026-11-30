@@ -6,6 +6,7 @@ import PortfolioGrid from '@/sections/portfolio/PortfolioGrid'
 import ContactCTA from '@/sections/home/ContactCTA'
 import { projects } from '@/data/portfolio'
 import { products } from '@/data/products'
+import { COMPANY_NAME } from '@/lib/site'
 
 const SITE_URL = 'https://medhavya.com'
 
@@ -53,7 +54,7 @@ const portfolioSchema = {
           thumbnailUrl: `${SITE_URL}${project.imageUrl}`,
           contentUrl: `${SITE_URL}${project.videoUrl}`,
           uploadDate: '2026-08-30',
-          publisher: { '@type': 'Organization', name: 'Medhavya', url: SITE_URL },
+          publisher: { '@type': 'Organization', name: COMPANY_NAME, legalName: COMPANY_NAME, url: SITE_URL },
           ...(project.liveUrl ? { sameAs: project.liveUrl } : {}),
         }
       : {
@@ -62,7 +63,7 @@ const portfolioSchema = {
           description: project.description,
           url: project.liveUrl ?? `${SITE_URL}/portfolio`,
           image: `${SITE_URL}${project.imageUrl}`,
-          publisher: { '@type': 'Organization', name: 'Medhavya', url: SITE_URL },
+          publisher: { '@type': 'Organization', name: COMPANY_NAME, legalName: COMPANY_NAME, url: SITE_URL },
         },
   })),
 }

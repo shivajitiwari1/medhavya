@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { COMPANY_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -27,12 +28,12 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">1. Acceptance of Terms</h2>
-            <p>By engaging Medhavya for software development services, you agree to these Terms of Service. These terms govern all projects, contracts, and communications between you (the Client) and Medhavya.</p>
+            <p>By engaging {COMPANY_NAME} (Medhavya) for software development services, you agree to these Terms of Service. These terms govern all projects, contracts, and communications between you (the Client) and {COMPANY_NAME}.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">2. Services</h2>
-            <p>Medhavya provides custom software development services including but not limited to web development, ERP systems, AI automation, SaaS platforms, CRM solutions, and API integrations. The scope, timeline, and cost of each project is agreed upon in writing before work commences.</p>
+            <p>{COMPANY_NAME} provides custom software development services including but not limited to web development, ERP systems, AI automation, SaaS platforms, CRM solutions, and API integrations. The scope, timeline, and cost of each project is agreed upon in writing before work commences.</p>
           </section>
 
           <section>
@@ -48,7 +49,7 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">4. Intellectual Property</h2>
-            <p>Upon receipt of full payment, the Client owns the custom code written specifically for their project. Medhavya retains ownership of any proprietary frameworks, libraries, or tools used during development. Open-source components remain subject to their respective licences.</p>
+            <p>Upon receipt of full payment, the Client owns the custom code written specifically for their project. {COMPANY_NAME} retains ownership of any proprietary frameworks, libraries, or tools used during development. Open-source components remain subject to their respective licences.</p>
           </section>
 
           <section>
@@ -63,12 +64,12 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">6. Confidentiality</h2>
-            <p>Medhavya treats all client information, business data, and project details as strictly confidential. We will not disclose your proprietary information to any third party without your written consent.</p>
+            <p>{COMPANY_NAME} treats all client information, business data, and project details as strictly confidential. We will not disclose your proprietary information to any third party without your written consent.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">7. Limitation of Liability</h2>
-            <p>Medhavya&apos;s liability is limited to the total amount paid by the Client for the specific project in question. We are not liable for indirect, incidental, or consequential damages arising from the use of delivered software.</p>
+            <p>{COMPANY_NAME}&apos;s liability is limited to the total amount paid by the Client for the specific project in question. We are not liable for indirect, incidental, or consequential damages arising from the use of delivered software.</p>
           </section>
 
           <section>

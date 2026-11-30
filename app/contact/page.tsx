@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import ContactHero from '@/sections/contact/ContactHero'
 import ContactLayout from '@/sections/contact/ContactLayout'
+import { COMPANY_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Contact Us — Book a Free Consultation',
@@ -38,7 +39,9 @@ const contactPageSchema = {
   description: 'Contact Medhavya for a free project quote or discovery call.',
   mainEntity: {
     '@type': 'Organization',
-    name: 'Medhavya',
+    name: COMPANY_NAME,
+    legalName: COMPANY_NAME,
+    alternateName: ['Medhavya'],
     email: 'shivajitiwari@medhavya.com',
     telephone: '+91-8595692452',
     url: 'https://medhavya.com',

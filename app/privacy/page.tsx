@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { COMPANY_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -70,6 +71,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">7. Contact</h2>
+            <p className="mb-3"><span className="font-semibold">Data controller:</span> {COMPANY_NAME} (Medhavya).</p>
             <p>For any privacy-related questions, contact us at <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange hover:underline">shivajitiwari@medhavya.com</a>.</p>
           </section>
         </div>

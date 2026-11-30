@@ -1,4 +1,6 @@
 export const SITE_URL = 'https://medhavya.com'
+export const COMPANY_NAME = 'MEDHAVYA DIGITAL SOLUTIONS LLP'
+export const TRADING_NAME = 'Medhavya'
 export const CONTACT_EMAIL = 'shivajitiwari@medhavya.com'
 export const CONTACT_PHONE = '+91 85956 92452'
 export const CONTACT_PHONE_E164 = '+918595692452'

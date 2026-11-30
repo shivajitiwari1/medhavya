@@ -20,7 +20,7 @@ export const blogPosts: BlogPost[] = [
     tags: ['ERP', 'Small Business', 'India', 'Software Development', 'Automation'],
     publishedAt: '2026-06-10',
     readTime: 6,
-    author: 'Medhavya Team',
+    author: 'MEDHAVYA DIGITAL SOLUTIONS LLP',
     content: `
 ## Why Off-the-Shelf ERP Does Not Always Fit
 
@@ -78,7 +78,7 @@ Timelines depend on scope, integrations and approvals. We confirm them in writin
     tags: ['AI Automation', 'Business Efficiency', 'Workflow Automation', 'Document Processing'],
     publishedAt: '2026-06-05',
     readTime: 7,
-    author: 'Medhavya Team',
+    author: 'MEDHAVYA DIGITAL SOLUTIONS LLP',
     content: `
 ## The Hidden Cost of Manual Work
 
@@ -152,7 +152,7 @@ Where integrations are possible, they depend on the APIs and access available fr
     tags: ['Next.js', 'Web Development', 'SEO', 'Performance', 'React'],
     publishedAt: '2026-05-28',
     readTime: 5,
-    author: 'Medhavya Team',
+    author: 'MEDHAVYA DIGITAL SOLUTIONS LLP',
     content: `
 ## Start With the Business Requirement
 
@@ -218,7 +218,7 @@ Project timelines depend on scope, content readiness, approvals and integrations
     tags: ['SaaS', 'Product Development', 'Startup', 'MVP', 'Software Development'],
     publishedAt: '2026-05-20',
     readTime: 8,
-    author: 'Medhavya Team',
+    author: 'MEDHAVYA DIGITAL SOLUTIONS LLP',
     content: `
 ## The SaaS Trap Most Founders Fall Into
 
@@ -307,7 +307,7 @@ If you are evaluating an inventory product rather than building from scratch, [S
     tags: ['WhatsApp', 'CRM', 'Automation', 'Customer Communication', 'India'],
     publishedAt: '2026-05-12',
     readTime: 5,
-    author: 'Medhavya Team',
+    author: 'MEDHAVYA DIGITAL SOLUTIONS LLP',
     content: `
 ## Why WhatsApp Deserves a Process
 
