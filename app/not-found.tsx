@@ -1,5 +1,20 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowRight, Compass, Home, MessageCircle } from 'lucide-react'
+
+export const metadata: Metadata = {
+  title: 'Page Not Found',
+  description: 'The page you are looking for may have moved or no longer exists.',
+  robots: { index: false, follow: false },
+  openGraph: {
+    title: 'Page Not Found | Medhavya',
+    description: 'The page you are looking for may have moved or no longer exists.',
+  },
+  twitter: {
+    title: 'Page Not Found | Medhavya',
+    description: 'The page you are looking for may have moved or no longer exists.',
+  },
+}
 
 const helpfulLinks = [
   { label: 'Services', href: '/services', description: 'Eight capabilities, one team.' },

@@ -11,6 +11,10 @@ export const metadata: Metadata = {
     title: 'FAQ | Medhavya — Frequently Asked Questions',
     description: 'Answers about Medhavya services, timelines, payment terms, revisions, and post-launch support.',
   },
+  twitter: {
+    title: 'FAQ | Medhavya — Frequently Asked Questions',
+    description: 'Answers about Medhavya services, timelines, payment terms, revisions, and post-launch support.',
+  },
 }
 
 const faqSchema = {

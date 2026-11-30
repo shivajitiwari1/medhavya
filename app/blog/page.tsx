@@ -13,6 +13,11 @@ export const metadata: Metadata = {
       'Practical articles on Next.js, AI automation, ERP, SaaS and CRM from Medhavya.',
     images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
   },
+  twitter: {
+    title: 'Blog | Medhavya — Software Development Insights & Guides',
+    description:
+      'Practical articles on Next.js, AI automation, ERP, SaaS and CRM from Medhavya.',
+  },
 }
 
 const breadcrumbSchema = {

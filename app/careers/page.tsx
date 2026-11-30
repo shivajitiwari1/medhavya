@@ -13,6 +13,11 @@ export const metadata: Metadata = {
     description:
       'No open roles today, but we keep strong developer, designer and AI profiles on file. Send your portfolio and a short note.',
   },
+  twitter: {
+    title: 'Careers | Medhavya',
+    description:
+      'No open roles today, but we keep strong developer, designer and AI profiles on file. Send your portfolio and a short note.',
+  },
 }
 
 const perks = [

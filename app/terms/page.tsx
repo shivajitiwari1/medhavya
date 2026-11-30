@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Terms and conditions for using Medhavya software development services.',
   alternates: { canonical: 'https://medhavya.com/terms' },
+  openGraph: {
+    title: 'Terms of Service | Medhavya',
+    description: 'Terms and conditions for using Medhavya software development services.',
+    url: 'https://medhavya.com/terms',
+  },
+  twitter: {
+    title: 'Terms of Service | Medhavya',
+    description: 'Terms and conditions for using Medhavya software development services.',
+  },
 }
 
 export default function TermsPage() {

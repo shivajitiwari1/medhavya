@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: 'Refund & Cancellation Policy',
   description: 'Medhavya refund and cancellation policy for software development projects.',
   alternates: { canonical: 'https://medhavya.com/refund' },
+  openGraph: {
+    title: 'Refund & Cancellation Policy | Medhavya',
+    description: 'Medhavya refund and cancellation policy for software development projects.',
+    url: 'https://medhavya.com/refund',
+  },
+  twitter: {
+    title: 'Refund & Cancellation Policy | Medhavya',
+    description: 'Medhavya refund and cancellation policy for software development projects.',
+  },
 }
 
 export default function RefundPage() {

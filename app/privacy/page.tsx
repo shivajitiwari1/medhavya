@@ -5,6 +5,15 @@ export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: 'How Medhavya collects, uses, and protects your personal information.',
   alternates: { canonical: 'https://medhavya.com/privacy' },
+  openGraph: {
+    title: 'Privacy Policy | Medhavya',
+    description: 'How Medhavya collects, uses, and protects your personal information.',
+    url: 'https://medhavya.com/privacy',
+  },
+  twitter: {
+    title: 'Privacy Policy | Medhavya',
+    description: 'How Medhavya collects, uses, and protects your personal information.',
+  },
 }
 
 export default function PrivacyPage() {
