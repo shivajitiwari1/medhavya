@@ -173,6 +173,7 @@ export default function Chatbot() {
   const [typing, setTyping] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [hydrated, setHydrated] = useState(false)
+  const [privacyNoticeDismissed, setPrivacyNoticeDismissed] = useState(false)
 
   const panelRef = useRef<HTMLDivElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -198,6 +199,8 @@ export default function Chatbot() {
           if (valid.length > 0) setMessages(valid.slice(-16))
         }
       }
+      const dismissed = sessionStorage.getItem('medha-privacy-notice-dismissed')
+      if (dismissed === 'true') setPrivacyNoticeDismissed(true)
     } catch {
       // Ignore corrupted session storage.
     } finally {
@@ -395,6 +398,30 @@ export default function Chatbot() {
                 </div>
               </div>
             </div>
+
+            {!privacyNoticeDismissed && (
+              <div className="px-3.5 py-2.5 border-b border-[var(--border-glass)] bg-amber-500/[0.04]">
+                <p className="flex items-start gap-2 text-[0.7rem] leading-relaxed text-[var(--text-muted)]">
+                  <span className="size-3 shrink-0 text-amber-500">!</span>
+                  Public site guide. Do not share personal, confidential or sensitive details. Conversation history is stored only in this browser session. Use{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPrivacyNoticeDismissed(true)
+                      try {
+                        sessionStorage.setItem('medha-privacy-notice-dismissed', 'true')
+                      } catch {
+                        // Ignore.
+                      }
+                    }}
+                    className="underline underline-offset-2 hover:text-[color:var(--accent-orange)] transition-colors"
+                  >
+                    New conversation
+                  </button>{' '}
+                  to clear history at any time.
+                </p>
+              </div>
+            )}
 
             <div
               ref={listRef}
