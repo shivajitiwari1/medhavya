@@ -63,6 +63,7 @@ export default function VideoModal({ title, videoUrl, liveUrl, onClose }: VideoM
           controls
           autoPlay
           playsInline
+          preload="metadata"
           className="w-full bg-black"
           style={{ maxHeight: '70vh' }}
         />
