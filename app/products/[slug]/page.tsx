@@ -177,7 +177,7 @@ export default async function ProductPage({ params }: Props) {
               </div>
             </div>
 
-            <div className="intro-visual relative mx-auto w-full max-w-[580px]">
+            <div className="intro-visual relative mx-auto w-full max-w-2xl lg:mr-0">
               <div aria-hidden="true" className="absolute -inset-4 rounded-3xl bg-brand-orange/10 blur-2xl" />
               <ProductPreview
                 variant={product.preview}

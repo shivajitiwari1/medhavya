@@ -11,7 +11,7 @@ export default function AboutStory() {
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/3 right-0 w-96 h-96 bg-brand-orange/10 rounded-full blur-[120px]" />
       </div>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
           <div>
             <span className="text-[color:var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">

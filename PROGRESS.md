@@ -87,3 +87,9 @@
 
 - Deployed dpl_46HFvQwhuePPf3VR9GDKGtDxff ready on https://medhavya.com (production URL aliased) with the standardized page introduction and section spacing changes in place.
 - Code: shared `.section`, `.page-intro`, `.page-content` spacing tokens applied across templates, legal pages, private lead layout and footer; verified with lint (exit 0), TypeScript (exit 0), production build (56 pages generated) and Playwright (4/4 passed).
+
+## Horizontal spacing follow-up
+
+- Widened the shared page layout, reduced side padding on smaller screens and aligned the About and Portfolio grids with the shared navigation and footer. Blog articles and policies keep readable line lengths.
+- Playwright verified 38 public pages at five widths without horizontal overflow. At 1440px, the shared margins measured 36px per side, down from 140px. At 1920px, they measured 168px, down from 380px. See [Audit report](AUDIT_REPORT.md#horizontal-spacing-follow-up) for all five measurements.
+- Lint, type checking, the production build and all five existing Playwright tests passed locally.

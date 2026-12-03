@@ -28,7 +28,7 @@ export default function AboutProcess() {
 
   return (
     <section data-motion-managed className="section">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 20 }}

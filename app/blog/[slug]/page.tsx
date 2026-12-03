@@ -303,7 +303,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <section className="page-intro relative overflow-hidden pb-0">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 grid-lines" />
-        <div className="container-page relative">
+        <div className="container-page relative max-w-7xl">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-dim)]">
             <Link href="/" className="transition-colors hover:text-[color:var(--accent-orange)]">
               Home
@@ -365,7 +365,7 @@ export default async function BlogPostPage({ params }: Props) {
       </section>
 
       <section className="pt-7 sm:pt-8">
-        <div className="container-page">
+        <div className="container-page max-w-7xl">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14">
             <div className="min-w-0">
               {headings.length > 0 && (

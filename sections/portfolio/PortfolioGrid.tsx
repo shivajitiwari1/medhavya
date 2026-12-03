@@ -20,7 +20,7 @@ export default function PortfolioGrid() {
 
   return (
     <section className="section pt-0">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         {/* Filter tabs */}
         <div className="mb-7 flex flex-wrap justify-center gap-3 lg:mb-9">
           {filters.map((f) => (

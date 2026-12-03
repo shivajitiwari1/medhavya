@@ -15,7 +15,7 @@ export default function AboutValues() {
 
   return (
     <section data-motion-managed className="section bg-[var(--bg-secondary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 20 }}
