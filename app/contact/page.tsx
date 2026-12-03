@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import ContactHero from '@/sections/contact/ContactHero'
 import ContactLayout from '@/sections/contact/ContactLayout'
+import { JsonLd } from '@/components/ui/json-ld'
 import { COMPANY_NAME } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -51,8 +52,8 @@ const contactPageSchema = {
 export default function ContactPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(contactPageSchema) }} />
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={contactPageSchema} />
       <ContactHero />
       <ContactLayout />
     </>

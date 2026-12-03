@@ -15,6 +15,7 @@ import { automationServices } from '@/data/automation'
 import { automationPricing, pricingDisclaimer, supportNote } from '@/data/pricing'
 import { faqs } from '@/data/faq'
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from '@/lib/seo'
+import { JsonLd } from '@/components/ui/json-ld'
 import { demoHref, whatsappUrl } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
@@ -69,40 +70,27 @@ const principles = [
 export default function AIAutomationPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'AI Automation', path: '/ai-automation' },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'AI Automation', path: '/ai-automation' },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            serviceSchema({
-              name: 'AI automation services',
-              description:
-                'Implementation of WhatsApp, website, lead follow-up and document processing automation for businesses.',
-              path: '/ai-automation',
-              category: 'Business process automation',
-              offers: automationPricing.map((item) => ({
-                name: item.name,
-                price: item.setupFrom,
-                description: `${item.description} Monthly support from ₹${item.monthlySupportFrom.toLocaleString('en-IN')}. ${item.thirdPartyNote}`,
-              })),
-            })
-          ),
-        }}
+      <JsonLd
+        data={serviceSchema({
+          name: 'AI automation services',
+          description:
+            'Implementation of WhatsApp, website, lead follow-up and document processing automation for businesses.',
+          path: '/ai-automation',
+          category: 'Business process automation',
+          offers: automationPricing.map((item) => ({
+            name: item.name,
+            price: item.setupFrom,
+            description: `${item.description} Monthly support from ₹${item.monthlySupportFrom.toLocaleString('en-IN')}. ${item.thirdPartyNote}`,
+          })),
+        })}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(automationFaqs)) }}
-      />
+      <JsonLd data={faqSchema(automationFaqs)} />
 
       <PageHero
         eyebrow="AI automation"

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import ServicesHero from '@/sections/services/ServicesHero'
 import ServicesGrid from '@/sections/services/ServicesGrid'
 import ContactCTA from '@/sections/home/ContactCTA'
+import { JsonLd } from '@/components/ui/json-ld'
 import { services } from '@/data/services'
 import { COMPANY_NAME } from '@/lib/site'
 
@@ -52,8 +53,8 @@ const serviceListSchema = {
 export default function ServicesPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceListSchema) }} />
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={serviceListSchema} />
       <ServicesHero />
       <ServicesGrid />
       <ContactCTA />

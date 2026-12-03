@@ -12,6 +12,7 @@ import {
 import PageHero from '@/components/PageHero'
 import FaqSection from '@/components/FaqSection'
 import ContactCTA from '@/sections/home/ContactCTA'
+import { JsonLd } from '@/components/ui/json-ld'
 import { products } from '@/data/products'
 import { faqs } from '@/data/faq'
 import { automationPricing, stockflowPlans } from '@/data/pricing'
@@ -110,36 +111,25 @@ export default function ProductsPage() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(breadcrumbSchema([
-            { name: 'Home', path: '/' },
-            { name: 'Products', path: '/products' },
-          ])),
+      <JsonLd data={breadcrumbSchema([
+        { name: 'Home', path: '/' },
+        { name: 'Products', path: '/products' },
+      ])} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Medhavya products',
+          itemListElement: products.map((product, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: product.name,
+            url: `${SITE_URL}/products/${product.slug}`,
+            description: product.description,
+          })),
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'ItemList',
-            name: 'Medhavya products',
-            itemListElement: products.map((product, index) => ({
-              '@type': 'ListItem',
-              position: index + 1,
-              name: product.name,
-              url: `${SITE_URL}/products/${product.slug}`,
-              description: product.description,
-            })),
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(availableFaqs)) }}
-      />
+      <JsonLd data={faqSchema(availableFaqs)} />
 
       <PageHero
         eyebrow="Products"

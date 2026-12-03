@@ -10,6 +10,7 @@ import {
   List,
 } from 'lucide-react'
 import { blogPosts } from '@/data/blog'
+import { JsonLd } from '@/components/ui/json-ld'
 import ReadingProgress from '@/components/ReadingProgress'
 import ShareButtons from '@/components/ShareButtons'
 import { cn } from '@/lib/utils'
@@ -296,8 +297,8 @@ export default async function BlogPostPage({ params }: Props) {
   return (
     <div className="pb-24">
       <ReadingProgress />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <JsonLd data={articleSchema} />
+      <JsonLd data={breadcrumbSchema} />
 
       <section className="relative overflow-hidden pt-28 sm:pt-32">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 grid-lines" />

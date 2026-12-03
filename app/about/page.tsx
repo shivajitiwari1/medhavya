@@ -5,6 +5,7 @@ import AboutProcess from '@/sections/about/AboutProcess'
 import AboutValues from '@/sections/about/AboutValues'
 import ContactCTA from '@/sections/home/ContactCTA'
 import { COMPANY_NAME } from '@/lib/site'
+import { JsonLd } from '@/components/ui/json-ld'
 
 export const metadata: Metadata = {
   title: 'About Us — AI Automation & Business Software Company',
@@ -58,8 +59,8 @@ const aboutSchema = {
 export default function AboutPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={aboutSchema} />
       <AboutStory />
       <AboutMission />
       <AboutProcess />

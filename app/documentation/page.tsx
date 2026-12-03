@@ -17,6 +17,7 @@ import {
 import PageHero from '@/components/PageHero'
 import FaqSection from '@/components/FaqSection'
 import ContactCTA from '@/sections/home/ContactCTA'
+import { JsonLd } from '@/components/ui/json-ld'
 import { breadcrumbSchema, faqSchema, pageMetadata } from '@/lib/seo'
 import { demoHref, whatsappUrl } from '@/lib/site'
 
@@ -143,21 +144,13 @@ const principles = [
 export default function DocumentationPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'Documentation', path: '/documentation' },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Documentation', path: '/documentation' },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(documentationFaqs)) }}
-      />
+      <JsonLd data={faqSchema(documentationFaqs)} />
 
       <PageHero
         eyebrow="Documentation"

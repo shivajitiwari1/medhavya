@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import DemoForm from '@/components/DemoForm'
+import { JsonLd } from '@/components/ui/json-ld'
 import { breadcrumbSchema, pageMetadata } from '@/lib/seo'
 import {
   CONTACT_EMAIL,
@@ -83,16 +84,11 @@ export default async function BookDemoPage({
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'Book a demo', path: '/book-demo' },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Book a demo', path: '/book-demo' },
+        ])}
       />
 
       <PageHero

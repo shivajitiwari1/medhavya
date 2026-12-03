@@ -18,6 +18,7 @@ import {
   stockflowPlans,
   stockflowPricingNote,
 } from '@/data/pricing'
+import { JsonLd } from '@/components/ui/json-ld'
 import {
   breadcrumbSchema,
   faqSchema,
@@ -96,26 +97,15 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
+      <JsonLd data={productSchema} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Products', path: '/products' },
+          { name: product.shortName, path: `/products/${product.slug}` },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'Products', path: '/products' },
-              { name: product.shortName, path: `/products/${product.slug}` },
-            ])
-          ),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(product.faqs)) }}
-      />
+      <JsonLd data={faqSchema(product.faqs)} />
 
       <section className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">

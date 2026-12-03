@@ -7,6 +7,7 @@ import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import FloatingActions from '@/components/FloatingActions'
 import ChatLauncher from '@/components/ChatLauncher'
+import { JsonLd } from '@/components/ui/json-ld'
 import { COMPANY_NAME, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
@@ -223,10 +224,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+        <JsonLd data={organizationSchema} />
       </head>
       <body
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}

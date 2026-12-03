@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import BlogIndex from '@/sections/blog/BlogIndex'
+import { JsonLd } from '@/components/ui/json-ld'
 
 export const metadata: Metadata = {
   title: 'Blog — Software Development Insights & Guides',
@@ -32,10 +33,7 @@ const breadcrumbSchema = {
 export default function BlogPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
       <BlogIndex />
     </>
   )

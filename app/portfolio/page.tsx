@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react'
 import PortfolioHero from '@/sections/portfolio/PortfolioHero'
 import PortfolioGrid from '@/sections/portfolio/PortfolioGrid'
 import ContactCTA from '@/sections/home/ContactCTA'
+import { JsonLd } from '@/components/ui/json-ld'
 import { projects } from '@/data/portfolio'
 import { products } from '@/data/products'
 import { COMPANY_NAME } from '@/lib/site'
@@ -71,8 +72,8 @@ const portfolioSchema = {
 export default function PortfolioPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }} />
+      <JsonLd data={breadcrumb} />
+      <JsonLd data={portfolioSchema} />
       <PortfolioHero />
 
       <section className="pb-10">

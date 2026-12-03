@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { faqs } from '@/data/faq'
 import { pageMetadata } from '@/lib/seo'
+import { JsonLd } from '@/components/ui/json-ld'
 
 export const metadata: Metadata = pageMetadata({
   title: 'FAQ — Frequently Asked Questions',
@@ -31,8 +32,8 @@ const breadcrumb = {
 export default function FAQPage() {
   return (
     <div className="min-h-screen pt-32 pb-24">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      <JsonLd data={faqSchema} />
+      <JsonLd data={breadcrumb} />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">

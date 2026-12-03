@@ -14,6 +14,7 @@ import { faqs } from '@/data/faq'
 import { products } from '@/data/products'
 import { faqSchema, pageMetadata } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
+import { JsonLd } from '@/components/ui/json-ld'
 
 export const metadata: Metadata = pageMetadata({
   title: 'Custom Software Development & AI Automation | Medhavya',
@@ -57,9 +58,9 @@ const productListSchema = {
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
+      <JsonLd data={websiteSchema} />
+      <JsonLd data={productListSchema} />
+      <JsonLd data={faqSchema(faqs)} />
       <Hero />
       <AIAutomation />
       <IndustrySolutions />

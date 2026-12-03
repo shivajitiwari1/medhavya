@@ -16,6 +16,7 @@ import FaqSection from '@/components/FaqSection'
 import ContactCTA from '@/sections/home/ContactCTA'
 import { automationServices, getAutomationService } from '@/data/automation'
 import { automationPricing, pricingDisclaimer, supportNote } from '@/data/pricing'
+import { JsonLd } from '@/components/ui/json-ld'
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from '@/lib/seo'
 import { demoHref, whatsappUrl } from '@/lib/site'
 
@@ -81,44 +82,31 @@ export default async function AutomationServicePage({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            serviceSchema({
-              name: service.name,
-              description: service.metaDescription,
-              path: `/ai-automation/${service.slug}`,
-              category: service.category,
-              offers: pricing
-                ? [
-                    {
-                      name: 'Implementation',
-                      price: pricing.setupFrom,
-                      description: `Monthly support from ₹${pricing.monthlySupportFrom.toLocaleString('en-IN')}. ${pricing.thirdPartyNote}`,
-                    },
-                  ]
-                : undefined,
-            })
-          ),
-        }}
+      <JsonLd
+        data={serviceSchema({
+          name: service.name,
+          description: service.metaDescription,
+          path: `/ai-automation/${service.slug}`,
+          category: service.category,
+          offers: pricing
+            ? [
+                {
+                  name: 'Implementation',
+                  price: pricing.setupFrom,
+                  description: `Monthly support from ₹${pricing.monthlySupportFrom.toLocaleString('en-IN')}. ${pricing.thirdPartyNote}`,
+                },
+              ]
+            : undefined,
+        })}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'AI Automation', path: '/ai-automation' },
-              { name: service.shortName, path: `/ai-automation/${service.slug}` },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'AI Automation', path: '/ai-automation' },
+          { name: service.shortName, path: `/ai-automation/${service.slug}` },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(service.faqs)) }}
-      />
+      <JsonLd data={faqSchema(service.faqs)} />
 
       <section className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">

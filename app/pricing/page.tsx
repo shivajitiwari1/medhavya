@@ -14,6 +14,7 @@ import {
 import PageHero from '@/components/PageHero'
 import FaqSection from '@/components/FaqSection'
 import ContactCTA from '@/sections/home/ContactCTA'
+import { JsonLd } from '@/components/ui/json-ld'
 import {
   automationPricing,
   customDevelopmentPricing,
@@ -84,21 +85,13 @@ const customNotes = [
 export default function PricingPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'Pricing', path: '/pricing' },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Pricing', path: '/pricing' },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(pricingFaqs)) }}
-      />
+      <JsonLd data={faqSchema(pricingFaqs)} />
 
       <PageHero
         eyebrow="Pricing"

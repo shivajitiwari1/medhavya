@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { servicePages } from '@/data/servicePages'
 import { services } from '@/data/services'
+import { JsonLd } from '@/components/ui/json-ld'
 import { COMPANY_NAME } from '@/lib/site'
 
 interface Props {
@@ -92,9 +93,9 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <div className="overflow-hidden">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <JsonLd data={breadcrumbSchema} />
+      <JsonLd data={serviceSchema} />
+      <JsonLd data={faqSchema} />
 
       {/* Hero */}
       <section className="relative pb-16 pt-28 sm:pt-32">

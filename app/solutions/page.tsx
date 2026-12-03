@@ -13,6 +13,7 @@ import PageHero from '@/components/PageHero'
 import FaqSection from '@/components/FaqSection'
 import ContactCTA from '@/sections/home/ContactCTA'
 import { industrySolutions } from '@/data/solutions'
+import { JsonLd } from '@/components/ui/json-ld'
 import { breadcrumbSchema, faqSchema, pageMetadata, serviceSchema } from '@/lib/seo'
 import { demoHref, interestForIndustrySolution } from '@/lib/site'
 import { cn } from '@/lib/utils'
@@ -91,35 +92,22 @@ const paths = [
 export default function SolutionsPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbSchema([
-              { name: 'Home', path: '/' },
-              { name: 'Solutions', path: '/solutions' },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Home', path: '/' },
+          { name: 'Solutions', path: '/solutions' },
+        ])}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            serviceSchema({
-              name: 'Industry business software solutions',
-              description:
-                'Business software, AI automation and custom ERP or CRM implementations for retail, distribution, manufacturing, real estate, education and residential communities.',
-              path: '/solutions',
-              category: 'Business software',
-            })
-          ),
-        }}
+      <JsonLd
+        data={serviceSchema({
+          name: 'Industry business software solutions',
+          description:
+            'Business software, AI automation and custom ERP or CRM implementations for retail, distribution, manufacturing, real estate, education and residential communities.',
+          path: '/solutions',
+          category: 'Business software',
+        })}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(solutionFaqs)) }}
-      />
+      <JsonLd data={faqSchema(solutionFaqs)} />
 
       <PageHero
         eyebrow="Industry solutions"
