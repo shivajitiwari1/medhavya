@@ -1,6 +1,5 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { motion } from 'framer-motion'
 import { X, ExternalLink } from 'lucide-react'
 
 interface VideoModalProps {
@@ -11,45 +10,37 @@ interface VideoModalProps {
 }
 
 export default function VideoModal({ title, videoUrl, liveUrl, onClose }: VideoModalProps) {
-  const dialogRef = useRef<HTMLDivElement>(null)
+  const dialogRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-
+    const dialog = dialogRef.current
+    const trigger = document.activeElement
+    dialog?.showModal()
     const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    dialogRef.current?.focus()
 
     return () => {
-      window.removeEventListener('keydown', onKey)
+      dialog?.close()
       document.body.style.overflow = prevOverflow
+      if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus()
     }
-  }, [onClose])
+  }, [])
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.2 }}
-      onClick={onClose}
-      className="fixed inset-0 z-[9998] flex items-center justify-center p-4 bg-black/88 backdrop-blur-sm"
-    >
-      <motion.div
+      <dialog
         ref={dialogRef}
-        tabIndex={-1}
-        role="dialog"
-        aria-modal="true"
         aria-label={`${title} — video walkthrough`}
-        initial={{ opacity: 0, scale: 0.96, y: 12 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.96, y: 12 }}
-        transition={{ duration: 0.22, ease: 'easeOut' }}
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-4xl glass rounded-2xl overflow-hidden outline-none"
+        onCancel={(event) => {
+          event.preventDefault()
+          onClose()
+        }}
+        onClick={(event) => {
+          if (event.target !== event.currentTarget) return
+          const bounds = event.currentTarget.getBoundingClientRect()
+          if (event.clientX < bounds.left || event.clientX > bounds.right ||
+            event.clientY < bounds.top || event.clientY > bounds.bottom) onClose()
+        }}
+        className="fixed inset-0 m-auto w-[calc(100%-2rem)] max-w-4xl overflow-hidden rounded-2xl border bg-[var(--bg-elevated)] text-[var(--text-primary)] backdrop:bg-black/85"
       >
         {/* Header */}
         <div className="flex items-center justify-between gap-3 px-4 py-3 border-b border-[var(--border-glass)]">
@@ -90,7 +81,6 @@ export default function VideoModal({ title, videoUrl, liveUrl, onClose }: VideoM
             </a>
           </div>
         )}
-      </motion.div>
-    </motion.div>
+      </dialog>
   )
 }

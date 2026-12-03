@@ -1,8 +1,5 @@
-'use client'
-
 import Link from 'next/link'
-import { motion } from 'framer-motion'
-import { ArrowRight, Check } from 'lucide-react'
+import { Check } from 'lucide-react'
 import { services } from '@/data/services'
 
 const proofPoints = [
@@ -25,27 +22,19 @@ export default function ServicesHero() {
       />
 
       <div className="container-page relative">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55 }}
-          className="max-w-3xl"
-        >
-          <span className="eyebrow">What we offer</span>
+        <div className="max-w-3xl">
+          <span className="eyebrow">Medhavya services</span>
           <h1 className="heading-xl mt-5">
-            Eight capabilities.
-            <br />
-            <span className="text-gradient">One accountable team.</span>
+            Software engineering and AI services
           </h1>
           <p className="lead mt-5 max-w-2xl">
-            Strategy, design, engineering and AI under one roof — so you are not
-            coordinating three vendors to ship one product. Start with a service
-            below or bring us the messy, cross-functional problem.
+            Explore web development, business systems, AI automation and integrations.
+            Share your requirements to scope a project across these services.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact" className="btn btn-primary">
-              Scope your project <ArrowRight size={15} />
+              Scope your project
             </Link>
             <Link href="/portfolio" className="btn btn-ghost">
               See live work
@@ -63,7 +52,7 @@ export default function ServicesHero() {
               </span>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         <div className="mt-12 flex flex-wrap gap-2 border-t border-[var(--border-glass)] pt-5">
           {services.map((service) => {

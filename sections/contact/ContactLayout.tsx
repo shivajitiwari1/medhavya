@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
@@ -20,6 +20,7 @@ import {
 import { services } from '@/data/services'
 import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/BrandIcons'
 import { cn } from '@/lib/utils'
+import { PROJECT_BUDGET_OPTIONS, PROJECT_TIMELINE_OPTIONS } from '@/lib/site'
 
 interface ContactFormData {
   name: string
@@ -31,6 +32,7 @@ interface ContactFormData {
   timeline: string
   message: string
   website: string
+  consent: boolean
 }
 
 type FormErrors = Partial<Record<keyof ContactFormData, string>>
@@ -45,6 +47,7 @@ const EMPTY_FORM: ContactFormData = {
   timeline: '',
   message: '',
   website: '',
+  consent: false,
 }
 
 const serviceOptions = [
@@ -54,21 +57,6 @@ const serviceOptions = [
     slug: service.slug,
   })),
   { label: 'Other / not sure yet', value: 'Other', slug: '' },
-]
-
-const budgetOptions = [
-  'Under ₹25k / $300',
-  '₹25k – ₹1L / $300 – $1,200',
-  '₹1L – ₹3L / $1,200 – $3,600',
-  '₹3L+ / $3,600+',
-  'Not sure yet',
-]
-
-const timelineOptions = [
-  'As soon as possible',
-  'Within 1–2 months',
-  'In 3–6 months',
-  'Just exploring',
 ]
 
 const inputClass =
@@ -98,6 +86,13 @@ export default function ContactLayout() {
   const [formError, setFormError] = useState<string | null>(null)
   const [submittedName, setSubmittedName] = useState('')
   const [interest, setInterest] = useState<string | null>(null)
+  const submissionKey = useRef('')
+  const sending = useRef(false)
+  const successPanel = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (status === 'success') successPanel.current?.focus()
+  }, [status])
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
@@ -124,7 +119,10 @@ export default function ContactLayout() {
     event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
   ) => {
     const { name, value } = event.target
-    setForm((current) => ({ ...current, [name]: value }))
+    submissionKey.current = ''
+    const fieldValue = event.target instanceof HTMLInputElement && event.target.type === 'checkbox'
+      ? event.target.checked : value
+    setForm((current) => ({ ...current, [name]: fieldValue }))
     setErrors((current) => {
       if (!current[name as keyof ContactFormData]) return current
       const next = { ...current }
@@ -150,12 +148,13 @@ export default function ContactLayout() {
     if (form.message.trim().length < 10) {
       nextErrors.message = 'Please tell us at least a sentence about the project.'
     }
+    if (!form.consent) nextErrors.consent = 'Please confirm how we may use your details.'
     return nextErrors
   }
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
-    if (status === 'sending') return
+    if (sending.current) return
 
     const nextErrors = validate()
     if (Object.keys(nextErrors).length > 0) {
@@ -167,13 +166,18 @@ export default function ContactLayout() {
     }
 
     setStatus('sending')
+    sending.current = true
+    submissionKey.current ||= globalThis.crypto?.randomUUID?.() || ''
     setFormError(null)
     setErrors({})
 
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          ...(submissionKey.current && { 'idempotency-key': submissionKey.current }),
+        },
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
@@ -184,6 +188,8 @@ export default function ContactLayout() {
           timeline: form.timeline,
           message: form.message.trim(),
           website: form.website,
+          consent: form.consent,
+          source: new URLSearchParams(window.location.search).get('source') || 'contact-form',
         }),
       })
 
@@ -203,6 +209,7 @@ export default function ContactLayout() {
       setSubmittedName(form.name.trim().split(/\s+/)[0])
       setStatus('success')
       setForm(EMPTY_FORM)
+      submissionKey.current = ''
       setInterest(null)
     } catch (error) {
       setStatus('error')
@@ -211,6 +218,8 @@ export default function ContactLayout() {
           ? error.message
           : 'We could not send your message. Please email us directly.'
       )
+    } finally {
+      sending.current = false
     }
   }
 
@@ -357,7 +366,7 @@ export default function ContactLayout() {
                       Takes about two minutes. No obligation.
                     </p>
                   </div>
-                  <span className="badge-dot inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.07] px-3 py-1.5 text-[0.68rem] font-medium text-emerald-600 dark:text-emerald-400">
+                  <span className="badge-dot inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/[0.07] px-3 py-1.5 text-[0.68rem] font-medium text-emerald-800 dark:text-emerald-400">
                     <span className="size-1.5 rounded-full bg-emerald-500" />
                     Accepting new projects
                   </span>
@@ -375,11 +384,14 @@ export default function ContactLayout() {
                   {status === 'success' ? (
                     <motion.div
                       key="success"
+                      ref={successPanel}
+                      tabIndex={-1}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.35 }}
                       className="py-6 text-center"
+                      role="status"
                     >
                       <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-500">
                         <CheckCircle2 size={28} />
@@ -547,7 +559,7 @@ export default function ContactLayout() {
                             className={inputClass}
                           >
                             <option value="">Prefer not to say</option>
-                            {budgetOptions.map((option) => (
+                            {PROJECT_BUDGET_OPTIONS.map((option) => (
                               <option key={option} value={option}>
                                 {option}
                               </option>
@@ -568,7 +580,7 @@ export default function ContactLayout() {
                           className={inputClass}
                         >
                           <option value="">Select a timeline</option>
-                          {timelineOptions.map((option) => (
+                          {PROJECT_TIMELINE_OPTIONS.map((option) => (
                             <option key={option} value={option}>
                               {option}
                             </option>
@@ -624,6 +636,20 @@ export default function ContactLayout() {
                         />
                       </div>
 
+                      <div>
+                        <label className="flex items-start gap-3 text-sm leading-relaxed text-[var(--text-primary)]">
+                          <input id="consent" name="consent" type="checkbox" checked={form.consent}
+                            onChange={handleChange} required aria-invalid={Boolean(errors.consent)}
+                            aria-describedby={errors.consent ? 'consent-error' : undefined}
+                            className="mt-1 size-4 shrink-0 accent-brand-orange" />
+                          <span>
+                            I agree that Medhavya may use these details to respond to my enquiry.
+                            Read the <Link href="/privacy" className="underline underline-offset-2">privacy policy</Link>.
+                          </span>
+                        </label>
+                        {errors.consent && <p role="alert" id="consent-error" className="mt-2 text-sm text-red-500">{errors.consent}</p>}
+                      </div>
+
                       <div aria-live="polite">
                         {status === 'error' && formError && (
                           <p
@@ -661,8 +687,7 @@ export default function ContactLayout() {
 
                       <p className="flex items-start gap-2 text-[0.68rem] leading-relaxed text-[var(--text-dim)]">
                         <ShieldCheck size={13} className="mt-px shrink-0 text-emerald-500" />
-                        Your details stay private. We sign an NDA on request and never
-                        share your brief.
+                        Keep credentials and confidential documents out of your initial brief.
                       </p>
                     </motion.form>
                   )}

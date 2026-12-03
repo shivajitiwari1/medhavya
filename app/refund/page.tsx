@@ -1,21 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { COMPANY_NAME } from '@/lib/site'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Refund & Cancellation Policy',
   description: 'Medhavya refund and cancellation policy for software development projects.',
-  alternates: { canonical: 'https://medhavya.com/refund' },
-  openGraph: {
-    title: 'Refund & Cancellation Policy | Medhavya',
-    description: 'Medhavya refund and cancellation policy for software development projects.',
-    url: 'https://medhavya.com/refund',
-  },
-  twitter: {
-    title: 'Refund & Cancellation Policy | Medhavya',
-    description: 'Medhavya refund and cancellation policy for software development projects.',
-  },
-}
+  path: '/refund',
+})
 
 export default function RefundPage() {
   return (

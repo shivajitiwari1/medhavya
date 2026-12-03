@@ -1,21 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { COMPANY_NAME } from '@/lib/site'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
   description: 'How Medhavya collects, uses, and protects your personal information.',
-  alternates: { canonical: 'https://medhavya.com/privacy' },
-  openGraph: {
-    title: 'Privacy Policy | Medhavya',
-    description: 'How Medhavya collects, uses, and protects your personal information.',
-    url: 'https://medhavya.com/privacy',
-  },
-  twitter: {
-    title: 'Privacy Policy | Medhavya',
-    description: 'How Medhavya collects, uses, and protects your personal information.',
-  },
-}
+  path: '/privacy',
+})
 
 export default function PrivacyPage() {
   return (
@@ -31,7 +23,7 @@ export default function PrivacyPage() {
             <p>When you use our contact form or communicate with us, we collect:</p>
             <ul className="list-disc pl-6 mt-2 space-y-1">
               <li>Your name and email address</li>
-              <li>Phone number (optional)</li>
+              <li>Phone number, which the demo form requires and the contact form accepts optionally</li>
               <li>Project details and messages you send us</li>
               <li>Browser type and IP address (via server logs)</li>
             </ul>
@@ -51,12 +43,12 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">3. Data Storage & Security</h2>
-            <p>Your data is transmitted over encrypted HTTPS connections. Contact form submissions are delivered via secure Gmail SMTP. We do not store form submissions in any database — they are delivered directly to our team inbox.</p>
+            <p>On our public website, form submissions travel over HTTPS. Medhavya uses the details to review and respond to the request. Depending on the service configuration, Medhavya may route the enquiry to its team inbox or store it in its private enquiry system.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">4. Cookies</h2>
-            <p>This website uses minimal session cookies necessary for the site to function. We do not use tracking cookies or advertising cookies. We do not use Google Analytics or similar tracking tools unless explicitly stated.</p>
+            <p>The browser can remember your display preference and the current chat session. The website can count homepage consultation clicks and completed enquiries in aggregate without setting analytics cookies.</p>
           </section>
 
           <section>

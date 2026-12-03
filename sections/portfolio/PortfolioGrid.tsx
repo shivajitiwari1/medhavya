@@ -27,10 +27,12 @@ export default function PortfolioGrid() {
             <button
               key={f}
               onClick={() => setActive(f)}
+              type="button"
+              aria-pressed={active === f}
               className={cn(
                 'px-5 py-2 rounded-full text-sm font-medium capitalize transition-all duration-200',
                 active === f
-                  ? 'bg-brand-orange text-white'
+                  ? 'bg-brand-orange text-[#210d04]'
                   : 'glass text-[var(--text-muted)] hover:text-[color:var(--accent-orange)]'
               )}
             >
@@ -68,7 +70,7 @@ export default function PortfolioGrid() {
                       aria-label={`Play ${project.title} video walkthrough`}
                       className="absolute inset-0 flex items-center justify-center bg-black/35 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity duration-300 cursor-pointer"
                     >
-                      <span className="flex items-center justify-center w-14 h-14 rounded-full bg-brand-orange text-white shadow-xl">
+                      <span className="flex items-center justify-center w-14 h-14 rounded-full bg-brand-orange text-[#210d04] shadow-xl">
                         <Play size={22} className="ml-0.5" fill="currentColor" />
                       </span>
                     </button>
@@ -113,7 +115,7 @@ export default function PortfolioGrid() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 flex items-center justify-center gap-1.5 text-xs py-2 bg-brand-orange text-white rounded-lg font-medium hover:bg-brand-deep transition-colors duration-200"
+                        className="flex-1 flex items-center justify-center gap-1.5 text-xs py-2 bg-brand-orange text-[#210d04] rounded-lg font-medium hover:bg-brand-glow transition-colors duration-200"
                       >
                         <ExternalLink size={12} />
                         Live Preview

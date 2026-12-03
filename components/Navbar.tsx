@@ -81,6 +81,8 @@ export default function Navbar() {
   const [mobileGroup, setMobileGroup] = useState<string | null>(null)
   const pathname = usePathname()
   const headerRef = useRef<HTMLElement>(null)
+  const mobileToggle = useRef<HTMLButtonElement>(null)
+  const mobilePanel = useRef<HTMLDivElement>(null)
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
@@ -100,6 +102,7 @@ export default function Navbar() {
     if (!mobileOpen) return
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    mobilePanel.current?.querySelector('a')?.focus()
     return () => {
       document.body.style.overflow = previous
     }
@@ -108,6 +111,7 @@ export default function Navbar() {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (mobileToggle.current?.getAttribute('aria-expanded') === 'true') mobileToggle.current.focus()
         setMobileOpen(false)
         setOpenMenu(null)
       }
@@ -276,6 +280,7 @@ export default function Navbar() {
         <div className="flex items-center gap-1 lg:hidden">
           <ThemeToggle />
           <button
+            ref={mobileToggle}
             type="button"
             className="inline-flex size-10 items-center justify-center rounded-xl text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)]"
             onClick={() => setMobileOpen((open) => !open)}
@@ -294,6 +299,7 @@ export default function Navbar() {
             <motion.button
               type="button"
               aria-label="Close menu"
+              tabIndex={-1}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -302,6 +308,7 @@ export default function Navbar() {
             />
             <motion.div
               id="mobile-menu"
+              ref={mobilePanel}
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
@@ -311,7 +318,7 @@ export default function Navbar() {
             >
               <div className="container-page py-6">
                 <ul className="space-y-1">
-                  {navItems.map((item, index) => {
+                  {navItems.map((item) => {
                     const expanded = mobileGroup === item.label
                     const active = isActive(pathname, item.href)
                     return (
@@ -323,9 +330,6 @@ export default function Navbar() {
                                 href={item.href}
                                 className="flex flex-1 items-baseline gap-3 py-3.5"
                               >
-                                <span className="font-mono text-[0.65rem] text-[var(--text-dim)]">
-                                  {String(index + 1).padStart(2, '0')}
-                                </span>
                                 <span
                                   className={cn(
                                     'font-display text-xl font-semibold',
@@ -385,9 +389,6 @@ export default function Navbar() {
                             aria-current={active ? 'page' : undefined}
                             className="flex items-baseline gap-3 border-b border-[var(--border-glass)] py-3.5"
                           >
-                            <span className="font-mono text-[0.65rem] text-[var(--text-dim)]">
-                              {String(index + 1).padStart(2, '0')}
-                            </span>
                             <span
                               className={cn(
                                 'font-display text-xl font-semibold',
@@ -403,6 +404,12 @@ export default function Navbar() {
                       </li>
                     )
                   })}
+                    <li className="border-b border-[var(--border-glass)]">
+                      <Link href="/portfolio" aria-current={pathname === '/portfolio' ? 'page' : undefined}
+                        className="block py-3.5 font-display text-xl font-semibold text-[var(--text-primary)]">
+                        Portfolio
+                      </Link>
+                    </li>
                 </ul>
 
                 <div className="mt-6 flex flex-col gap-3">

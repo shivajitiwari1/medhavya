@@ -2,24 +2,14 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ArrowLeft, ArrowRight, Briefcase, Layers, MessageSquare, Sparkles } from 'lucide-react'
 import { COMPANY_NAME } from '@/lib/site'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Careers — Work With Medhavya',
   description:
     'MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) is a remote-first business software company. We have no open positions right now, but we keep strong developer, designer and AI profiles on file. Send your work.',
-  alternates: { canonical: 'https://medhavya.com/careers' },
-  openGraph: {
-    url: 'https://medhavya.com/careers',
-    title: 'Careers | Medhavya',
-    description:
-      'No open roles today, but we keep strong developer, designer and AI profiles on file. Send your portfolio and a short note.',
-  },
-  twitter: {
-    title: 'Careers | Medhavya',
-    description:
-      'No open roles today, but we keep strong developer, designer and AI profiles on file. Send your portfolio and a short note.',
-  },
-}
+  path: '/careers',
+})
 
 const perks = [
   {

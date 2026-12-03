@@ -13,6 +13,8 @@ import {
 import {
   DEMO_INTERESTS,
   INDUSTRY_OPTIONS,
+  PROJECT_BUDGET_OPTIONS,
+  PROJECT_TIMELINE_OPTIONS,
   resolveDemoInterest,
   whatsappUrl,
 } from '@/lib/site'
@@ -30,6 +32,8 @@ interface FormState {
   industry: string
   interest: string
   requirements: string
+  budget: string
+  timeline: string
   consent: boolean
   website: string
 }
@@ -44,6 +48,8 @@ const EMPTY_FORM: FormState = {
   industry: '',
   interest: '',
   requirements: '',
+  budget: '',
+  timeline: '',
   consent: false,
   website: '',
 }
@@ -76,6 +82,8 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
     utmContent: '',
   })
   const successRef = useRef<HTMLDivElement>(null)
+  const submissionKey = useRef('')
+  const submittingRef = useRef(false)
 
   useEffect(() => {
     if (!reference) return
@@ -89,8 +97,8 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
     const params = new URLSearchParams(window.location.search)
     setTracking({
       source: params.get('source') || 'demo-form',
-      pagePath: `${window.location.pathname}${window.location.search}`,
-      referrer: document.referrer.slice(0, 500),
+      pagePath: window.location.pathname,
+      referrer: document.referrer,
       utmSource: params.get('utm_source') || '',
       utmMedium: params.get('utm_medium') || '',
       utmCampaign: params.get('utm_campaign') || '',
@@ -100,6 +108,7 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
   }, [])
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
+    submissionKey.current = ''
     setForm((current) => ({ ...current, [key]: value }))
     setErrors((current) => ({ ...current, [key]: undefined }))
     setServerError('')
@@ -130,6 +139,7 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    if (submittingRef.current) return
     setServerError('')
     const nextErrors = validate()
     const firstError = Object.keys(nextErrors)[0]
@@ -139,10 +149,15 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
     }
 
     setSubmitting(true)
+    submittingRef.current = true
+    submissionKey.current ||= globalThis.crypto?.randomUUID?.() || ''
     try {
       const response = await fetch('/api/leads', {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: {
+          'content-type': 'application/json',
+          ...(submissionKey.current && { 'idempotency-key': submissionKey.current }),
+        },
         body: JSON.stringify({
           name: form.name.trim(),
           email: form.email.trim(),
@@ -151,6 +166,8 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
           industry: form.industry,
           interest: form.interest,
           requirements: form.requirements.trim(),
+          budget: form.budget,
+          timeline: form.timeline,
           consent: form.consent,
           website: form.website,
           ...tracking,
@@ -178,11 +195,13 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
       }
 
       setReference(payload.reference || '')
+      submissionKey.current = ''
     } catch {
       setServerError(
         'We could not reach the server. Please try again or message us on WhatsApp.'
       )
     } finally {
+      submittingRef.current = false
       setSubmitting(false)
     }
   }
@@ -412,6 +431,19 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
             </p>
           )}
         </div>
+
+        {([
+          { field: 'budget', label: 'Budget range (optional)', choices: PROJECT_BUDGET_OPTIONS },
+          { field: 'timeline', label: 'Timeline (optional)', choices: PROJECT_TIMELINE_OPTIONS },
+        ] as const).map(({ field, label, choices }) => (
+          <label key={field} className="grid gap-1.5 text-sm font-medium text-[var(--text-muted)]">
+            {label}
+            <select name={field} value={form[field]} onChange={(event) => update(field, event.target.value)} className={inputClass}>
+              <option value="">Prefer not to say</option>
+              {choices.map((option) => <option key={option}>{option}</option>)}
+            </select>
+          </label>
+        ))}
 
         <div className="sm:col-span-2">
           <label htmlFor="demo-requirements" className="mb-1.5 block text-xs font-medium text-[var(--text-muted)]">

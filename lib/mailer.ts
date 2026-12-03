@@ -66,7 +66,7 @@ export function getMailConfig(): MailConfig | null {
 }
 
 export function isMailConfigured(): boolean {
-  return getMailConfig() !== null
+  return process.env.MAIL_MODE === 'mock' || getMailConfig() !== null
 }
 
 /**
@@ -74,6 +74,13 @@ export function isMailConfigured(): boolean {
  * request — the first message validates the connection.
  */
 export function getTransporter(): { transporter: Transporter; from: string } {
+  if (process.env.MAIL_MODE === 'mock') {
+    cached ??= {
+      transporter: nodemailer.createTransport({ jsonTransport: true, disableFileAccess: true, disableUrlAccess: true }),
+      from: 'test@example.invalid',
+    }
+    return cached
+  }
   const config = getMailConfig()
   if (!config) {
     throw new Error('Email service is not configured')
@@ -85,6 +92,7 @@ export function getTransporter(): { transporter: Transporter; from: string } {
         host: config.host,
         port: config.port,
         secure: config.secure,
+        requireTLS: !config.secure,
         auth: config.auth,
         connectionTimeout: 12_000,
         greetingTimeout: 12_000,

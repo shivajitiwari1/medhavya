@@ -1,5 +1,6 @@
-import { mkdir, appendFile } from 'node:fs/promises'
+import { mkdir, appendFile, realpath } from 'node:fs/promises'
 import path from 'node:path'
+import { ensurePrivatePath } from './private-path'
 
 export interface ValidatedLead {
   id: string
@@ -11,6 +12,8 @@ export interface ValidatedLead {
   industry: string
   interest: string
   requirements: string
+  budget: string
+  timeline: string
   consent: true
   consentAt: string
   source: string
@@ -41,7 +44,7 @@ function headerSafe(value: string): string {
   return value.replace(/[\r\n]+/g, ' ').trim()
 }
 
-export function validateLead(raw: Record<string, unknown>): LeadValidationResult {
+export function validateLead(raw: Record<string, unknown>, form: 'demo' | 'contact' = 'demo'): LeadValidationResult {
   const name = clean(raw.name, 80)
   const email = clean(raw.email, 254).toLowerCase()
   const phone = clean(raw.phone, 30)
@@ -52,19 +55,19 @@ export function validateLead(raw: Record<string, unknown>): LeadValidationResult
   const errors: Record<string, string> = {}
 
   if (name.length < 2) errors.name = 'Please enter your full name.'
-  else if (!headerSafe(name)) errors.name = 'Please remove line breaks from your name.'
+  else if (/[\r\n]/.test(name)) errors.name = 'Please remove line breaks from your name.'
 
   if (!EMAIL_PATTERN.test(email) || !headerSafe(email)) {
     errors.email = 'Please enter a valid business email address.'
   }
 
-  if (!phone) errors.phone = 'Please enter a phone number so we can reach you.'
-  else if (!PHONE_PATTERN.test(phone) || !headerSafe(phone)) {
+  if (!phone && form === 'demo') errors.phone = 'Please enter a phone number so we can reach you.'
+  else if (phone && !PHONE_PATTERN.test(phone)) {
     errors.phone = 'Please enter a valid phone number.'
   }
 
-  if (company.length < 2) errors.company = 'Please enter your company or business name.'
-  if (!industry) errors.industry = 'Please select your industry.'
+  if (form === 'demo' && company.length < 2) errors.company = 'Please enter your company or business name.'
+  if (form === 'demo' && !industry) errors.industry = 'Please select your industry.'
   if (!interest) errors.interest = 'Please select a product or service.'
   if (requirements.length < 10) {
     errors.requirements = 'Please share at least a short description of your requirement.'
@@ -89,11 +92,13 @@ export function validateLead(raw: Record<string, unknown>): LeadValidationResult
       industry: headerSafe(industry),
       interest: headerSafe(interest),
       requirements: requirements.trim(),
+      budget: clean(raw.budget, 60),
+      timeline: clean(raw.timeline, 60),
       consent: true,
       consentAt,
       source: headerSafe(clean(raw.source, 120) || 'website'),
-      pagePath: clean(raw.pagePath, 300),
-      referrer: clean(raw.referrer, 500),
+      pagePath: clean(raw.pagePath, 300).split(/[?#]/, 1)[0],
+      referrer: referrerOrigin(raw.referrer),
       utmSource: clean(raw.utmSource, 120),
       utmMedium: clean(raw.utmMedium, 120),
       utmCampaign: clean(raw.utmCampaign, 160),
@@ -101,6 +106,15 @@ export function validateLead(raw: Record<string, unknown>): LeadValidationResult
       utmContent: clean(raw.utmContent, 160),
       status: 'new',
     },
+  }
+}
+
+function referrerOrigin(value: unknown) {
+  try {
+    const url = new URL(clean(value, 500))
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : ''
+  } catch {
+    return ''
   }
 }
 
@@ -112,7 +126,7 @@ export interface LeadStoreResult {
 
 function resolveLeadDirectory(): string | null {
   const configured = process.env.LEAD_STORAGE_DIR?.trim()
-  if (configured) return path.resolve(configured)
+  if (configured) return ensurePrivatePath(configured)
 
   // Local development and preview environments get a convenient JSONL store.
   // Production should configure LEAD_STORAGE_DIR (persistent disk) or
@@ -128,7 +142,8 @@ async function storeToFile(lead: ValidatedLead): Promise<string | null> {
   const directory = resolveLeadDirectory()
   if (!directory) return null
 
-  await mkdir(directory, { recursive: true })
+  await mkdir(directory, { recursive: true, mode: 0o700 })
+  ensurePrivatePath(await realpath(/* turbopackIgnore: true */ directory))
   const filename = `leads-${lead.receivedAt.slice(0, 7)}.jsonl`
   await appendFile(path.join(directory, filename), `${JSON.stringify(lead)}\n`, {
     encoding: 'utf8',
@@ -138,6 +153,7 @@ async function storeToFile(lead: ValidatedLead): Promise<string | null> {
 }
 
 async function storeToWebhook(lead: ValidatedLead): Promise<boolean> {
+  if (process.env.MAIL_MODE === 'mock') return false
   const url = process.env.LEAD_WEBHOOK_URL?.trim()
   if (!url) return false
 
@@ -156,6 +172,7 @@ async function storeToWebhook(lead: ValidatedLead): Promise<boolean> {
       body: JSON.stringify({ type: 'lead.created', lead }),
       signal: controller.signal,
       cache: 'no-store',
+      redirect: 'error',
     })
 
     return response.ok
@@ -173,30 +190,25 @@ export async function persistLead(lead: ValidatedLead): Promise<LeadStoreResult>
   const channels: string[] = []
   const failures: string[] = []
 
-  const configuredFile = Boolean(process.env.LEAD_STORAGE_DIR) || process.env.NODE_ENV !== 'production'
+  const configuredFile = Boolean(process.env.LEAD_STORAGE_DIR) ||
+    (process.env.NODE_ENV !== 'production' && !process.env.LEAD_DATABASE_PATH)
   if (configuredFile) {
     try {
       const file = await storeToFile(lead)
       if (file) channels.push('file')
-    } catch (error) {
+    } catch {
       failures.push('file')
-      console.error(
-        'Lead storage: file write failed:',
-        error instanceof Error ? error.message : String(error)
-      )
+      console.error(JSON.stringify({ event: 'lead_file_failed', requestId: lead.id }))
     }
   }
 
-  if (process.env.LEAD_WEBHOOK_URL) {
+  if (process.env.LEAD_WEBHOOK_URL && process.env.MAIL_MODE !== 'mock') {
     try {
       if (await storeToWebhook(lead)) channels.push('webhook')
       else failures.push('webhook')
-    } catch (error) {
+    } catch {
       failures.push('webhook')
-      console.error(
-        'Lead storage: webhook failed:',
-        error instanceof Error ? error.message : String(error)
-      )
+      console.error(JSON.stringify({ event: 'lead_webhook_failed', requestId: lead.id }))
     }
   }
 

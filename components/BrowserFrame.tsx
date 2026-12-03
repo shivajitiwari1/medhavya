@@ -23,10 +23,10 @@ const categoryLabel: Record<string, string> = {
 }
 
 const categoryColor: Record<string, string> = {
-  web: 'bg-blue-500/90',
-  erp: 'bg-orange-500/90',
-  ai: 'bg-purple-500/90',
-  saas: 'bg-teal-500/90',
+  web: 'bg-blue-700',
+  erp: 'bg-orange-800',
+  ai: 'bg-purple-700',
+  saas: 'bg-teal-800',
 }
 
 export default function BrowserFrame({

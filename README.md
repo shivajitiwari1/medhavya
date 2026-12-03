@@ -1,114 +1,43 @@
-# MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) — AI automation, SaaS products and business software
+# Medhavya
 
-Marketing site and demo-request system for **[medhavya.com](https://medhavya.com)**.
-Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS v4.
+The Medhavya marketing site combines product and service discovery, a portfolio, technical articles and consultation requests. It uses Next.js App Router, React, TypeScript and Tailwind CSS.
 
-## What is inside
+## Run locally
 
-- **Marketing site** — home, products (StockFlow, AI Lead Assistant, Document AI), AI
-  automation services, industry solutions, pricing, custom software services, portfolio,
-  about, blog, documentation, FAQ, contact and legal pages.
-- **Demo request form** — validated lead route that stores enquiries, sends an owner
-  notification and a branded auto-reply over Hostinger SMTP, and supports optional webhook
-  delivery and UTM tracking.
-- **Medha chatbot** — a Groq-backed assistant grounded in the site's published products,
-  availability, pricing, process and FAQ data, with a local keyword fallback when the API
-  is unavailable.
-- **SEO** — metadata and Open Graph images per route, JSON-LD (Organization, Service,
-  Product, FAQ, Article, Breadcrumb), sitemap, robots and an IndexNow endpoint.
-- **Design system** — dark-first glassmorphism with an orange/navy palette, light-mode
-  support, motion, accessible focus states and reduced-motion handling.
+Use Node.js 24 LTS or Node.js 22.16+. The production build uses bundled fonts.
 
-## Getting started
-
-```bash
-npm install
-cp .env.example .env.local
+```sh
+npm ci
 npm run dev
 ```
 
-The site runs at <http://localhost:3000>.
+The development site runs at `http://localhost:3000`. Use [.env.example](.env.example) as the configuration reference. Set `MAIL_MODE=mock` in local or staging environments that use synthetic submissions. Mock mode uses an in-process transport and suppresses the lead webhook.
 
-## Environment variables
+## Verify changes
 
-Copy `.env.example` to `.env.local` and fill in the values. Only `SMTP_*` and
-`GROQ_API_KEY` are needed for email delivery and the live chatbot; everything else has a
-sensible default.
+```sh
+npm run lint
+npm run typecheck
+npm run build
+npx playwright-core install chromium
+npm test
+```
 
-| Variable | Purpose |
+The Playwright suite launches the production build at `127.0.0.1:3419` with isolated synthetic data and mock mail. Set `QA_BROWSER_PATH` to an installed Chromium-based executable to reuse it. Screenshots, metadata and accessibility output are in the ignored `test-recordings/enterprise/after/` directory.
+
+## Operate the website
+
+| Setting | Purpose |
 | --- | --- |
-| `CONTACT_EMAIL` | Inbox that receives enquiries |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE` | Outgoing mail server (Hostinger: `smtp.hostinger.com`, `465`, `true`) |
-| `SMTP_USER`, `SMTP_PASS` | Mailbox login. `SMTP_PASS` enables SMTP; without it Gmail fallback is used if configured |
-| `SMTP_FROM` | Optional From address (defaults to `SMTP_USER`) |
-| `GMAIL_USER`, `GMAIL_APP_PASSWORD` | Development fallback when SMTP is not configured |
-| `GROQ_API_KEY` | Server-side Groq key for the chatbot |
-| `GROQ_MODEL` | Groq model ID (default `openai/gpt-oss-120b`) |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp number in international format, digits only |
-| `LEAD_NOTIFICATION_EMAIL` | Optional owner-notification recipient (defaults to `CONTACT_EMAIL`) |
-| `LEAD_STORAGE_DIR` | Persistent directory for JSONL lead storage in production |
-| `LEAD_WEBHOOK_URL` | Optional CRM or automation webhook for new leads |
-| `LEAD_WEBHOOK_SECRET` | Shared secret sent as `x-medhavya-lead-secret` |
-| `GOOGLE_SITE_VERIFICATION` | Optional Search Console verification token |
-| `INDEXNOW_SECRET` | Bearer token for `/api/indexnow`; the endpoint is disabled without it |
+| `CONTACT_EMAIL`, `LEAD_NOTIFICATION_EMAIL` | Approved inboxes for contact and demo requests |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM` | Existing SMTP transport. Gmail fallback is available using `GMAIL_USER` and `GMAIL_APP_PASSWORD`. |
+| `MAIL_MODE` | Set to `mock` for isolated tests and previews. Live environments use configured SMTP. |
+| `LEAD_DATABASE_PATH` | Optional SQLite file on a private persistent volume. Enables durable idempotency, lead management data and aggregate conversion counts. |
+| `LEAD_ADMIN_PASSWORD`, `LEAD_REVIEWER_PASSWORD` | Separate high-entropy secrets of at least 24 characters for the `admin` and optional `reviewer` accounts. |
+| `LEAD_STORAGE_DIR`, `LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_SECRET` | Optional existing JSONL and CRM delivery paths. Treat both as personal data stores. |
+| `TRUSTED_CLIENT_IP_HEADER` | Single-IP header set and overwritten by a trusted ingress. On Vercel the default is `x-vercel-forwarded-for`. |
+| `AI_ASSISTANT_PROVIDER` | Defaults to disabled model selection. The public curated site guide remains available. Use `mock` in QA or `ollama` with an approved local model. |
+| `OLLAMA_MODEL`, `OLLAMA_CHAT_URL` | Optional model name and loopback chat URL. The default URL is `http://127.0.0.1:11434/api/chat`. |
+| `GOOGLE_SITE_VERIFICATION`, `INDEXNOW_SECRET` | Optional Search Console verification and authenticated IndexNow submission. |
 
-Secrets never reach the browser: `SMTP_PASS`, `GROQ_API_KEY` and the lead storage settings
-are only read inside server routes.
-
-## Scripts
-
-```bash
-npm run dev      # local development (Turbopack)
-npm run build    # production build
-npm start        # serve the production build
-npm run lint     # ESLint
-```
-
-## Project structure
-
-```text
-app/            routes, metadata, API routes (leads, contact, chat, indexnow)
-components/     shared UI (Navbar, Footer, DemoForm, ProductPreview, Chatbot, Logo, ...)
-sections/       page-level composed sections
-data/           canonical content: products, automation, solutions, pricing, portfolio, blog, chatbot
-lib/            mailer, lead validation/storage, chatbot matching, system prompt, utilities
-public/         images, client logos and portfolio walkthrough videos
-```
-
-Content lives in `data/`. Pricing is centralised in `data/pricing.ts`, so plan and package
-changes flow to the pricing page, product pages and assistant prompt.
-
-## Security
-
-- Secrets are read only in server routes and never shipped to the browser.
-- Public API routes require JSON, enforce payload limits, validate and length-cap every
-  field, apply per-IP rate limits and reject cross-origin browser requests.
-- The demo and contact routes escape all HTML, strip header newlines, use a honeypot and
-  send over TLS with certificate verification. File and URL access is disabled in Nodemailer.
-- The chatbot treats model output as untrusted: only `http(s)`, `mailto:`, `tel:` and
-  internal paths can become links, so a prompt-injected reply cannot emit a
-  `javascript:` URL.
-- `/api/indexnow` fails closed until `INDEXNOW_SECRET` is configured:
-  `curl -H "Authorization: Bearer $INDEXNOW_SECRET" https://medhavya.com/api/indexnow`.
-- Production responses set HSTS, `X-Content-Type-Options`, `X-Frame-Options`,
-  `Referrer-Policy`, `Permissions-Policy`, COOP and a partial CSP that hardens framing,
-  forms and plugin embedding. API responses are `no-store` and `noindex`.
-- Report security issues to `shivajitiwari@medhavya.com`; see
-  `/.well-known/security.txt`.
-
-The in-memory rate limiters are per server instance. For high-traffic deployments, add
-Vercel WAF or a shared Redis-backed limiter in front of the API routes.
-
-## Deployment
-
-The project is linked to Vercel. Add the environment variables above to the project for
-Production, Preview and Development, then deploy:
-
-```bash
-vercel --prod
-```
-
-Hostinger SMTP requires the mailbox password in `SMTP_PASS`. If the password contains
-`#`, spaces or other special characters, wrap it in quotes in `.env.local`
-(`SMTP_PASS="..."`) so the env parser does not treat the rest of the line as a comment.
-Never commit `.env.local`.
+Configuration and lead files belong outside publicly served directories. Keep production secrets in the hosting environment. See [Release and operations](docs/release-operations.md) for staging, rollout, approval, backup and rollback.

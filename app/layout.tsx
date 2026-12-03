@@ -1,27 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
 import './globals.css'
 import ClientProviders from '@/components/ClientProviders'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import FloatingActions from '@/components/FloatingActions'
-import Chatbot from '@/components/Chatbot'
-import { COMPANY_NAME } from '@/lib/site'
-
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-})
-
-const SITE_URL = 'https://medhavya.com'
+import ChatLauncher from '@/components/ChatLauncher'
+import { COMPANY_NAME, SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -243,14 +229,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} ${GeistMono.variable} antialiased`}
+        className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
       >
         <ClientProviders>
+          <a href="#main-content" className="skip-link">Skip to content</a>
           <Navbar />
-          <main>{children}</main>
+          <main id="main-content" tabIndex={-1}>{children}</main>
           <Footer />
           <FloatingActions />
-          <Chatbot />
+          <ChatLauncher />
         </ClientProviders>
       </body>
     </html>

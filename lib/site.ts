@@ -39,8 +39,7 @@ export type DemoInterest = (typeof DEMO_INTERESTS)[number]
 
 /**
  * Convert a deep-linked interest into one of the canonical form options.
- * Exact matches win; otherwise a case-insensitive exact match is used. Unknown
- * values are left blank so the select never shows a value it cannot submit.
+ * Recognize the canonical name and product labels without the brand prefix.
  */
 export function resolveDemoInterest(value?: string | null): string {
   if (!value) return ''
@@ -48,7 +47,10 @@ export function resolveDemoInterest(value?: string | null): string {
   if (!normalized) return ''
 
   return (
-    DEMO_INTERESTS.find((interest) => interest.toLowerCase() === normalized) ?? ''
+    DEMO_INTERESTS.find((interest) => {
+      const label = interest.toLowerCase()
+      return label === normalized || label.replace(/^medhavya /, '') === normalized
+    }) ?? ''
   )
 }
 
@@ -81,4 +83,13 @@ export const INDUSTRY_OPTIONS = [
   'Professional Services',
   'Technology / SaaS',
   'Other',
+] as const
+
+export const PROJECT_BUDGET_OPTIONS = [
+  'Under ₹25k / $300', '₹25k – ₹1L / $300 – $1,200', '₹1L – ₹3L / $1,200 – $3,600',
+  '₹3L+ / $3,600+', 'Not sure yet',
+] as const
+
+export const PROJECT_TIMELINE_OPTIONS = [
+  'As soon as possible', 'Within 1–2 months', 'In 3–6 months', 'Just exploring',
 ] as const

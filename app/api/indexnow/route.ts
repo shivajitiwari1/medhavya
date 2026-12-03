@@ -1,26 +1,13 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
-import { blogPosts } from '@/data/blog'
-import { servicePages } from '@/data/servicePages'
+import sitemap from '@/app/sitemap'
+import { SITE_URL } from '@/lib/site'
+import { createRateLimit, limited } from '@/lib/security'
 
 export const runtime = 'nodejs'
 
 const INDEXNOW_KEY = '8b3f7a9c2e5d1f4a6b8c3d2e5f9a1b4c'
-const SITE = 'https://medhavya.com'
-
-const STATIC_URLS = [
-  '',
-  '/services',
-  '/portfolio',
-  '/about',
-  '/contact',
-  '/faq',
-  '/careers',
-  '/blog',
-  '/privacy',
-  '/terms',
-  '/refund',
-]
+const checkRate = createRateLimit(3)
 
 function isAuthorized(request: NextRequest): boolean {
   const configured = process.env.INDEXNOW_SECRET
@@ -49,11 +36,9 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: 'Not found.' }, { status: 404 })
   }
 
-  const urlList = [
-    ...STATIC_URLS.map((path) => `${SITE}${path}`),
-    ...servicePages.map((service) => `${SITE}/services/${service.slug}`),
-    ...blogPosts.map((post) => `${SITE}/blog/${post.slug}`),
-  ]
+  const retry = checkRate('indexing')
+  if (retry) return limited('Please wait before submitting again.', retry)
+  const urlList = sitemap().map(({ url }) => url)
 
   const results: Record<string, string> = {}
 
@@ -63,23 +48,29 @@ export async function GET(request: NextRequest) {
     'https://search.seznam.cz/indexnow',
   ]
 
-  for (const engine of engines) {
+  await Promise.all(engines.map(async (engine) => {
     try {
       const res = await fetch(engine, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json; charset=utf-8' },
         body: JSON.stringify({
-          host: 'medhavya.com',
+          host: new URL(SITE_URL).hostname,
           key: INDEXNOW_KEY,
-          keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
+          keyLocation: `${SITE_URL}/${INDEXNOW_KEY}.txt`,
           urlList,
         }),
+        signal: AbortSignal.timeout(5_000),
+        redirect: 'error',
       })
       results[engine] = `${res.status} ${res.statusText}`
-    } catch (error) {
-      results[engine] = `Error: ${error instanceof Error ? error.message : String(error)}`
+    } catch {
+      results[engine] = 'Unavailable'
     }
-  }
+  }))
 
   return NextResponse.json({ submitted: urlList.length, results })
+}
+
+export function HEAD() {
+  return new NextResponse(null, { status: 405, headers: { Allow: 'GET' } })
 }

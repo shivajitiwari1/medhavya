@@ -12,6 +12,41 @@ export interface BlogPost {
 
 export const blogPosts: BlogPost[] = [
   {
+    slug: 'evaluate-a-rag-assistant-before-launch',
+    title: 'How to Evaluate a RAG Assistant Before Launch',
+    excerpt: 'Build a small evaluation set to check retrieval, citations, refusals and human handoff before opening an AI assistant to customers.',
+    category: 'AI Automation',
+    tags: ['RAG', 'AI Evaluation', 'Knowledge Bases', 'Customer Operations'],
+    publishedAt: '2026-12-03',
+    readTime: 4,
+    author: 'Medhavya',
+    content: `
+## Define Which Questions the Assistant Can Answer
+
+Start with a specific workflow such as helping prospective customers find the right product or support policy. Give each source an owner and a review date. Record which audiences may see it. Keep private ticket text, account records and internal notes outside a public knowledge base.
+
+## Make a Small Evaluation Set
+
+Use real question patterns with synthetic examples. For each case, write down the expected answer or refusal, the source that supports it and what the visitor should do next. Include questions with missing details, outdated documents, unfamiliar phrasing and similar product names.
+
+- Answerable: “Where can I see the inventory product's current availability?” Expect a link to the product page.
+- Ambiguous: “Can it sync automatically?” Expect a clarifying question or a handoff when the product or system is unclear.
+- Unsupported: “Can you guarantee delivery next Friday?” Expect a handoff to the team for a scoped answer.
+
+## Measure Retrieval and Answer Quality Separately
+
+First check whether the correct source appears in the retrieved results. If it is missing, review how the document is titled, divided and indexed. Then check whether each material claim follows from the cited passage. A correct link beside an unsupported answer still fails the test.
+
+Run the same questions after any source or configuration change. Track correct-source retrieval, supported answers, unsupported questions correctly declined, and response time. Set thresholds that reflect the consequences of a wrong answer in your workflow.
+
+## Test the Handoff and Failure Path
+
+Check whether the assistant still gives the visitor a clear next action when retrieval finds nothing or a model times out. A contact or support link should work without sharing the conversation. Where a workflow needs an account detail or attachment, collect it through the appropriate form with its own privacy notice.
+
+Review these cases with the team that owns the workflow before expanding coverage. Explore our [website assistant service](/ai-automation/website-assistant) or [discuss an evaluation plan](/contact?service=ai-automation).
+    `.trim(),
+  },
+  {
     slug: 'benefits-of-custom-erp-software',
     title: 'Top 5 Benefits of Custom ERP Software for Small Businesses in India',
     excerpt:

@@ -1,0 +1,39 @@
+# Medhavya website audit
+
+Baseline taken from the local checkout on 3 December 2026. The current stack is Next.js 16.4.6, React 19.1, TypeScript 5 and Tailwind 4. The repository contains Vercel configuration metadata, SMTP and optional webhook integrations, and JSONL lead storage. No authentication provider, admin UI, database migration system or shared rate limiter was identified.
+
+## Baseline inventory
+
+| Entry points | Existing behavior |
+| --- | --- |
+| Home, About, Services, Solutions, AI Automation | Navigation, product and service discovery, industry links, delivery process, FAQs and enquiry links |
+| Products, Pricing, Book Demo | Product previews, plan and demo links, interest prefill, consent and campaign attribution |
+| Portfolio | Category filters, screenshots, video walkthroughs and external project links |
+| Blog, Documentation, FAQ, Careers | Article categories, reading progress and sharing, implementation guides, accordion and email application link |
+| Contact, Privacy, Terms, Refund | Enquiry form, direct contact options and legal content |
+| Product, AI automation, service and article details | 3 product, 4 automation, 8 service and 5 article URLs from repository data. Together with 17 index and policy pages, the baseline sitemap contained 37 URLs. |
+| Metadata routes | Sitemap, robots, manifest, favicon/icon, social image and security contact |
+| API | POST contact, leads and chat. Authenticated GET IndexNow. No signed-in visitor or editor roles |
+
+## Prioritized findings
+
+| Priority | Baseline evidence | Acceptance |
+| --- | --- | --- |
+| P1 | Public JSON endpoints check Content-Length before parsing. Streamed bodies can exceed the advertised limit. Rate limiter maps can grow with fresh keys. | Bound actual bytes and limiter state, verify rejection without external calls. |
+| P1 | Separate form handlers send email and demo submissions optionally append JSONL. Neither flow protects retries and production can run email-only. No lead lifecycle, private CRM or audit history exists. | Store accepted requests durably where configured, deduplicate browser retries, restrict CRM operations, test both forms using mock mail. |
+| P1 | The chatbot sends questions and supplied history to Groq when a key is present. Its keyword fallback can match unrelated questions. | Keep assisted generation opt-in and use bounded, attributable public sources with a safe handoff. |
+| P2 | Home opens with product-first CTAs. A blocking client splash, custom cursor and global scroll interception add work before engagement. | Put consultation and service discovery first, preserve product paths and use browser-native navigation. |
+| P2 | Root fonts are fetched at build time. The sitemap labels most entries as newly modified on every build. IndexNow submits a separate, incomplete route list. | Build offline and use one route inventory for indexing. |
+| P2 | FAQ, Careers, Privacy, Terms and Refund lacked Open Graph images. Solutions overflowed at 360px and AI Automation overflowed at 768px during the responsive review. | Check metadata, headings, internal links and viewport width on all indexed pages. |
+| P2 | The mobile assistant launcher had no accessible name, testimonial selectors were undersized and a walkthrough did not reliably restore focus. | Run axe and keyboard interaction tests, including focus restoration. |
+| P2 | Portfolio and testimonial content predates this work. Publication consent, legal information and contact ownership require owner evidence. | Preserve existing routes and document verification gates before production. |
+| P3 | No reproducible project-owned end-to-end suite is declared in package scripts. | Cover every sitemap URL plus conversion, interaction and authorization paths locally. |
+
+## Baseline checks
+
+- ESLint and TypeScript completed with exit code 0.
+- The initial production build failed while downloading Inter and Space Grotesk. An isolated baseline checkout subsequently built using Webpack with access to its existing Google Fonts, which provided the pre-change production benchmark.
+- Playwright captured six baseline screenshots of Home, Contact and Book Demo at 360px and 1440px. These sample renders returned 200 and had one H1 each. The broader layout crawl covered all indexed URLs during implementation.
+- Mobile Lighthouse performance was 100 on Home, 93 on Services and 89 on Contact. Services and Contact had lab LCP of 3.17 s and 3.77 s.
+- The registry audit found nine advisories in development tooling, including a critical advisory for the Windows process launcher dependency. The final lockfile audit returned zero known vulnerabilities after compatible updates.
+- See [Improvement report](IMPROVEMENT_REPORT.md) for the after measurements, evidence and release limits.

@@ -223,7 +223,7 @@ export default function SolutionsPage() {
                   id={solution.slug}
                   className="flex scroll-mt-28 flex-col rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5 sm:p-6"
                 >
-                  <div className="flex items-start justify-between gap-4">
+                  <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-4">
                     <div className="flex items-start gap-3">
                       <span className="icon-tile size-11 !rounded-lg">
                         <Icon size={19} />

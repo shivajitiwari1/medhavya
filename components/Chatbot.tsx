@@ -12,6 +12,7 @@ import {
   X,
 } from 'lucide-react'
 import { findLocalAnswer } from '@/lib/chatbot'
+import ChatTrigger from './ChatTrigger'
 import type { ChatLink } from '@/data/chatbot'
 import { cn } from '@/lib/utils'
 
@@ -166,7 +167,7 @@ function LinkChips({ links }: { links: ChatLink[] }) {
 }
 
 export default function Chatbot() {
-  const [open, setOpen] = useState(false)
+  const [open, setOpen] = useState(true)
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE])
   const [input, setInput] = useState('')
   const [typing, setTyping] = useState(false)
@@ -220,7 +221,10 @@ export default function Chatbot() {
   }, [])
 
   useEffect(() => {
-    if (!open) return
+    if (!open) {
+      document.getElementById('medha-launcher')?.focus()
+      return
+    }
     const timer = window.setTimeout(() => inputRef.current?.focus(), 180)
     const onKey = (event: KeyboardEvent) => {
       if (event.key === 'Escape') setOpen(false)
@@ -263,21 +267,20 @@ export default function Chatbot() {
       abortRef.current = controller
 
       try {
-        const history = nextMessages
-          .filter((message) => message.id !== 'welcome')
-          .slice(-10)
-          .map(({ role, content }) => ({ role, content }))
-
         const response = await fetch('/api/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: history }),
+          body: JSON.stringify({ question: text }),
           signal: controller.signal,
         })
 
         if (!response.ok) throw new Error('Assistant unavailable')
 
-        const data = (await response.json()) as { reply?: unknown }
+        const data = (await response.json()) as {
+          reply?: unknown
+          links?: ChatMessage['links']
+          followUps?: ChatMessage['followUps']
+        }
         if (typeof data.reply !== 'string' || !data.reply.trim()) {
           throw new Error('Empty assistant response')
         }
@@ -290,6 +293,8 @@ export default function Chatbot() {
             id: createId(),
             role: 'assistant',
             content: replyText,
+            links: data.links,
+            followUps: data.followUps,
           },
         ])
       } catch {
@@ -336,31 +341,7 @@ export default function Chatbot() {
 
   return (
     <>
-      <AnimatePresence>
-        {!open && (
-          <motion.button
-            type="button"
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 10, scale: 0.95 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => setOpen(true)}
-            aria-expanded={false}
-            aria-controls="medha-panel"
-            className="group fixed bottom-5 right-4 z-[60] inline-flex items-center gap-2 rounded-full border border-[var(--border-glass)] bg-[var(--bg-elevated)] py-1.5 pe-1.5 ps-2.5 text-sm font-semibold text-[var(--text-primary)] shadow-[0_18px_50px_-18px_rgba(0,0,0,0.6)] transition-all hover:border-brand-orange/40 hover:shadow-[0_22px_60px_-18px_rgba(249,115,22,0.5)] sm:right-5 sm:pe-4"
-          >
-            <span className="relative flex size-10 items-center justify-center rounded-full bg-[linear-gradient(135deg,#fb923c,#f97316,#ea580c)] text-white shadow-lg">
-              <Bot size={19} />
-              <span className="absolute -right-0.5 -top-0.5 size-3 rounded-full border-2 border-[var(--bg-elevated)] bg-emerald-400" />
-            </span>
-            <span className="hidden sm:block">Ask Medha</span>
-            <Sparkles
-              size={13}
-              className="hidden text-[color:var(--accent-orange)] sm:block"
-            />
-          </motion.button>
-        )}
-      </AnimatePresence>
+      {!open && <ChatTrigger onOpen={() => setOpen(true)} />}
 
       <AnimatePresence>
         {open && (
@@ -542,7 +523,7 @@ export default function Chatbot() {
               </div>
 
               <p className="mt-2 flex items-center justify-between gap-2 text-[0.58rem] leading-snug text-[var(--text-dim)]">
-                <span>AI assistant · may make mistakes</span>
+                <span>Public site guide. Keep personal and confidential details out of chat.</span>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"

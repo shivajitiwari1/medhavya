@@ -16,9 +16,9 @@ import { faqSchema, pageMetadata } from '@/lib/seo'
 import { SITE_URL } from '@/lib/site'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'AI Automation, SaaS Products & Business Software',
+  title: 'Custom Software Development & AI Automation | Medhavya',
   description:
-    'Medhavya builds inventory software, AI automation and custom business systems. Explore StockFlow, AI lead workflows and practical automation for growing businesses.',
+    'Medhavya builds custom web applications, ERP and CRM systems, and AI automation for inventory, document processing and customer operations.',
   path: '/',
   keywords: [
     'AI automation services',
@@ -61,12 +61,12 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productListSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(faqs)) }} />
       <Hero />
-      <Products />
       <AIAutomation />
       <IndustrySolutions />
-      <WhyUs />
       <Process />
       <PortfolioPreview />
+      <Products />
+      <WhyUs />
       <Pricing />
       <Testimonials />
       <FAQ />

@@ -11,7 +11,7 @@ const securityHeaders = [
   },
   {
     key: 'Strict-Transport-Security',
-    value: 'max-age=63072000; includeSubDomains; preload',
+    value: 'max-age=31536000',
   },
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
   { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
@@ -27,21 +27,38 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  outputFileTracingExcludes: {
+    '/*': [
+      '.env*', '.data/**', 'test-recordings/**', '.git/**', '.claude/**',
+      '.vercel/**', '.agents/**', '.codex/**', '.aws/**', '.tmp-*', '*.pem',
+    ],
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
   },
   async headers() {
+    const privateHeaders = [
+      { key: 'Cache-Control', value: 'private, no-store, max-age=0' },
+      { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+    ]
     return [
       {
         source: '/(.*)',
-        headers: securityHeaders,
+        headers: [
+          ...securityHeaders,
+          ...(process.env.NODE_ENV === 'production' ? [{
+            key: 'Content-Security-Policy-Report-Only',
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
+          }] : []),
+        ],
       },
       {
         source: '/api/:path*',
-        headers: [
-          { key: 'Cache-Control', value: 'no-store, max-age=0' },
-          { key: 'X-Robots-Tag', value: 'noindex' },
-        ],
+        headers: privateHeaders,
+      },
+      {
+        source: '/admin/:path*',
+        headers: privateHeaders,
       },
     ]
   },

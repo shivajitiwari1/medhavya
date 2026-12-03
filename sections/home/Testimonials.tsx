@@ -30,7 +30,7 @@ export default function Testimonials() {
   }, [paused, total])
 
   return (
-    <section className="section" aria-labelledby="testimonials-heading">
+    <section id="testimonials" className="section" aria-labelledby="testimonials-heading">
       <div className="container-page">
         <SectionHeading
           eyebrow="Client words"
@@ -95,7 +95,7 @@ export default function Testimonials() {
                   transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                   className="flex h-full flex-col"
                 >
-                  <div className="mt-5 flex items-center gap-1" aria-label={`${active.rating} out of 5 stars`}>
+                  <div className="mt-5 flex items-center gap-1" role="img" aria-label={`${active.rating} out of 5 stars`}>
                     {Array.from({ length: active.rating }).map((_, star) => (
                       <Star key={star} size={14} className="fill-brand-orange text-brand-orange" />
                     ))}
@@ -147,22 +147,21 @@ export default function Testimonials() {
               <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-[var(--text-dim)]">
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
-              <div className="flex items-center gap-1.5" role="tablist" aria-label="Choose a testimonial">
+              <div className="flex items-center gap-1" role="group" aria-label="Choose a testimonial">
                 {testimonials.map((testimonial, dotIndex) => (
                   <button
                     key={testimonial.id}
                     type="button"
-                    role="tab"
-                    aria-selected={dotIndex === index}
+                    aria-pressed={dotIndex === index}
                     aria-label={`Testimonial from ${testimonial.author}`}
                     onClick={() => setIndex(dotIndex)}
-                    className={cn(
-                      'h-1.5 rounded-full transition-all duration-300',
-                      dotIndex === index
-                        ? 'w-8 bg-brand-orange'
-                        : 'w-2.5 bg-[var(--border-strong)] hover:bg-brand-orange/50'
-                    )}
-                  />
+                    className="grid min-h-6 min-w-6 place-items-center rounded-md"
+                  >
+                    <span aria-hidden="true" className={cn(
+                      'h-1.5 rounded-full transition-colors',
+                      dotIndex === index ? 'w-5 bg-brand-orange' : 'w-2.5 bg-[var(--text-dim)]',
+                    )} />
+                  </button>
                 ))}
               </div>
             </div>

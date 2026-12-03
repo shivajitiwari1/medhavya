@@ -30,7 +30,7 @@ const shell =
 
 const panel = 'rounded-lg border border-white/[0.07] bg-white/[0.025]'
 const tinyLabel =
-  'font-mono text-[0.45rem] uppercase tracking-[0.16em] text-slate-500 sm:text-[0.5rem]'
+  'font-mono text-[0.45rem] uppercase tracking-[0.16em] text-slate-400 sm:text-[0.5rem]'
 const tinyText = 'text-[0.58rem] leading-relaxed text-slate-300 sm:text-[0.62rem]'
 
 function Chrome({ url, label }: { url: string; label: string }) {
@@ -42,7 +42,7 @@ function Chrome({ url, label }: { url: string; label: string }) {
           <span className="size-1.5 rounded-full bg-[#FFBD2E] sm:size-2" />
           <span className="size-1.5 rounded-full bg-[#28C840] sm:size-2" />
         </div>
-        <span className="mx-auto max-w-[60%] truncate rounded-md bg-black/30 px-2.5 py-0.5 font-mono text-[0.45rem] text-slate-500 sm:text-[0.5rem]">
+        <span className="mx-auto max-w-[60%] truncate rounded-md bg-black/30 px-2.5 py-0.5 font-mono text-[0.45rem] text-slate-400 sm:text-[0.5rem]">
           {url}
         </span>
         <span className="rounded-full border border-brand-orange/25 bg-brand-orange/10 px-1.5 py-0.5 font-mono text-[0.4rem] uppercase tracking-[0.12em] text-orange-300 sm:text-[0.45rem]">
@@ -79,7 +79,7 @@ function Sidebar({ active }: { active: 'overview' | 'inventory' | 'leads' | 'doc
               'flex items-center gap-1.5 rounded-md px-1.5 py-1.5 text-[0.5rem]',
               active === id
                 ? 'bg-brand-orange/12 text-orange-300'
-                : 'text-slate-500'
+                : 'text-slate-400'
             )}
           >
             <Icon size={9} />
@@ -88,7 +88,7 @@ function Sidebar({ active }: { active: 'overview' | 'inventory' | 'leads' | 'doc
         ))}
       </div>
       <div className="mt-5 border-t border-white/[0.06] pt-3">
-        <div className="flex items-center gap-1.5 rounded-md px-1.5 py-1.5 text-[0.5rem] text-slate-500">
+        <div className="flex items-center gap-1.5 rounded-md px-1.5 py-1.5 text-[0.5rem] text-slate-400">
           <Settings size={9} /> Settings
         </div>
       </div>
@@ -107,7 +107,7 @@ function OverviewPreview() {
             <p className="font-display text-[0.78rem] font-semibold text-slate-100 sm:text-sm">
               Business overview
             </p>
-            <p className="mt-0.5 text-[0.48rem] text-slate-500 sm:text-[0.52rem]">
+            <p className="mt-0.5 text-[0.48rem] text-slate-400 sm:text-[0.52rem]">
               Sample workspace · product preview
             </p>
           </div>
@@ -130,7 +130,7 @@ function OverviewPreview() {
               <p className="mt-0.5 font-display text-sm font-semibold leading-none text-white sm:text-base">
                 {value}
               </p>
-              <p className="mt-0.5 font-mono text-[0.4rem] uppercase tracking-wider text-slate-600">
+              <p className="mt-0.5 font-mono text-[0.4rem] uppercase tracking-wider text-slate-400">
                 {note}
               </p>
             </div>
@@ -155,7 +155,7 @@ function OverviewPreview() {
                 </div>
               ))}
             </div>
-            <div className="mt-1 flex justify-between font-mono text-[0.38rem] text-slate-600">
+            <div className="mt-1 flex justify-between font-mono text-[0.38rem] text-slate-400">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
                 <span key={`${day}-${index}`}>{day}</span>
               ))}
@@ -193,7 +193,7 @@ function OverviewPreview() {
         </div>
 
         <div className={cn(panel, 'mt-2 hidden overflow-hidden sm:block')}>
-          <div className="grid grid-cols-[1.4fr_0.7fr_0.7fr_0.6fr] border-b border-white/[0.05] px-2 py-1 font-mono text-[0.4rem] uppercase tracking-wider text-slate-600">
+          <div className="grid grid-cols-[1.4fr_0.7fr_0.7fr_0.6fr] border-b border-white/[0.05] px-2 py-1 font-mono text-[0.4rem] uppercase tracking-wider text-slate-400">
             <span>Product</span><span>Stock</span><span>Status</span><span>Trend</span>
           </div>
           {[
@@ -203,13 +203,13 @@ function OverviewPreview() {
             <div key={row.sku} className="grid grid-cols-[1.4fr_0.7fr_0.7fr_0.6fr] items-center border-b border-white/[0.04] px-2 py-1 last:border-0">
               <div className="min-w-0">
                 <p className="truncate text-[0.48rem] text-slate-300">{row.name}</p>
-                <p className="font-mono text-[0.36rem] text-slate-600">{row.sku}</p>
+                <p className="font-mono text-[0.36rem] text-slate-400">{row.sku}</p>
               </div>
               <span className="text-[0.46rem] text-slate-400">{row.stock}</span>
               <span className={cn('w-fit rounded-full px-1 py-0.5 text-[0.38rem]', row.status === 'Healthy' ? 'bg-emerald-400/10 text-emerald-400' : 'bg-orange-400/10 text-orange-300')}>
                 {row.status}
               </span>
-              <span className="text-[0.4rem] text-slate-600">—</span>
+              <span className="text-[0.4rem] text-slate-400">—</span>
             </div>
           ))}
         </div>
@@ -236,7 +236,7 @@ function StockFlowPreview() {
             <p className="font-display text-[0.78rem] font-semibold text-slate-100 sm:text-sm">
               Inventory workspace
             </p>
-            <p className="mt-0.5 text-[0.48rem] text-slate-500">Sample data · not a live account</p>
+            <p className="mt-0.5 text-[0.48rem] text-slate-400">Sample data · not a live account</p>
           </div>
           <span className="rounded-md border border-white/10 bg-white/[0.035] px-2 py-1 font-mono text-[0.42rem] text-slate-400">
             + Add product
@@ -262,11 +262,11 @@ function StockFlowPreview() {
               <Boxes size={10} className="text-orange-400" />
               <span className="text-[0.52rem] font-medium text-slate-300">Products</span>
             </div>
-            <span className="font-mono text-[0.38rem] uppercase tracking-wider text-slate-600">
+            <span className="font-mono text-[0.38rem] uppercase tracking-wider text-slate-400">
               Stock on hand
             </span>
           </div>
-          <div className="grid grid-cols-[1.5fr_0.7fr_0.75fr_0.65fr] border-b border-white/[0.04] px-2 py-1 font-mono text-[0.38rem] uppercase tracking-wider text-slate-600">
+          <div className="grid grid-cols-[1.5fr_0.7fr_0.75fr_0.65fr] border-b border-white/[0.04] px-2 py-1 font-mono text-[0.38rem] uppercase tracking-wider text-slate-400">
             <span>Product</span><span>Category</span><span>Stock</span><span>Status</span>
           </div>
           {[
@@ -278,9 +278,9 @@ function StockFlowPreview() {
             <div key={row.name} className="grid grid-cols-[1.5fr_0.7fr_0.75fr_0.65fr] items-center border-b border-white/[0.04] px-2 py-1.5 last:border-0">
               <div className="min-w-0">
                 <p className="truncate text-[0.48rem] text-slate-300">{row.name}</p>
-                <p className="font-mono text-[0.35rem] text-slate-600">Auto-generated sample</p>
+                <p className="font-mono text-[0.35rem] text-slate-400">Auto-generated sample</p>
               </div>
-              <span className="truncate text-[0.44rem] text-slate-500">{row.cat}</span>
+              <span className="truncate text-[0.44rem] text-slate-400">{row.cat}</span>
               <span className="font-mono text-[0.46rem] text-slate-300">{row.stock}</span>
               <span className={cn('w-fit rounded-full px-1.5 py-0.5 text-[0.36rem]', row.status === 'Healthy' ? 'bg-emerald-400/10 text-emerald-400' : row.status === 'Reorder' ? 'bg-orange-400/10 text-orange-300' : 'bg-red-400/10 text-red-300')}>
                 {row.status}
@@ -333,7 +333,7 @@ function LeadAssistantPreview() {
             <p className="font-display text-[0.78rem] font-semibold text-slate-100 sm:text-sm">
               Lead workspace
             </p>
-            <p className="mt-0.5 text-[0.48rem] text-slate-500">Product preview · sample pipeline</p>
+            <p className="mt-0.5 text-[0.48rem] text-slate-400">Product preview · sample pipeline</p>
           </div>
           <span className="flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 font-mono text-[0.42rem] uppercase tracking-wider text-emerald-400">
             <Bot size={7} /> AI active
@@ -344,15 +344,15 @@ function LeadAssistantPreview() {
           {columns.map((column) => (
             <div key={column.title} className={cn(panel, 'p-1.5')}>
               <div className="flex items-center justify-between px-1">
-                <p className="font-mono text-[0.44rem] uppercase tracking-wider text-slate-500">{column.title}</p>
-                <span className="font-mono text-[0.4rem] text-slate-600">{column.count}</span>
+                <p className="font-mono text-[0.44rem] uppercase tracking-wider text-slate-400">{column.title}</p>
+                <span className="font-mono text-[0.4rem] text-slate-400">{column.count}</span>
               </div>
               <div className="mt-1.5 space-y-1.5">
                 {column.items.map((item) => (
                   <div key={item} className="rounded-md border border-white/[0.06] bg-[#0b111c] p-1.5">
                     <p className="line-clamp-2 text-[0.46rem] leading-snug text-slate-300">{item}</p>
                     <div className="mt-1 flex items-center justify-between">
-                      <span className="font-mono text-[0.34rem] uppercase tracking-wider text-slate-600">AI sorted</span>
+                      <span className="font-mono text-[0.34rem] uppercase tracking-wider text-slate-400">AI sorted</span>
                       <span className="size-1 rounded-full bg-orange-400" />
                     </div>
                   </div>
@@ -376,7 +376,7 @@ function LeadAssistantPreview() {
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {['Industry captured', 'Consent recorded', 'Owner assigned'].map((tag) => (
-                <span key={tag} className="rounded-full border border-white/[0.07] px-1.5 py-0.5 text-[0.36rem] text-slate-500">{tag}</span>
+                <span key={tag} className="rounded-full border border-white/[0.07] px-1.5 py-0.5 text-[0.36rem] text-slate-400">{tag}</span>
               ))}
             </div>
           </div>
@@ -390,7 +390,7 @@ function LeadAssistantPreview() {
               ].map((item) => (
                 <div key={item.label} className="flex items-center justify-between gap-2">
                   <span className="truncate text-[0.46rem] text-slate-400">{item.label}</span>
-                  <span className="font-mono text-[0.36rem] uppercase text-slate-600">{item.time}</span>
+                  <span className="font-mono text-[0.36rem] uppercase text-slate-400">{item.time}</span>
                 </div>
               ))}
             </div>
@@ -411,7 +411,7 @@ function DocumentPreview() {
             <p className="font-display text-[0.78rem] font-semibold text-slate-100 sm:text-sm">
               Document review
             </p>
-            <p className="mt-0.5 text-[0.48rem] text-slate-500">Concept preview · sample document</p>
+            <p className="mt-0.5 text-[0.48rem] text-slate-400">Concept preview · sample document</p>
           </div>
           <span className="rounded-full border border-sky-400/20 bg-sky-400/10 px-2 py-0.5 font-mono text-[0.42rem] uppercase tracking-wider text-sky-300">
             In development
@@ -465,7 +465,7 @@ function DocumentPreview() {
                 { field: 'Amount', value: 'Requires review' },
               ].map((row) => (
                 <div key={row.field} className="flex items-center justify-between gap-2 border-b border-white/[0.05] pb-1 last:border-0">
-                  <span className="text-[0.44rem] text-slate-500">{row.field}</span>
+                  <span className="text-[0.44rem] text-slate-400">{row.field}</span>
                   <span className="truncate font-mono text-[0.4rem] text-slate-300">{row.value}</span>
                 </div>
               ))}
@@ -490,7 +490,7 @@ function DocumentPreview() {
             <div key={label} className={cn(panel, 'flex items-center gap-1.5 px-2 py-1.5')}>
               <Icon size={9} className="text-orange-400" />
               <div>
-                <p className="font-mono text-[0.36rem] uppercase tracking-wider text-slate-600">{label}</p>
+                <p className="font-mono text-[0.36rem] uppercase tracking-wider text-slate-400">{label}</p>
                 <p className="font-display text-[0.6rem] font-semibold text-slate-200">{value}</p>
               </div>
             </div>
@@ -520,7 +520,7 @@ export default function ProductPreview({
       {variant === 'stockflow' && <StockFlowPreview />}
       {variant === 'lead-assistant' && <LeadAssistantPreview />}
       {variant === 'document-ai' && <DocumentPreview />}
-      <figcaption className="border-t border-white/[0.06] bg-white/[0.015] px-3 py-1.5 font-mono text-[0.4rem] uppercase tracking-[0.14em] text-slate-600">
+      <figcaption className="border-t border-white/[0.06] bg-white/[0.015] px-3 py-1.5 font-mono text-[0.4rem] uppercase tracking-[0.14em] text-slate-400">
         Product preview · sample data · not a live account
       </figcaption>
     </figure>

@@ -91,7 +91,7 @@ export default function Pricing() {
                   )}
                 >
                   {plan.badge && (
-                    <span className="absolute -top-3 left-5 inline-flex items-center gap-1 rounded-full bg-brand-orange px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.1em] text-white">
+                    <span className="absolute -top-3 left-5 inline-flex items-center gap-1 rounded-full bg-brand-orange px-2.5 py-1 text-[0.58rem] font-bold uppercase tracking-[0.1em] text-[#210d04]">
                       <Sparkles size={9} /> {plan.badge}
                     </span>
                   )}

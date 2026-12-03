@@ -204,7 +204,7 @@ export default function AIAutomationPage() {
                     ))}
                   </ul>
 
-                  <div className="mt-auto flex flex-col gap-2 pt-5 sm:flex-row">
+                  <div className="mt-auto flex flex-col gap-2 pt-5 lg:flex-row">
                     <Link href={`/ai-automation/${service.slug}`} className="btn btn-primary btn-sm flex-1">
                       Explore {service.shortName} <ArrowRight size={12} />
                     </Link>
@@ -219,7 +219,7 @@ export default function AIAutomationPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section id="implementation" className="section scroll-mt-24">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
             <div>

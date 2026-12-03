@@ -1,21 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { faqs } from '@/data/faq'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'FAQ — Frequently Asked Questions',
   description: 'Answers to common questions about Medhavya services, timelines, payment terms, tech stack, and support.',
-  alternates: { canonical: 'https://medhavya.com/faq' },
-  openGraph: {
-    url: 'https://medhavya.com/faq',
-    title: 'FAQ | Medhavya — Frequently Asked Questions',
-    description: 'Answers about Medhavya services, timelines, payment terms, revisions, and post-launch support.',
-  },
-  twitter: {
-    title: 'FAQ | Medhavya — Frequently Asked Questions',
-    description: 'Answers about Medhavya services, timelines, payment terms, revisions, and post-launch support.',
-  },
-}
+  path: '/faq',
+})
 
 const faqSchema = {
   '@context': 'https://schema.org',

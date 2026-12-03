@@ -2,11 +2,16 @@
   "name": "medhavya",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": "^22.16.0 || >=24"
+  },
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit --incremental false",
+    "test": "node --test tests/website.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
@@ -14,7 +19,6 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.40.0",
     "geist": "^1.7.1",
-    "lenis": "^1.3.23",
     "lucide-react": "^1.16.0",
     "next": "^16.4.6",
     "next-themes": "^0.4.6",
@@ -28,12 +32,14 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^24.19.4",
     "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "axe-core": "4.11.4",
     "eslint": "^9",
     "eslint-config-next": "^16.4.6",
+    "playwright-core": "1.65.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

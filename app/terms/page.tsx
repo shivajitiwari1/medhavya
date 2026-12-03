@@ -1,21 +1,13 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { COMPANY_NAME } from '@/lib/site'
+import { pageMetadata } from '@/lib/seo'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
   description: 'Terms and conditions for using Medhavya software development services.',
-  alternates: { canonical: 'https://medhavya.com/terms' },
-  openGraph: {
-    title: 'Terms of Service | Medhavya',
-    description: 'Terms and conditions for using Medhavya software development services.',
-    url: 'https://medhavya.com/terms',
-  },
-  twitter: {
-    title: 'Terms of Service | Medhavya',
-    description: 'Terms and conditions for using Medhavya software development services.',
-  },
-}
+  path: '/terms',
+})
 
 export default function TermsPage() {
   return (
