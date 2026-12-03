@@ -66,17 +66,17 @@
 - Code: A11Y contrast/links/LCP, SEC readiness, SEC CSP, SEC chat privacy, SEO metadata, ARCH CI/hooks/runtime, SEC JSON-LD, PERF video, and more.
 - All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (4/4 passed), production build (56 pages generated).
 
-## 6 December 2026: Deployed to Vercel production (post-audit-improvements).
-
-- Deployed dpl_73Fiyur8MonL1xptueVJyfGbDwhJ ready on https://medhavya.com (production URL aliased) with all audit-driven fixes in place.
-- Code: A11Y contrast/links/LCP, SEC readiness, SEC CSP, SEC chat privacy, SEO metadata, ARCH CI/hooks/runtime, SEC JSON-LD, PERF video, and more.
-- All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (4/4 passed), production build (56 pages generated).
-
 ## 6 December 2026: Deployed to Vercel production (page motion verification).
 
 - Deployed dpl_YypsHCBn5AsbUEELC5EbkaXK7Vct ready on https://medhavya.com (production URL aliased) with the final page motion test updates in place.
 - Code: shared page entrance and one-time section motion via ClientProviders, reduced-motion and no-JavaScript coverage added to the Playwright suite.
 - All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), production build (56 pages generated), Playwright (4/4 passed).
+
+## 6 December 2026: Deployed to Vercel production (assistant corpus).
+
+- Deployed dpl_27LJXaHwv9oykYVfbrEaGBQQxUJk ready on https://medhavya.com (production URL aliased) with the assistant corpus expansion (costs, integrations).
+- Code: added curated `costs` and `integrations` knowledge entries to the offline assistant matcher and expanded the Playwright evaluation set with pricing and CRM integration questions.
+- All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (5/5 passed), production build (56 pages generated).
 
 ## 6 December 2026: Deployed to Vercel production (site-wide spacing).
 
