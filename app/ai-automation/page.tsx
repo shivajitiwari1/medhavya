@@ -20,7 +20,7 @@ import { demoHref, whatsappUrl } from '@/lib/site'
 export const metadata: Metadata = pageMetadata({
   title: 'AI Automation Services — WhatsApp, Website & Document Workflows',
   description:
-    'Practical AI automation for business: WhatsApp enquiry handling, website assistants, lead follow-up and document processing. Clear setup, support and third-party costs.',
+    'Practical AI automation for business: WhatsApp enquiry handling, website assistants, lead follow-up and document processing. Clear setup and support.',
   path: '/ai-automation',
   keywords: [
     'AI automation services',

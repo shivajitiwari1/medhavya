@@ -18,9 +18,9 @@ import { demoHref, interestForIndustrySolution } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Industry Solutions — Software for Retail, Distribution, Real Estate & More',
+  title: 'Industry Solutions — Software for Retail, Distribution & Real Estate',
   description:
-    'Business software shaped around your industry: retail and wholesale, distribution, small manufacturing, real estate, schools and residential societies. Products, automation and custom ERP.',
+    'Business software shaped around your industry: retail, wholesale, distribution, small manufacturing and real estate. Products, automation and custom ERP.',
   path: '/solutions',
   keywords: [
     'retail inventory software',

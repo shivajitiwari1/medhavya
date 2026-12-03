@@ -24,7 +24,7 @@ import {
 export const metadata: Metadata = pageMetadata({
   title: 'Book a Free Demo — Products, AI Automation or Custom Software',
   description:
-    'Book a free consultation with Medhavya. See StockFlow, discuss an AI automation workflow, or scope a custom ERP, CRM or business application. No payment details required.',
+    'Book a free consultation with Medhavya. See StockFlow, discuss an AI automation workflow, or scope a custom ERP, CRM or business application.',
   path: '/book-demo',
   keywords: [
     'book software demo',

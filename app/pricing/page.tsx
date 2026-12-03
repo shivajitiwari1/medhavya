@@ -29,7 +29,7 @@ import { cn } from '@/lib/utils'
 export const metadata: Metadata = pageMetadata({
   title: 'Pricing — StockFlow Plans, AI Automation & Custom Software',
   description:
-    'Transparent starting prices for Medhavya StockFlow, AI automation implementation and custom ERP, CRM or web application development. Support and third-party charges shown separately.',
+    'Transparent starting prices for Medhavya StockFlow, AI automation and custom ERP, CRM or web application development. Support and third-party charges shown separately.',
   path: '/pricing',
   keywords: [
     'StockFlow pricing',

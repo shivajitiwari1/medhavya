@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata: Metadata = pageMetadata({
   title: 'Careers — Work With Medhavya',
   description:
-    'MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) is a remote-first business software company. We have no open positions right now, but we keep strong developer, designer and AI profiles on file. Send your work.',
+    'MEDHAVYA DIGITAL SOLUTIONS LLP (Medhavya) is a remote-first business software company. No open roles right now, but we keep strong developer, designer and AI profiles on file.',
   path: '/careers',
 })
 

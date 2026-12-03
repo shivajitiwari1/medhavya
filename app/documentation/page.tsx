@@ -23,7 +23,7 @@ import { demoHref, whatsappUrl } from '@/lib/site'
 export const metadata: Metadata = pageMetadata({
   title: 'Documentation — Product Guides, Implementation & Handover',
   description:
-    'How Medhavya documents StockFlow onboarding, AI automation implementations and custom software delivery. Find what is available now and what is prepared during your engagement.',
+    'How Medhavya documents StockFlow onboarding, AI automation implementations and custom software delivery.',
   path: '/documentation',
   keywords: [
     'Medhavya documentation',
