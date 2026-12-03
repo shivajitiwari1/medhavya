@@ -36,7 +36,15 @@ export function hasLeadDatabase() {
 export function getLeadDatabase() {
   if (database) return database
   const setting = process.env.LEAD_DATABASE_PATH?.trim()
-  if (!setting) throw new Error('Lead database is disabled')
+  if (!setting) {
+    if (process.env.NODE_ENV === 'production') {
+      console.warn(JSON.stringify({
+        event: 'lead_database_not_configured',
+        detail: 'Set LEAD_DATABASE_PATH (external disk/DB) or LEAD_WEBHOOK_URL for persistent lead storage on Vercel.',
+      }))
+    }
+    throw new Error('Lead database is disabled')
+  }
   const filename = ensurePrivatePath(setting)
   mkdirSync(path.dirname(filename), { recursive: true, mode: 0o700 })
   ensurePrivatePath(realpathSync(/* turbopackIgnore: true */ path.dirname(filename)))
