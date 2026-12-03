@@ -32,3 +32,18 @@
 - **SEO-03 (P3) Metadata lengths:** Trimmed titles and meta descriptions on 6 pages (careers, solutions, pricing, ai-automation, documentation, book-demo) to recommended character limits.
 - **ARCH-01 (P2) CI:** Added `.github/workflows/ci.yml` running npm audit, typecheck, lint, build, and Playwright tests on push/PR.
 - **ARCH-02 (P3) Unused code:** Deleted three unused hook modules (`useAnimatedCounter`, `useDomainLocale`, `useScrollProgress`) confirmed unimported anywhere.
+- **SEC-07 (P3) JSON-LD:** Centralized JSON-LD rendering in `components/ui/json-ld.tsx` with script-boundary escaping; migrated all pages from inline `dangerouslySetInnerHTML` to the shared component.
+- **ARCH-03 (P2) Runtime parity:** Added `vercel.json` and narrowed `engines.node` to `>=24` for local/production Node version alignment.
+
+## 6 December 2026 — Audit-driven improvements (continued)
+
+- **PERF-01 follow-up:** Portfolio hero heading renders immediately without initial opacity delay (completed in the P1 batch).
+- **PERF-03 (P2) Video:** Added `preload="metadata"` to walkthrough `<video>` elements for deferred media loading.
+- **JSON-LD migration:** All 20+ raw `application/ld+json` script usages across the app were migrated to the centralized `JsonLd` component with safe serialization.
+
+## 4 December 2026: Deployed to Vercel production.
+
+- All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (4/4 passed), production build (54 pages generated).
+- Addressed five pre-deployment gaps: .env.example documented, IndexNow key configurable via env var, auth/CORS centralized in proxy.ts, production lead-storage warning added, hardcoded email fallbacks removed.
+- Deployment dpl_EWXZk9yAVhbRFHVPxxuVq3GVFcep ready on https://medhavya.com (production URL aliased).
+- Vercel deployment protection enabled (vercel_authentication).
