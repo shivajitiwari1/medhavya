@@ -51,6 +51,7 @@
 - **PERF-01 follow-up:** Portfolio hero heading renders immediately without initial opacity delay (completed in the P1 batch).
 - **PERF-03 (P2) Video:** Added `preload="metadata"` to walkthrough `<video>` elements for deferred media loading.
 - **JSON-LD migration:** All 20+ raw `application/ld+json` script usages across the app were migrated to the centralized `JsonLd` component with safe serialization.
+- **AI-01 (P2) Assistant corpus:** Added curated `costs` and `integrations` knowledge entries to the offline assistant matcher and expanded the Playwright evaluation set with pricing and CRM integration questions. All five assistant scenarios pass.
 
 ## 4 December 2026: Deployed to Vercel production.
 

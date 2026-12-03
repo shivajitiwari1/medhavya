@@ -731,6 +731,52 @@ export const chatKnowledge: ChatKnowledgeEntry[] = [
       "I'm Medha, Medhavya's AI assistant. I answer from the company's published product, pricing and process information. For anything project-specific, a human teammate will follow up — usually within two business hours.",
     links: [{ label: 'Talk to the team', href: '/book-demo' }],
   },
+  {
+    id: 'costs',
+    keywords: [
+      'cost',
+      'costs',
+      'pricing',
+      'price',
+      'prices',
+      'how much',
+      'fee',
+      'fees',
+      'budget',
+      'investment',
+      'minimum',
+      'quote',
+    ],
+    answer:
+      'We scope every engagement before quoting. Published starting points: a focused website build from ₹15,000, AI automation setup projects starting from ₹7,500 for focused assistant scopes, and ERP or CRM systems quoted from a custom baseline. Exact quotes come from a scoped discovery, and published plans are on the pricing page.',
+    links: [{ label: 'See pricing', href: '/pricing' }],
+    followUps: ['What does the AI automation setup include?', 'How is the delivery timeline structured?'],
+  },
+  {
+    id: 'integrations',
+    keywords: [
+      'integrate',
+      'integration',
+      'integrations',
+      'crm',
+      'erp',
+      'api',
+      'apis',
+      'zapier',
+      'salesforce',
+      'hubspot',
+      'quickbooks',
+      'slack',
+      'whatsapp api',
+      'sync',
+    ],
+    answer:
+      'We connect your stack through APIs and middleware. Common integration targets include CRMs such as Salesforce and HubSpot, ERP and accounting tools such as QuickBooks, plus Slack and the WhatsApp Business API for automation handoffs. Custom connection scope is confirmed during the discovery sprint.',
+    links: [
+      { label: 'Services', href: '/services' },
+      { label: 'AI automation', href: '/ai-automation' },
+    ],
+  },
 ]
 
 export const chatFallback = {
