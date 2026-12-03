@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen pt-32 pb-24">
+    <div className="page-content">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-display font-bold text-[var(--text-primary)] mb-2">Terms of Service</h1>
         <p className="text-[var(--text-muted)] text-sm mb-10">Last updated: June 2026</p>
@@ -75,7 +75,7 @@ export default function TermsPage() {
           </section>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[var(--border-glass)]">
+        <div className="mt-8 border-t border-[var(--border-glass)] pt-5">
           <Link href="/" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep text-sm">← Back to Home</Link>
         </div>
       </div>

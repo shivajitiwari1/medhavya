@@ -19,10 +19,10 @@ export default function PortfolioGrid() {
     active === 'all' ? projects : projects.filter((p) => p.category === active)
 
   return (
-    <section className="pb-24">
+    <section className="section pt-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Filter tabs */}
-        <div className="flex flex-wrap justify-center gap-3 mb-12">
+        <div className="mb-7 flex flex-wrap justify-center gap-3 lg:mb-9">
           {filters.map((f) => (
             <button
               key={f}

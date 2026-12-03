@@ -76,7 +76,7 @@ export default function PortfolioPage() {
       <JsonLd data={portfolioSchema} />
       <PortfolioHero />
 
-      <section className="pb-10">
+      <section className="pb-7">
         <div className="container-page">
           <div className="rounded-2xl border border-brand-orange/20 bg-brand-orange/[0.04] p-5 sm:p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">

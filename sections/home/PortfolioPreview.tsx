@@ -21,7 +21,7 @@ export default function PortfolioPreview() {
     .filter((project): project is NonNullable<typeof project> => Boolean(project))
 
   return (
-    <section id="work" className="section scroll-mt-24">
+    <section id="work" className="section">
       <div className="container-page">
         <SectionHeading
           eyebrow="Products & client work"

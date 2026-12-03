@@ -7,7 +7,7 @@ import { cn } from '@/lib/utils'
 
 export default function IndustrySolutions() {
   return (
-    <section id="solutions" className="section scroll-mt-24 border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
+    <section id="solutions" className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
       <div className="container-page">
         <SectionHeading
           eyebrow="Industry solutions"
@@ -33,7 +33,7 @@ export default function IndustrySolutions() {
               <article
                 key={solution.id}
                 id={solution.slug}
-                className="group flex scroll-mt-28 flex-col rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5 transition-colors hover:border-brand-orange/30"
+                className="group flex flex-col rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5 transition-colors hover:border-brand-orange/30"
               >
                 <div className="flex items-start justify-between gap-3">
                   <span className="icon-tile size-10 !rounded-lg">

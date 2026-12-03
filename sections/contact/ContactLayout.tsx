@@ -226,9 +226,9 @@ export default function ContactLayout() {
   const waNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '918595692452'
 
   return (
-    <section className="pb-24 pt-10 sm:pt-14">
+    <section className="section pt-2">
       <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
+        <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
           {/* Left: context + contact routes */}
           <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow">Start a conversation</span>

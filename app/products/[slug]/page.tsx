@@ -107,7 +107,7 @@ export default async function ProductPage({ params }: Props) {
       />
       <JsonLd data={faqSchema(product.faqs)} />
 
-      <section className="relative overflow-hidden pb-14 pt-28 sm:pt-32 lg:pb-20 lg:pt-36">
+      <section className="page-intro relative overflow-hidden">
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           <div className="absolute inset-x-0 top-0 h-[30rem] grid-lines" />
           <div className="absolute -left-32 top-20 size-[26rem] rounded-full bg-brand-orange/10 blur-[120px]" />
@@ -175,7 +175,7 @@ export default async function ProductPage({ params }: Props) {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[580px]">
+            <div className="intro-visual relative mx-auto w-full max-w-[580px]">
               <div aria-hidden="true" className="absolute -inset-4 rounded-3xl bg-brand-orange/10 blur-2xl" />
               <ProductPreview
                 variant={product.preview}
@@ -297,7 +297,7 @@ export default async function ProductPage({ params }: Props) {
         </div>
       </section>
 
-      <section id="pricing" className="section scroll-mt-24">
+      <section id="pricing" className="section">
         <div className="container-page">
           <div className="mb-8 max-w-2xl">
             <span className="eyebrow">Pricing & availability</span>
@@ -383,7 +383,7 @@ export default async function ProductPage({ params }: Props) {
           )}
 
           {product.id === 'document-ai' && (
-            <div id="waitlist" className="scroll-mt-28 rounded-2xl border border-brand-orange/25 bg-[linear-gradient(120deg,rgba(249,115,22,0.1),rgba(30,58,95,0.12))] p-6 sm:p-8">
+            <div id="waitlist" className="rounded-2xl border border-brand-orange/25 bg-[linear-gradient(120deg,rgba(249,115,22,0.1),rgba(30,58,95,0.12))] p-6 sm:p-8">
               <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
                 <div>
                   <span className="chip !text-[0.58rem] border-orange-500/25 text-orange-300">In development</span>

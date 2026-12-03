@@ -11,11 +11,11 @@ const capabilities = [
 
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pb-16 pt-28 sm:pt-32 lg:pb-24 lg:pt-36">
+    <section className="page-content relative isolate overflow-hidden">
       <div className="grid-lines pointer-events-none absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-2/3 bg-[radial-gradient(ellipse_at_right,rgba(30,58,95,0.32),transparent_72%)]" aria-hidden="true" />
 
-      <div className="container-page grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
+      <div className="container-page grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         <div>
           <p className="text-sm font-semibold tracking-wide text-[var(--accent-orange)]">Software engineering and AI services</p>
           <h1 className="heading-xl mt-4 max-w-[13ch]">
@@ -26,14 +26,14 @@ export default function Hero() {
             for inventory, document processing and customer operations.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
             <ConsultationLink />
             <Link href="/services" className="btn btn-ghost">
               Explore Services
             </Link>
           </div>
 
-          <nav aria-label="Explore capabilities" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border-glass)] pt-5">
+          <nav aria-label="Explore capabilities" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-[var(--border-glass)] pt-4">
             {capabilities.map(({ label, href, Icon }) => (
               <Link key={href} href={href} className="inline-flex min-h-9 items-center gap-2 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--accent-orange)]">
                 <Icon size={16} aria-hidden="true" className="text-[var(--accent-orange)]" />
@@ -43,7 +43,7 @@ export default function Hero() {
           </nav>
         </div>
 
-        <figure className="min-w-0">
+        <figure className="intro-visual min-w-0">
           <ProductPreview variant="overview" label="Sample Medhavya business dashboard" />
           <figcaption className="mt-3 text-sm text-[var(--text-muted)]">
             Sample operations dashboard

@@ -51,7 +51,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute -right-24 bottom-0 size-72 rounded-full bg-brand-orange/5 blur-[100px]" />
 
       <div className="container-page relative">
-        <div className="grid gap-12 border-b border-[var(--border-glass)] py-14 lg:grid-cols-[1.2fr_2.2fr] lg:py-16">
+        <div className="grid gap-8 border-b border-[var(--border-glass)] py-9 lg:grid-cols-[1.2fr_2.2fr] lg:gap-10 lg:py-12">
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -91,7 +91,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
             {Object.entries(footerLinks).map(([title, links]) => (
               <div key={title}>
                 <h3 className="mb-4 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-[var(--text-dim)]">
@@ -114,7 +114,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-6 border-b border-[var(--border-glass)] py-8 sm:grid-cols-3">
+        <div className="grid gap-5 border-b border-[var(--border-glass)] py-6 sm:grid-cols-3">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="group flex items-center gap-3 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"

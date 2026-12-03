@@ -22,7 +22,7 @@ export default function SectionHeading({
   return (
     <div
       className={cn(
-        'mb-12 flex flex-col gap-6 lg:mb-16',
+        'mb-7 flex flex-col gap-4 lg:mb-10',
         centered
           ? 'items-center text-center'
           : 'sm:flex-row sm:items-end sm:justify-between',

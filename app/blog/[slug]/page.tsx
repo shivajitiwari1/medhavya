@@ -95,7 +95,7 @@ function renderMarkdown(content: string) {
         <h2
           key={index}
           id={slugifyHeading(title)}
-          className="mt-10 scroll-mt-28 font-display text-2xl font-bold leading-snug text-[var(--text-primary)]"
+          className="mt-10 font-display text-2xl font-bold leading-snug text-[var(--text-primary)]"
         >
           {title}
         </h2>
@@ -105,7 +105,7 @@ function renderMarkdown(content: string) {
         <h3
           key={index}
           id={slugifyHeading(line.replace('### ', ''))}
-          className="mt-8 scroll-mt-28 font-display text-xl font-semibold text-[var(--text-primary)]"
+          className="mt-8 font-display text-xl font-semibold text-[var(--text-primary)]"
         >
           {line.replace('### ', '')}
         </h3>
@@ -295,12 +295,12 @@ export default async function BlogPostPage({ params }: Props) {
   )
 
   return (
-    <div className="pb-24">
+    <div className="pb-[var(--section-space)]">
       <ReadingProgress />
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <section className="relative overflow-hidden pt-28 sm:pt-32">
+      <section className="page-intro relative overflow-hidden pb-0">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-72 grid-lines" />
         <div className="container-page relative">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--text-dim)]">
@@ -363,7 +363,7 @@ export default async function BlogPostPage({ params }: Props) {
         </div>
       </section>
 
-      <section className="pt-10">
+      <section className="pt-7 sm:pt-8">
         <div className="container-page">
           <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-14">
             <div className="min-w-0">
@@ -428,7 +428,7 @@ export default async function BlogPostPage({ params }: Props) {
           </div>
 
           {related.length > 0 && (
-            <div className="mt-16 border-t border-[var(--border-glass)] pt-8">
+            <div className="mt-10 border-t border-[var(--border-glass)] pt-6">
               <h2 className="heading-md">Keep reading.</h2>
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {related.map((item) => (
@@ -458,7 +458,7 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           )}
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-2xl border border-brand-orange/20 bg-[linear-gradient(135deg,rgba(249,115,22,0.1),transparent_60%)] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-brand-orange/20 bg-[linear-gradient(135deg,rgba(249,115,22,0.1),transparent_60%)] p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
               <h2 className="heading-md">Turn the reading into a shipped system.</h2>
               <p className="mt-2 max-w-xl text-sm text-[var(--text-muted)]">

@@ -7,7 +7,7 @@ import { demoHref } from '@/lib/site'
 
 export default function AIAutomation() {
   return (
-    <section id="ai-automation" className="section scroll-mt-24">
+    <section id="ai-automation" className="section">
       <div className="container-page">
         <SectionHeading
           eyebrow="AI automation"

@@ -31,12 +31,12 @@ const breadcrumb = {
 
 export default function FAQPage() {
   return (
-    <div className="min-h-screen pt-32 pb-24">
+    <div className="page-content">
       <JsonLd data={faqSchema} />
       <JsonLd data={breadcrumb} />
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
+        <div className="mb-8 text-center lg:mb-10">
           <span className="text-brand-orange font-semibold text-sm uppercase tracking-widest">FAQ</span>
           <h1 className="text-5xl font-display font-bold text-[var(--text-primary)] mt-3 mb-5">
             Frequently Asked <span className="text-gradient">Questions</span>
@@ -61,7 +61,7 @@ export default function FAQPage() {
           ))}
         </div>
 
-        <div className="mt-16 glass rounded-2xl p-8 text-center">
+        <div className="glass mt-8 rounded-2xl p-6 text-center sm:p-8">
           <h2 className="text-xl font-display font-bold text-[var(--text-primary)] mb-3">Still have questions?</h2>
           <p className="text-[var(--text-muted)] text-sm mb-6">Book a free consultation and we&apos;ll answer your questions.</p>
           <Link
@@ -72,7 +72,7 @@ export default function FAQPage() {
           </Link>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-[var(--border-glass)]">
+        <div className="mt-8 border-t border-[var(--border-glass)] pt-5">
           <Link href="/" className="text-brand-orange hover:underline text-sm">← Back to Home</Link>
         </div>
       </div>

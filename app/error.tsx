@@ -16,7 +16,7 @@ export default function Error({
   }, [error])
 
   return (
-    <section className="relative overflow-hidden pb-24 pt-36 sm:pt-44">
+    <section className="page-content relative overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] grid-lines"

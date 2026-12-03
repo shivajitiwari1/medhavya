@@ -207,7 +207,7 @@ export default function AIAutomationPage() {
         </div>
       </section>
 
-      <section id="implementation" className="section scroll-mt-24">
+      <section id="implementation" className="section">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
             <div>
@@ -243,7 +243,7 @@ export default function AIAutomationPage() {
         </div>
       </section>
 
-      <section id="pricing" className="section scroll-mt-24 border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
+      <section id="pricing" className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
         <div className="container-page">
           <div className="mb-8 max-w-2xl">
             <span className="eyebrow">Implementation pricing</span>

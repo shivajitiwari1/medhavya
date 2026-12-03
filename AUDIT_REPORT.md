@@ -37,3 +37,9 @@ Baseline taken from the local checkout on 3 December 2026. The current stack is 
 - Mobile Lighthouse performance was 100 on Home, 93 on Services and 89 on Contact. Services and Contact had lab LCP of 3.17 s and 3.77 s.
 - The registry audit found nine advisories in development tooling, including a critical advisory for the Windows process launcher dependency. The final lockfile audit returned zero known vulnerabilities after compatible updates.
 - See [Improvement report](IMPROVEMENT_REPORT.md) for the after measurements, evidence and release limits.
+
+## Site-wide spacing follow-up
+
+- Desktop sections previously used 120px of padding on each side. Shared section padding now scales from 44px on mobile to 64px on desktop. Page introductions, footers and templates with separate spacing rules use a tighter layout.
+- Before-and-after Playwright measurements showed shorter main content on all 38 public pages and the 404 page at 360px and 1440px. Desktop home content fell from 13,953px to 12,485px.
+- Three in-page navigation checks landed 96px from the top of the viewport, down from 192px, with the fixed header fully clear. The existing suite also passed at 360, 768, 1024 and 1440px.

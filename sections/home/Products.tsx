@@ -19,7 +19,7 @@ const primaryCta = {
 
 export default function Products() {
   return (
-    <section id="products" className="section scroll-mt-24 border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
+    <section id="products" className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
       <div className="container-page">
         <SectionHeading
           eyebrow="Products"

@@ -133,7 +133,7 @@ export default function PricingPage() {
 
       <section
         id="stockflow"
-        className="section scroll-mt-24 border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]"
+        className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]"
       >
         <div className="container-page">
           <div className="mb-8 max-w-2xl">
@@ -224,7 +224,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section id="automation" className="section scroll-mt-24">
+      <section id="automation" className="section">
         <div className="container-page">
           <div className="mb-8 max-w-2xl">
             <span className="eyebrow">B. AI automation</span>
@@ -320,7 +320,7 @@ export default function PricingPage() {
 
       <section
         id="custom"
-        className="section scroll-mt-24 border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]"
+        className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]"
       >
         <div className="container-page">
           <div className="mb-8 max-w-2xl">
@@ -406,7 +406,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <section id="charges" className="section scroll-mt-24">
+      <section id="charges" className="section">
         <div className="container-page">
           <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
             <div>

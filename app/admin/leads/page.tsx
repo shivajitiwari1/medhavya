@@ -33,7 +33,7 @@ export default async function ManageLeads({ searchParams }: {
   const selectedHref = (id: string) => `${pageHref(filters.page)}&id=${encodeURIComponent(id)}`
 
   return (
-    <section className="container-page pt-28 pb-20">
+    <section className="page-content container-page">
       <h1 className="heading-lg">Lead management</h1>
       {conversion && (
         <p className="mt-3 text-sm text-[var(--text-muted)]">

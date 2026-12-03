@@ -24,7 +24,7 @@ const helpfulLinks = [
 
 export default function NotFound() {
   return (
-    <section className="relative overflow-hidden pb-24 pt-36 sm:pt-44">
+    <section className="page-content relative overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] grid-lines"
@@ -65,7 +65,7 @@ export default function NotFound() {
           </div>
         </div>
 
-        <div className="mx-auto mt-14 grid max-w-3xl gap-3 sm:grid-cols-3">
+        <div className="mx-auto mt-8 grid max-w-3xl gap-3 sm:grid-cols-3">
           {helpfulLinks.map((link) => (
             <Link
               key={link.href}

@@ -21,6 +21,12 @@
   - Deployment dpl_EWXZk9yAVhbRFHVPxxuVq3GVFcep ready on https://medhavya.com (production URL aliased).
   - Vercel deployment protection enabled (vercel_authentication).
 
+## Site-wide spacing
+
+- Standardized page introductions and section padding. Tightened the spacing around enquiry forms, portfolio and article layouts, legal pages, the private lead layout and the footer.
+- Removed duplicated in-page anchor offsets. Before-and-after measurements and screenshots are in the ignored `test-recordings/spacing/` directory.
+- Production build, lint, type checking and all four Playwright scenarios passed locally.
+
 ## 5 December 2026 — Audit-driven improvements (from CURRENT_WEBSITE_AUDIT.md, PERFORMANCE_AUDIT.md, SECURITY_AUDIT.md, SEO_AUDIT.md)
 
 - **A11Y-01 (P1) Contrast:** Darkened light-mode `--text-muted` (#55637a → #475569) and `--text-dim` (#526179 → #334155) in `app/globals.css` for WCAG AA contrast on light backgrounds.

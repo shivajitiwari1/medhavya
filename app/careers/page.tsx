@@ -46,7 +46,7 @@ const values = [
 
 export default function CareersPage() {
   return (
-    <div className="min-h-screen pb-24 pt-32">
+    <div className="page-content">
       <div className="container-page">
         <div className="mx-auto max-w-4xl">
           {/* Header */}
@@ -69,7 +69,7 @@ export default function CareersPage() {
           </header>
 
           {/* Why join */}
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
             {perks.map((perk) => (
               <div key={perk.title} className="surface p-6">
                 <span className="icon-tile">
@@ -86,7 +86,7 @@ export default function CareersPage() {
           </div>
 
           {/* Open positions */}
-          <section className="mt-16">
+          <section className="mt-9 lg:mt-11">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="heading-md">Open positions</h2>
               <span className="chip">
@@ -132,7 +132,7 @@ export default function CareersPage() {
           </section>
 
           {/* What we look for */}
-          <section className="mt-16">
+          <section className="mt-9 lg:mt-11">
             <h2 className="heading-md">What we look for</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-3">
               {values.map((value, index) => (
@@ -151,7 +151,7 @@ export default function CareersPage() {
             </div>
           </section>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-[var(--border-glass)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-9 flex flex-col gap-4 border-t border-[var(--border-glass)] pt-5 sm:flex-row sm:items-center sm:justify-between">
             <Link href="/" className="link-arrow">
               <ArrowLeft size={14} />
               Back to home

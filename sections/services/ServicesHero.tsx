@@ -11,7 +11,7 @@ const proofPoints = [
 
 export default function ServicesHero() {
   return (
-    <section className="relative overflow-hidden pb-14 pt-32 sm:pt-36">
+    <section className="page-intro relative overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] grid-lines"
@@ -54,7 +54,7 @@ export default function ServicesHero() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-wrap gap-2 border-t border-[var(--border-glass)] pt-5">
+        <div className="mt-8 flex flex-wrap gap-2 border-t border-[var(--border-glass)] pt-4">
           {services.map((service) => {
             const Icon = service.icon
             return (

@@ -51,7 +51,7 @@ function CategoryHeader({
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="section scroll-mt-24 border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
+    <section id="pricing" className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
       <div className="container-page">
         <SectionHeading
           eyebrow="Pricing"

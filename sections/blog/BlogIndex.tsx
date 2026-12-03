@@ -79,7 +79,7 @@ export default function BlogIndex() {
 
   return (
     <>
-      <section className="relative overflow-hidden pb-10 pt-32 sm:pt-36">
+      <section className="page-intro relative overflow-hidden">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] grid-lines"
@@ -151,7 +151,7 @@ export default function BlogIndex() {
         </div>
       </section>
 
-      <section className="pb-20">
+      <section className="section pt-0">
         <div className="container-page">
           {featured ? (
             <>
@@ -242,7 +242,7 @@ export default function BlogIndex() {
               )}
             </>
           ) : (
-            <div className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] px-6 py-16 text-center">
+            <div className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] px-6 py-10 text-center">
               <p className="font-display text-xl font-semibold text-[var(--text-primary)]">
                 No articles match that search.
               </p>
@@ -270,7 +270,7 @@ export default function BlogIndex() {
             </p>
           )}
 
-          <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-2xl border border-brand-orange/20 bg-[linear-gradient(135deg,rgba(249,115,22,0.1),transparent_60%)] p-6 sm:flex-row sm:items-center sm:p-8">
+          <div className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl border border-brand-orange/20 bg-[linear-gradient(135deg,rgba(249,115,22,0.1),transparent_60%)] p-6 sm:flex-row sm:items-center sm:p-8">
             <div>
               <h2 className="heading-md">Have a system worth building?</h2>
               <p className="mt-2 max-w-xl text-sm text-[var(--text-muted)]">

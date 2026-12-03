@@ -1,6 +1,6 @@
 export default function ContactHero() {
   return (
-    <section className="pt-32 pb-8 text-center relative overflow-hidden">
+    <section className="page-intro relative overflow-hidden text-center">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[200px] bg-brand-orange/10 rounded-full blur-[100px]" />
       </div>

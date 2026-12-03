@@ -28,7 +28,7 @@ export default function PageHero({
   return (
     <section
       className={cn(
-        'relative overflow-hidden pb-12 pt-28 sm:pt-32 lg:pb-16 lg:pt-36',
+        'page-intro relative overflow-hidden',
         className
       )}
     >
@@ -42,7 +42,7 @@ export default function PageHero({
         {breadcrumb && breadcrumb.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className={cn('mb-6 flex flex-wrap items-center gap-1.5 text-[0.72rem] text-[var(--text-dim)]', centered && 'justify-center')}
+            className={cn('mb-4 flex flex-wrap items-center gap-1.5 text-[0.72rem] text-[var(--text-dim)]', centered && 'justify-center')}
           >
             {breadcrumb.map((item, index) => (
               <span key={`${item.label}-${index}`} className="inline-flex items-center gap-1.5">
@@ -64,21 +64,21 @@ export default function PageHero({
         <span className="eyebrow">{eyebrow}</span>
         <h1
           className={cn(
-            'mt-5 max-w-4xl font-display text-[clamp(2.25rem,5vw,4.2rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[var(--text-primary)]',
+            'mt-4 max-w-4xl font-display text-[clamp(2.25rem,5vw,4.2rem)] font-bold leading-[1.05] tracking-[-0.035em] text-[var(--text-primary)]',
             centered && 'mx-auto'
           )}
         >
           {title}
         </h1>
-        <p className={cn('lead mt-5 max-w-2xl', centered && 'mx-auto')}>
+        <p className={cn('lead mt-4 max-w-2xl', centered && 'mx-auto')}>
           {description}
         </p>
         {actions && (
-          <div className={cn('mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap', centered && 'justify-center')}>
+          <div className={cn('mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap', centered && 'justify-center')}>
             {actions}
           </div>
         )}
-        {children && <div className="mt-8">{children}</div>}
+        {children && <div className="mt-6">{children}</div>}
       </div>
     </section>
   )

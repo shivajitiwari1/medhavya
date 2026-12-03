@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: Props) {
       <JsonLd data={faqSchema} />
 
       {/* Hero */}
-      <section className="relative pb-16 pt-28 sm:pt-32">
+      <section className="page-intro relative">
         <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] grid-lines" />
         <div
           aria-hidden="true"
@@ -287,7 +287,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Technologies */}
-      <section className="border-y border-[var(--border-glass)] bg-[var(--bg-secondary)] py-14">
+      <section className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
         <div className="container-page">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div>

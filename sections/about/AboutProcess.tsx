@@ -27,13 +27,13 @@ export default function AboutProcess() {
   const { ref, isInView } = useInView()
 
   return (
-    <section className="py-20">
+    <section data-motion-managed className="section">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          className="text-center mb-16"
+          className="mb-7 text-center lg:mb-10"
         >
           <span className="text-[color:var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">
             How We Work

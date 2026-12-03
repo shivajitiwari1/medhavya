@@ -75,7 +75,7 @@ export default function Testimonials() {
             if (event.key === 'ArrowRight') go(1)
           }}
         >
-          <div className="surface-strong relative flex min-h-[27rem] flex-col overflow-hidden p-7 sm:p-10 lg:min-h-[30rem] lg:p-12">
+          <div className="surface-strong relative flex flex-col overflow-hidden p-6 sm:min-h-[24rem] sm:p-8 lg:p-10">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-brand-orange/10 blur-[90px]"
@@ -105,7 +105,7 @@ export default function Testimonials() {
                     &ldquo;{active.quote}&rdquo;
                   </blockquote>
 
-                  <figcaption className="mt-auto flex flex-wrap items-center gap-4 pt-8">
+                  <figcaption className="mt-auto flex flex-wrap items-center gap-4 pt-6">
                     {active.imageUrl ? (
                       <Image
                         src={active.imageUrl}
@@ -143,7 +143,7 @@ export default function Testimonials() {
               </AnimatePresence>
             </div>
 
-            <div className="relative mt-8 flex items-center justify-between gap-4 border-t border-[var(--border-glass)] pt-5">
+            <div className="relative mt-6 flex items-center justify-between gap-4 border-t border-[var(--border-glass)] pt-4">
               <span className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-[var(--text-dim)]">
                 {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
