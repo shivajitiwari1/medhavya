@@ -30,10 +30,9 @@ let cached:
 export function getMailConfig(): MailConfig | null {
   const hostingerPass =
     process.env.SMTP_PASS ?? process.env.HOSTINGER_EMAIL_PASSWORD ?? ''
-  const hostingerUser =
-    process.env.SMTP_USER ?? 'shivajitiwari@medhavya.com'
+  const hostingerUser = process.env.SMTP_USER?.trim()
 
-  if (hostingerPass) {
+  if (hostingerUser && hostingerPass) {
     const port = Number(process.env.SMTP_PORT ?? 465)
     const secure =
       process.env.SMTP_SECURE !== undefined

@@ -3,12 +3,11 @@ import { createRateLimit, getClientIp, isSameOrigin, limited, readJson } from '.
 import { persistLead, validateLead, type ValidatedLead } from './leads'
 import { leadReference, submitLead } from './lead-submission'
 import { getTransporter, isMailConfigured, mailFromHeader } from './mailer'
-import { COMPANY_NAME, CONTACT_EMAIL } from './site'
+import { COMPANY_NAME } from './site'
 
 async function notifyLead(lead: ValidatedLead, form: 'demo' | 'contact') {
   if (!isMailConfigured()) return false
-  const recipient = (form === 'demo' ? process.env.LEAD_NOTIFICATION_EMAIL : undefined) ||
-    process.env.CONTACT_EMAIL || CONTACT_EMAIL
+  const recipient = process.env.LEAD_NOTIFICATION_EMAIL || process.env.CONTACT_EMAIL
   const subject = form === 'demo' ? 'Demo request' : 'Project enquiry'
   const reference = leadReference(lead.id)
   const headerSubject = `${subject} (${reference})`
