@@ -83,7 +83,8 @@ test('all indexed pages at four widths, metadata, links and accessibility', { ti
   const representative = new Set(['/', '/services', '/portfolio', '/contact', '/book-demo'])
 
   await Promise.all([360, 768, 1024, 1440].map(async (width) => {
-    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: 'reduce' })
+    const reducedMotion = width === 1024 ? 'no-preference' : 'reduce'
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion })
     const errors = []
     page.on('pageerror', (error) => errors.push(error.message))
     try {
@@ -94,9 +95,11 @@ test('all indexed pages at four widths, metadata, links and accessibility', { ti
         const info = await page.evaluate(() => {
           const metadata = (name) => document.querySelector(`meta[name="${name}"]`)?.getAttribute('content')
           const navigation = performance.getEntriesByType('navigation')[0]
+          const heading = document.querySelector('main h1')
           return {
             title: document.title, canonical: document.querySelector('link[rel="canonical"]')?.href,
             description: metadata('description'), headingCount: document.querySelectorAll('h1').length,
+            headingAnimation: heading ? getComputedStyle(heading).animationName : null,
             ogImage: document.querySelector('meta[property="og:image"]')?.content,
             overflow: document.documentElement.scrollWidth > innerWidth,
             loadMs: Math.round(navigation.loadEventEnd),
@@ -107,6 +110,7 @@ test('all indexed pages at four widths, metadata, links and accessibility', { ti
         assert.ok(info.title && info.description && info.ogImage, `${route} metadata`)
         assert.equal(new URL(info.canonical).origin + new URL(info.canonical).pathname, url.origin + route, `${route} canonical`)
         assert.equal(info.headingCount, 1, `${route} main heading`)
+        assert.equal(info.headingAnimation, reducedMotion === 'reduce' ? 'none' : 'content-rise', `${route} heading motion`)
         assert.equal(info.overflow, false, `${route} overflows at ${width}px`)
         assert.equal(errors.length, 0, `${route}: ${errors.join(', ')}`)
         all.push({ route, width, loadMs: info.loadMs })
@@ -151,6 +155,41 @@ test('all indexed pages at four widths, metadata, links and accessibility', { ti
   await writeFile(resolve(artifacts, 'axe.json'), JSON.stringify(a11y, null, 2))
   assert.deepEqual([...broken], [])
   assert.equal(a11y.flatMap(({ violations }) => violations).filter(({ impact }) => impact === 'critical').length, 0)
+})
+
+test('section motion plays once and the About headline renders with JavaScript disabled', async () => {
+  const page = await browser.newPage({ reducedMotion: 'no-preference', viewport: { width: 1024, height: 780 } })
+  try {
+    await page.goto(baseURL)
+    const heading = page.locator('#process h2').first()
+    assert.equal(await heading.evaluate((element) => getComputedStyle(element).animationName), 'none')
+
+    await heading.scrollIntoViewIfNeeded()
+    await page.locator('#process h2.section-enter').first().waitFor()
+    assert.equal(await heading.evaluate((element) => getComputedStyle(element).animationName), 'content-rise')
+    await heading.evaluate((element) => Promise.all(element.getAnimations().map((animation) => animation.finished)))
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+    await heading.scrollIntoViewIfNeeded()
+    assert.equal(await heading.evaluate((element) => element.getAnimations().length), 0)
+  } finally {
+    await page.close()
+  }
+
+  const withoutJavaScript = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'no-preference' })
+  try {
+    await withoutJavaScript.goto(`${baseURL}/about`)
+    const heading = withoutJavaScript.locator('main h1')
+    await heading.waitFor({ state: 'visible' })
+    assert.ok(await heading.evaluate((element) => {
+      for (let node = element; node; node = node.parentElement) {
+        const style = getComputedStyle(node)
+        if (Number(style.opacity) === 0 || style.visibility !== 'visible') return false
+      }
+      return true
+    }))
+  } finally {
+    await withoutJavaScript.close()
+  }
 })
 
 test('navigation, mobile keyboard access, filters, video dialog and FAQ', async () => {

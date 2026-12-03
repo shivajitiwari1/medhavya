@@ -10,5 +10,6 @@
 | 6. Optional assistant | P1 | Disabled-by-default model selection, public sources, safe fallback, mock and optional local adapter | Mock evaluation passed. Local Ollama runtime requires configuration. |
 | 7. Release | P1 | Build, lint, types, Playwright, performance evidence, backup and rollback instructions | Local release candidate. Hosted staging and production approval pending. |
 | Site-wide spacing | P2 | Align page spacing and keep headings and in-page links clear of the navigation | Verified locally across 38 public pages and the 404 page |
+| Page motion | P2 | Add subtle, visible page entrances and one-time section motion with reduced-motion support | Verified locally across 38 public pages |
 
 Owner approvals required before release include legal and privacy copy, publication rights for client evidence, notification recipients, analytics provider, any external AI hosting and production deployment.

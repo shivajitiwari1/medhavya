@@ -43,3 +43,9 @@ Baseline taken from the local checkout on 3 December 2026. The current stack is 
 - Desktop sections previously used 120px of padding on each side. Shared section padding now scales from 44px on mobile to 64px on desktop. Page introductions, footers and templates with separate spacing rules use a tighter layout.
 - Before-and-after Playwright measurements showed shorter main content on all 38 public pages and the 404 page at 360px and 1440px. Desktop home content fell from 13,953px to 12,485px.
 - Three in-page navigation checks landed 96px from the top of the viewport, down from 192px, with the fixed header fully clear. The existing suite also passed at 360, 768, 1024 and 1440px.
+
+## Page motion follow-up
+
+- Page titles and selected intro visuals ease into place from a short vertical offset at full opacity. Section titles below the fold animate once as they come into view. Existing motion in the About page sections runs independently.
+- Playwright checked title motion across 38 public routes and verified the reduced-motion setting, a one-time section entrance, and first-render visibility of the About heading with JavaScript disabled.
+- Mobile Lighthouse lab scores were 99 on Home and 100 on Services and Portfolio. LCP was 1.18s, 0.91s and 0.91s respectively. CLS was zero on all three sampled pages.

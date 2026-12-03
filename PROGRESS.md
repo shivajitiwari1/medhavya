@@ -27,6 +27,11 @@
 - Removed duplicated in-page anchor offsets. Before-and-after measurements and screenshots are in the ignored `test-recordings/spacing/` directory.
 - Production build, lint, type checking and all four Playwright scenarios passed locally.
 
+## Page motion
+
+- Added shared page entrance and section heading animations. Kept the intro content visible on render and respected the browser’s reduced-motion setting.
+- Verified all 38 public routes at four viewport widths. Production build, lint, type checking and all five Playwright scenarios passed locally.
+
 ## 5 December 2026 — Audit-driven improvements (from CURRENT_WEBSITE_AUDIT.md, PERFORMANCE_AUDIT.md, SECURITY_AUDIT.md, SEO_AUDIT.md)
 
 - **A11Y-01 (P1) Contrast:** Darkened light-mode `--text-muted` (#55637a → #475569) and `--text-dim` (#526179 → #334155) in `app/globals.css` for WCAG AA contrast on light backgrounds.
