@@ -42,12 +42,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       publishedTime: post.publishedAt,
       authors: [post.author],
       tags: post.tags,
-      images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
+      images: [{ url: `/blog/${post.slug}/opengraph-image`, width: 1200, height: 630 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: post.title,
       description: post.excerpt,
+      images: [`/blog/${post.slug}/opengraph-image`],
     },
   }
 }
@@ -262,7 +263,7 @@ export default async function BlogPostPage({ params }: Props) {
       logo: { '@type': 'ImageObject', url: 'https://medhavya.com/icon' },
     },
     url: canonicalUrl,
-    image: 'https://medhavya.com/opengraph-image',
+    image: `https://medhavya.com/blog/${post.slug}/opengraph-image`,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
   }
 

@@ -12,12 +12,13 @@ export const metadata: Metadata = {
     title: 'Blog | Medhavya — Software Development Insights & Guides',
     description:
       'Practical articles on Next.js, AI automation, ERP, SaaS and CRM from Medhavya.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
+    images: [{ url: '/blog/opengraph-image', width: 1200, height: 630, alt: 'Medhavya Blog' }],
   },
   twitter: {
     title: 'Blog | Medhavya — Software Development Insights & Guides',
     description:
       'Practical articles on Next.js, AI automation, ERP, SaaS and CRM from Medhavya.',
+    images: ['/blog/opengraph-image'],
   },
 }
 

@@ -31,6 +31,8 @@ export const metadata: Metadata = pageMetadata({
     'document processing automation',
     'business process automation India',
   ],
+  image: '/ai-automation/opengraph-image',
+  imageAlt: 'Medhavya AI Automation',
 })
 
 const automationFaqs = [

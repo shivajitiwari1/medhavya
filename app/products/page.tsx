@@ -32,6 +32,8 @@ export const metadata: Metadata = pageMetadata({
     'document automation software',
     'StockFlow inventory software',
   ],
+  image: '/products/opengraph-image',
+  imageAlt: 'Medhavya Products',
 })
 
 const availabilityStyles = {

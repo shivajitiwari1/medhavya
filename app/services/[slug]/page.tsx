@@ -38,9 +38,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `https://medhavya.com/services/${service.slug}`,
       title: service.metaTitle,
       description: service.metaDescription,
-      images: [{ url: '/opengraph-image', width: 1200, height: 630 }],
+      images: [{ url: `/services/${service.slug}/opengraph-image`, width: 1200, height: 630 }],
     },
-    twitter: { title: service.metaTitle, description: service.metaDescription },
+    twitter: { title: service.metaTitle, description: service.metaDescription, images: [`/services/${service.slug}/opengraph-image`] },
   }
 }
 

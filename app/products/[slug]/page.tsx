@@ -50,6 +50,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       product.name,
       'Medhavya',
     ],
+    image: `/products/${product.slug}/opengraph-image`,
+    imageAlt: product.shortName,
   })
 }
 

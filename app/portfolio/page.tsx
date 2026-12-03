@@ -21,11 +21,12 @@ export const metadata: Metadata = {
     title: 'Portfolio | Client Projects — ERP, AI, SaaS & Web | Medhavya',
     description:
       '18 client projects with walkthroughs where available: stock ERP, AI trading, school ERP, cybersecurity, real estate portals, SaaS and e-commerce.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Medhavya Portfolio' }],
+    images: [{ url: '/portfolio/opengraph-image', width: 1200, height: 630, alt: 'Medhavya Portfolio' }],
   },
   twitter: {
     title: 'Portfolio | Medhavya — ERP, AI, SaaS & Web Client Projects',
     description: '18 client projects with walkthroughs where available: stock ERP, AI trading, school ERP, cybersecurity, real estate, SaaS and e-commerce.',
+    images: ['/portfolio/opengraph-image'],
   },
 }
 

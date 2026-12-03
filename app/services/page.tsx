@@ -15,11 +15,12 @@ export const metadata: Metadata = {
     url: 'https://medhavya.com/services',
     title: 'Business Software Services | AI, ERP, CRM & Web — Medhavya',
     description: 'Next.js, AI automation, ERP, CRM, SaaS, API integrations and SEO services from Medhavya.',
-    images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'Medhavya Services' }],
+    images: [{ url: '/services/opengraph-image', width: 1200, height: 630, alt: 'Medhavya Services' }],
   },
   twitter: {
     title: 'Business Software Services | Medhavya',
     description: 'Next.js, AI automation, ERP, CRM, SaaS, API and SEO services from Medhavya.',
+    images: ['/services/opengraph-image'],
   },
 }
 
