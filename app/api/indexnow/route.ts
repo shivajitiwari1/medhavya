@@ -6,7 +6,7 @@ import { createRateLimit, limited } from '@/lib/security'
 
 export const runtime = 'nodejs'
 
-const INDEXNOW_KEY = '8b3f7a9c2e5d1f4a6b8c3d2e5f9a1b4c'
+const INDEXNOW_KEY = process.env.INDEXNOW_KEY ?? '8b3f7a9c2e5d1f4a6b8c3d2e5f9a1b4c'
 const checkRate = createRateLimit(3)
 
 function isAuthorized(request: NextRequest): boolean {
