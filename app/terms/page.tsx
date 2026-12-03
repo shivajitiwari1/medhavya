@@ -14,9 +14,9 @@ export default function TermsPage() {
     <div className="page-content">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-4xl font-display font-bold text-[var(--text-primary)] mb-2">Terms of Service</h1>
-        <p className="text-[var(--text-muted)] text-sm mb-10">Last updated: June 2026</p>
+        <p className="mb-[var(--section-heading-gap)] text-sm text-[var(--text-muted)]">Last updated: June 2026</p>
 
-        <div className="space-y-8 text-[var(--text-muted)] leading-relaxed">
+        <div className="space-y-6 text-[var(--text-muted)] leading-relaxed sm:space-y-7">
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">1. Acceptance of Terms</h2>

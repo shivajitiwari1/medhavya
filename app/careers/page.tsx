@@ -95,7 +95,7 @@ export default function CareersPage() {
               </span>
             </div>
 
-            <div className="surface-strong relative mt-6 overflow-hidden p-7 sm:p-10">
+            <div className="surface-strong relative mt-6 overflow-hidden p-[var(--panel-padding)]">
               <div
                 className="pointer-events-none absolute -right-16 -top-16 size-56 rounded-full bg-brand-orange/10 blur-3xl"
                 aria-hidden="true"

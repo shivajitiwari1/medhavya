@@ -51,7 +51,7 @@ export default function Footer() {
       <div className="pointer-events-none absolute -right-24 bottom-0 size-72 rounded-full bg-brand-orange/5 blur-[100px]" />
 
       <div className="container-page relative">
-        <div className="grid gap-8 border-b border-[var(--border-glass)] py-9 lg:grid-cols-[1.2fr_2.2fr] lg:gap-10 lg:py-12">
+        <div className="grid gap-6 border-b border-[var(--border-glass)] py-8 lg:grid-cols-[1.2fr_2.2fr] lg:gap-10 lg:py-10">
           <div className="max-w-sm">
             <Logo />
             <p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -114,7 +114,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid gap-5 border-b border-[var(--border-glass)] py-6 sm:grid-cols-3">
+        <div className="grid gap-4 border-b border-[var(--border-glass)] py-5 sm:grid-cols-3">
           <a
             href={`mailto:${CONTACT_EMAIL}`}
             className="group flex items-center gap-3 text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)]"
@@ -156,17 +156,17 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 py-7 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 px-12 py-4 text-center sm:px-0">
           <p className="text-xs text-[var(--text-dim)]">
             © {new Date().getFullYear()} {COMPANY_NAME}. All rights reserved. Prices are indicative.
           </p>
-          <div className="flex flex-wrap items-center gap-5 text-xs text-[var(--text-dim)]">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 text-xs text-[var(--text-dim)]">
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               Built with care in India
             </span>
             <Link
               href="/book-demo"
-              className="inline-flex items-center gap-1 text-[var(--text-muted)] transition-colors hover:text-[color:var(--accent-orange)]"
+              className="inline-flex min-h-9 items-center gap-1 text-[var(--text-muted)] transition-colors hover:text-[color:var(--accent-orange)]"
             >
               Book a demo <ArrowUpRight size={12} />
             </Link>

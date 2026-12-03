@@ -125,7 +125,7 @@ export default async function ProductPage({ params }: Props) {
             <span className="text-[var(--text-muted)]" aria-current="page">{product.shortName}</span>
           </nav>
 
-          <div className="grid items-center gap-10 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
+          <div className="grid items-center gap-7 lg:grid-cols-[1fr_0.95fr] lg:gap-14">
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className={cn('inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.08em]', availabilityStyles[product.availability])}>
@@ -177,7 +177,7 @@ export default async function ProductPage({ params }: Props) {
               </div>
             </div>
 
-            <div className="intro-visual relative mx-auto w-full max-w-2xl lg:mr-0">
+            <div className="intro-visual relative mx-auto w-full max-w-[580px]">
               <div aria-hidden="true" className="absolute -inset-4 rounded-3xl bg-brand-orange/10 blur-2xl" />
               <ProductPreview
                 variant={product.preview}

@@ -22,7 +22,7 @@ export default function ClientProviders({ children }: { children: React.ReactNod
       }
     }, { rootMargin: '0px 0px -32px' })
 
-    for (const section of document.querySelectorAll('#main-content section:not([data-motion-managed])')) {
+    for (const section of document.querySelectorAll('#main-content section')) {
       const heading = section.querySelector<HTMLElement>('h2')
       if (!heading || heading.closest('section') !== section) continue
       if (heading.getBoundingClientRect().top < window.innerHeight) continue

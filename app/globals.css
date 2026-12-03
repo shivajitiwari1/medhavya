@@ -64,8 +64,10 @@
   :root {
     color-scheme: dark;
     --page-top: clamp(6rem, 5rem + 2.5vw, 7rem);
-    --intro-space: clamp(1.75rem, 1.4rem + 1.25vw, 2.5rem);
-    --section-space: clamp(2.75rem, 2.05rem + 2.5vw, 4rem);
+    --intro-space: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    --section-space: clamp(2.25rem, 1.85rem + 1.6vw, 3rem);
+    --section-heading-gap: clamp(1.25rem, 0.95rem + 1.3vw, 2rem);
+    --panel-padding: clamp(1.25rem, 0.9rem + 1.2vw, 1.75rem);
     --bg-primary: #070a12;
     --bg-secondary: #0b101b;
     --bg-elevated: #101725;
@@ -198,9 +200,17 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 104rem;
+    max-width: 1240px;
     margin-inline: auto;
-    padding-inline: clamp(1rem, 2.5vw, 2.5rem);
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-page { padding-inline: 2rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .container-page { padding-inline: 2.5rem; }
   }
 
   .section {

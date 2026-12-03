@@ -7,12 +7,12 @@ const milestones = [
 
 export default function AboutStory() {
   return (
-    <section className="page-content relative overflow-hidden">
+    <section className="page-intro relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/3 right-0 w-96 h-96 bg-brand-orange/10 rounded-full blur-[120px]" />
       </div>
-      <div className="container-page">
-        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-2 lg:gap-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-2 lg:gap-12">
           <div>
             <span className="text-[color:var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">
               Our Story
@@ -36,9 +36,9 @@ export default function AboutStory() {
             </p>
           </div>
 
-          <div className="intro-visual grid grid-cols-2 gap-4">
+          <div className="intro-visual grid grid-cols-2 gap-3 sm:gap-4">
             {milestones.map((m) => (
-              <div key={m.label} className="glass rounded-2xl p-6 text-center">
+              <div key={m.label} className="glass rounded-2xl p-4 text-center sm:p-6">
                 <div className="text-3xl font-display font-bold text-gradient">{m.value}</div>
                 <div className="text-sm text-[var(--text-muted)] mt-1">{m.label}</div>
               </div>

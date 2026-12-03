@@ -86,7 +86,7 @@ export default function Testimonials() {
             />
 
             <div className="relative flex-1" aria-live="polite">
-              <AnimatePresence mode="wait">
+              <AnimatePresence initial={false} mode="wait">
                 <motion.figure
                   key={active.id}
                   initial={{ opacity: 0, y: 14 }}

@@ -20,9 +20,9 @@ export default function PortfolioGrid() {
 
   return (
     <section className="section pt-0">
-      <div className="container-page">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Filter tabs */}
-        <div className="mb-7 flex flex-wrap justify-center gap-3 lg:mb-9">
+        <div className="mb-[var(--section-heading-gap)] flex flex-wrap justify-center gap-2 sm:gap-3">
           {filters.map((f) => (
             <button
               key={f}
@@ -30,7 +30,7 @@ export default function PortfolioGrid() {
               type="button"
               aria-pressed={active === f}
               className={cn(
-                'px-5 py-2 rounded-full text-sm font-medium capitalize transition-all duration-200',
+                'rounded-full px-3.5 py-2 text-sm font-medium capitalize transition-all duration-200 sm:px-5',
                 active === f
                   ? 'bg-brand-orange text-[#210d04]'
                   : 'glass text-[var(--text-muted)] hover:text-[color:var(--accent-orange)]'
@@ -42,8 +42,8 @@ export default function PortfolioGrid() {
         </div>
 
         {/* Grid */}
-        <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
+        <motion.div layout className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          <AnimatePresence initial={false} mode="popLayout">
             {filtered.map((project) => (
               <motion.div
                 key={project.id}

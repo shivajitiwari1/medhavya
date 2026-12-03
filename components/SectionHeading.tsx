@@ -22,7 +22,7 @@ export default function SectionHeading({
   return (
     <div
       className={cn(
-        'mb-7 flex flex-col gap-4 lg:mb-10',
+        'mb-[var(--section-heading-gap)] flex flex-col gap-4',
         centered
           ? 'items-center text-center'
           : 'sm:flex-row sm:items-end sm:justify-between',
@@ -31,8 +31,8 @@ export default function SectionHeading({
     >
       <div className={cn('max-w-2xl', centered && 'mx-auto')}>
         <span className="eyebrow">{eyebrow}</span>
-        <h2 className="heading-lg mt-4">{title}</h2>
-        {description && <p className={cn('lead mt-4', centered && 'mx-auto')}>{description}</p>}
+        <h2 className="heading-lg mt-3">{title}</h2>
+        {description && <p className={cn('lead mt-3', centered && 'mx-auto')}>{description}</p>}
       </div>
       {action && <div className="shrink-0">{action}</div>}
     </div>

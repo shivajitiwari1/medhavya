@@ -40,7 +40,7 @@ export default function PortfolioPreview() {
           }
         />
 
-        <div className="grid gap-8 lg:grid-cols-[0.72fr_1.28fr] lg:gap-10">
+        <div className="grid gap-6 lg:grid-cols-[0.72fr_1.28fr] lg:gap-10">
           <div>
             <div className="flex items-center justify-between border-b border-[var(--border-glass)] pb-3">
               <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
@@ -59,7 +59,7 @@ export default function PortfolioPreview() {
                     key={product.id}
                     className="rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/30"
                   >
-                    <div className="flex items-start justify-between gap-3">
+                    <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
                       <div className="flex items-start gap-3">
                         <span className="icon-tile size-9 !rounded-lg">
                           <Icon size={15} />

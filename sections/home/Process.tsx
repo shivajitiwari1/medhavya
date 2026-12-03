@@ -67,7 +67,7 @@ export default function Process() {
           }
         />
 
-        <div className="grid gap-4 lg:grid-cols-5">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map(({ number, title, description, icon: Icon, output }, index) => (
             <div key={number} className="relative flex flex-col rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5">
               {index < steps.length - 1 && (

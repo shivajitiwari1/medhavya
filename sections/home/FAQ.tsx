@@ -14,7 +14,7 @@ export default function FAQ() {
   return (
     <section id="faq" className="section">
       <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow">Answers</span>
             <h2 className="heading-lg mt-4">

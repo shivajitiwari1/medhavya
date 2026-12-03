@@ -131,7 +131,7 @@ export default function SolutionsPage() {
           </>
         }
       >
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
           {[
             'Products where they fit',
             'Automation where it helps',

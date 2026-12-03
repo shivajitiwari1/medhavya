@@ -103,7 +103,7 @@ export default function BlogIndex() {
             </p>
           </div>
 
-          <div className="mt-8 flex flex-col gap-4 border-t border-[var(--border-glass)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-4 border-t border-[var(--border-glass)] pt-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter articles by category">
               {categories.map((item) => (
                 <button

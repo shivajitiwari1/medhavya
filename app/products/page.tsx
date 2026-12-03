@@ -177,7 +177,7 @@ export default function ProductsPage() {
 
       <section className="section border-y border-[var(--border-glass)] bg-[var(--bg-secondary)]">
         <div className="container-page">
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid gap-4 md:grid-cols-3">
             {products.map((product) => {
               const Icon = product.icon
               const cta = productCta[product.id as keyof typeof productCta]

@@ -118,8 +118,8 @@ export default async function ServicePage({ params }: Props) {
             <span className="text-[var(--text-muted)]">{service.title}</span>
           </nav>
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
-            <div>
+          <div className="mt-6 grid gap-7 lg:mt-8 lg:grid-cols-[1.35fr_0.65fr] lg:gap-14">
+            <div className="min-w-0">
               <span className="eyebrow">{service.title}</span>
               <h1 className="heading-xl mt-5">
                 <span className="text-gradient-soft">{service.headline}</span>
@@ -129,7 +129,7 @@ export default async function ServicePage({ params }: Props) {
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link
                   href={`/contact?service=${service.slug}`}
-                  className="btn btn-primary"
+                  className="btn btn-primary max-sm:whitespace-normal max-sm:text-center max-sm:leading-snug"
                 >
                   Start a {service.title.toLowerCase()} project <ArrowRight size={15} />
                 </Link>

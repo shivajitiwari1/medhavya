@@ -52,7 +52,7 @@ Baseline taken from the local checkout on 3 December 2026. The current stack is 
 
 ## Horizontal spacing follow-up
 
-The shared page container capped its outer width at 1240px, including internal padding. The cap is now 104rem with responsive side padding. The About and Portfolio grids use the same container as the navigation and footer. Blog articles and policies retain bounded reading columns.
+This earlier pass raised the shared container cap from 1240px to 104rem with responsive side padding. It also aligned the About and Portfolio grids to the shared container. The following table records that pass before the owner requested the rollback below.
 
 | Viewport width | Shared side margin before | Shared side margin after |
 | ---: | ---: | ---: |
@@ -63,3 +63,10 @@ The shared page container capped its outer width at 1240px, including internal p
 | 1920px | 380px | 168px |
 
 Playwright measured 38 sitemap pages at all five widths against local production builds before and after the change. The updated layout had no document overflow or clipped page headings in 190 viewport checks. The measurements cover the shared navigation and footer edges. Individual reading columns and illustrations can have additional space. Screenshots of Home, About, Portfolio and Contact were checked locally at representative widths.
+
+## Full-page spacing and side margin rollback
+
+- Restored the 1240px container, original responsive side padding, and earlier content widths for About, Portfolio, article pages, and detail previews at the owner's request.
+- Standardized vertical spacing across introductions, sections, heading groups, cards, forms and the footer. Between consecutive standard sections, the padding contributes 96px down from 128px at desktop widths and 72px down from 88px at phone widths.
+- Full-page captures revealed that About cards and headings could render transparent until scrolled into view. The affected content now renders visibly from the server and About headings use the site's shared entrance animation. Portfolio cards and the first testimonial also render visibly before animation begins.
+- Playwright checked all 38 sitemap URLs, the 404 page and the leads dashboard with a synthetic database at widths from 320px to 1920px. All 240 checks passed for heading clearance, restored gutters and document overflow. The footer demo link was clickable at each width. Build, lint, TypeScript and all five browser tests passed.

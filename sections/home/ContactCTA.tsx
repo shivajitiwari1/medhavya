@@ -25,7 +25,7 @@ export default function ContactCTA() {
   return (
     <section className="section" id="book-demo">
       <div className="container-page">
-        <div className="relative overflow-hidden rounded-3xl border border-brand-orange/20 bg-[linear-gradient(135deg,rgba(249,115,22,0.14),rgba(30,58,95,0.22)_52%,rgba(7,10,18,0.05))] p-7 sm:p-10 lg:p-14">
+        <div className="relative overflow-hidden rounded-3xl border border-brand-orange/20 bg-[linear-gradient(135deg,rgba(249,115,22,0.14),rgba(30,58,95,0.22)_52%,rgba(7,10,18,0.05))] p-5 sm:p-8 lg:p-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 grid-lines opacity-50"
@@ -35,7 +35,7 @@ export default function ContactCTA() {
             className="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-brand-orange/20 blur-[100px]"
           />
 
-          <div className="relative grid gap-9 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-14">
+          <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-center lg:gap-10">
             <div>
               <span className="eyebrow">Next step</span>
               <h2 className="heading-lg mt-4">

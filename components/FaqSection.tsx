@@ -29,7 +29,7 @@ export default function FaqSection({
   return (
     <section id={id} className={cn('section border-t border-[var(--border-glass)]', className)}>
       <div className="container-page">
-        <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
+        <div className="grid gap-6 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow">{eyebrow}</span>
             <h2 className="heading-lg mt-4">{title}</h2>

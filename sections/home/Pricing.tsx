@@ -70,7 +70,7 @@ export default function Pricing() {
           }
         />
 
-        <div className="space-y-12">
+        <div className="space-y-8 lg:space-y-10">
           <div>
             <CategoryHeader
               label="A. SaaS subscription pricing"

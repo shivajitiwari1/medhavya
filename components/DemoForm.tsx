@@ -211,7 +211,7 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
       <div
         ref={successRef}
         tabIndex={-1}
-        className="surface-strong relative overflow-hidden p-7 outline-none sm:p-10"
+        className="surface-strong relative overflow-hidden p-[var(--panel-padding)] outline-none"
         role="status"
         aria-live="polite"
       >
@@ -264,7 +264,7 @@ export default function DemoForm({ defaultInterest = '' }: DemoFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="surface-strong relative overflow-hidden p-5 sm:p-7 lg:p-8"
+      className="surface-strong relative overflow-hidden p-[var(--panel-padding)]"
       aria-label="Book a free demo"
     >
       <div className="flex items-start justify-between gap-4">

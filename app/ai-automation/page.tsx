@@ -125,7 +125,7 @@ export default function AIAutomationPage() {
           </>
         }
       >
-        <div className="grid gap-2 sm:grid-cols-3">
+        <div className="flex flex-wrap gap-x-5 gap-y-2">
           {[
             'Start with one workflow',
             'Approve the answers and rules',

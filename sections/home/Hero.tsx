@@ -11,17 +11,17 @@ const capabilities = [
 
 export default function Hero() {
   return (
-    <section className="page-content relative isolate overflow-hidden">
+    <section className="page-intro relative isolate overflow-hidden">
       <div className="grid-lines pointer-events-none absolute inset-0 -z-10 opacity-60" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-y-0 right-0 -z-10 w-2/3 bg-[radial-gradient(ellipse_at_right,rgba(30,58,95,0.32),transparent_72%)]" aria-hidden="true" />
 
-      <div className="container-page grid items-center gap-7 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div className="container-page grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         <div>
           <p className="text-sm font-semibold tracking-wide text-[var(--accent-orange)]">Software engineering and AI services</p>
           <h1 className="heading-xl mt-4 max-w-[13ch]">
             Build software your business can run on.
           </h1>
-          <p className="lead mt-6 max-w-xl">
+          <p className="lead mt-4 max-w-xl sm:mt-5">
             Medhavya develops custom web applications, ERP and CRM systems, and AI workflows
             for inventory, document processing and customer operations.
           </p>

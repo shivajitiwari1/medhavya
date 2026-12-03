@@ -78,7 +78,7 @@ export default function PageHero({
             {actions}
           </div>
         )}
-        {children && <div className="mt-6">{children}</div>}
+        {children && <div className="mt-5 sm:mt-6">{children}</div>}
       </div>
     </section>
   )

@@ -41,7 +41,7 @@ export default function ServicesHero() {
             </Link>
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-x-5 gap-y-2">
+          <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 sm:mt-6">
             {proofPoints.map((point) => (
               <span
                 key={point}
@@ -54,7 +54,7 @@ export default function ServicesHero() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-wrap gap-2 border-t border-[var(--border-glass)] pt-4">
+        <div className="mt-5 flex flex-wrap gap-2 border-t border-[var(--border-glass)] pt-4 sm:mt-6">
           {services.map((service) => {
             const Icon = service.icon
             return (

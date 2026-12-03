@@ -38,7 +38,7 @@ export default function Products() {
           }
         />
 
-        <div className="grid items-stretch gap-4 lg:grid-cols-3">
+        <div className="grid items-stretch gap-4 md:grid-cols-3">
           {products.map((product) => {
             const Icon = product.icon
             const cta = primaryCta[product.id as keyof typeof primaryCta]
@@ -84,7 +84,7 @@ export default function Products() {
                   <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[var(--text-dim)]">
                     What it covers
                   </p>
-                  <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                  <ul className="mt-3 grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2 md:grid-cols-1 xl:grid-cols-2">
                     {product.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2 text-[0.78rem] text-[var(--text-muted)]">
                         <span className="mt-0.5 flex size-3.5 shrink-0 items-center justify-center rounded-full bg-brand-orange/12 text-[color:var(--accent-orange)]">

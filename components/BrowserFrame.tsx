@@ -53,7 +53,7 @@ export default function BrowserFrame({
           <span className="size-2.5 rounded-full bg-[#FFBD2E]" />
           <span className="size-2.5 rounded-full bg-[#28C840]" />
         </div>
-        <div className="mx-2 flex flex-1 items-center justify-center rounded-md bg-[#0a0f19] px-3 py-1">
+        <div className="mx-2 flex min-w-0 flex-1 items-center justify-center rounded-md bg-[#0a0f19] px-3 py-1">
           <span className="truncate text-[10px] text-[#8b98ad]">{domain}</span>
         </div>
         <span

@@ -157,7 +157,7 @@ test('all indexed pages at four widths, metadata, links and accessibility', { ti
   assert.equal(a11y.flatMap(({ violations }) => violations).filter(({ impact }) => impact === 'critical').length, 0)
 })
 
-test('section motion plays once and the About headline renders with JavaScript disabled', async () => {
+test('section motion plays once and About and Portfolio content renders without JavaScript', async () => {
   const page = await browser.newPage({ reducedMotion: 'no-preference', viewport: { width: 1024, height: 780 } })
   try {
     await page.goto(baseURL)
@@ -177,16 +177,20 @@ test('section motion plays once and the About headline renders with JavaScript d
 
   const withoutJavaScript = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'no-preference' })
   try {
-    await withoutJavaScript.goto(`${baseURL}/about`)
-    const heading = withoutJavaScript.locator('main h1')
-    await heading.waitFor({ state: 'visible' })
-    assert.ok(await heading.evaluate((element) => {
-      for (let node = element; node; node = node.parentElement) {
-        const style = getComputedStyle(node)
-        if (Number(style.opacity) === 0 || style.visibility !== 'visible') return false
-      }
-      return true
-    }))
+    for (const route of ['/about', '/portfolio']) {
+      await withoutJavaScript.goto(`${baseURL}${route}`)
+      await withoutJavaScript.locator('main h1').waitFor({ state: 'visible' })
+      const headings = withoutJavaScript.locator('main :is(h1, h2, h3)')
+      assert.ok(await headings.count() > 4, `${route} includes card headings`)
+      const hidden = await headings.evaluateAll((elements) => elements.filter((element) => {
+        for (let node = element; node; node = node.parentElement) {
+          const style = getComputedStyle(node)
+          if (Number(style.opacity) === 0 || style.visibility !== 'visible') return true
+        }
+        return false
+      }).map((element) => element.textContent))
+      assert.deepEqual(hidden, [], `${route} renders all headings and cards visibly`)
+    }
   } finally {
     await withoutJavaScript.close()
   }

@@ -228,7 +228,7 @@ export default function ContactLayout() {
   return (
     <section className="section pt-2">
       <div className="container-page">
-        <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:gap-12">
+        <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
           {/* Left: context + contact routes */}
           <div className="lg:sticky lg:top-28 lg:self-start">
             <span className="eyebrow">Start a conversation</span>
@@ -242,7 +242,7 @@ export default function ContactLayout() {
               timeline and a fixed scope — not a generic sales deck.
             </p>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
               <a
                 href="mailto:shivajitiwari@medhavya.com"
                 className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/30 hover:bg-[var(--surface-hover)]"
@@ -356,7 +356,7 @@ export default function ContactLayout() {
           {/* Right: form / success state */}
           <div>
             <div className="surface-strong overflow-hidden">
-              <div className="border-b border-[var(--border-glass)] bg-[var(--surface)] px-6 py-4 sm:px-8">
+              <div className="border-b border-[var(--border-glass)] bg-[var(--surface)] px-[var(--panel-padding)] py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
@@ -379,7 +379,7 @@ export default function ContactLayout() {
                 )}
               </div>
 
-              <div className="p-6 sm:p-8">
+              <div className="p-[var(--panel-padding)]">
                 <AnimatePresence mode="wait">
                   {status === 'success' ? (
                     <motion.div

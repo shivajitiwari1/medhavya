@@ -12,5 +12,6 @@
 | 7. Release | P1 | Build, lint, types, Playwright, performance evidence, backup and rollback instructions | Local release candidate. Hosted staging and production approval pending. |
 | Site-wide spacing | P2 | Align page spacing and keep headings and in-page links clear of the navigation | Verified locally across 38 public pages and the 404 page |
 | Page motion | P2 | Add subtle, visible page entrances and one-time section motion with reduced-motion support | Verified locally across 38 public pages |
+| Full-page spacing | P2 | Restore the original side margins, tighten vertical gaps and keep sections readable from first render | Verified with 240 viewport checks and five Playwright tests |
 
 Owner approvals required before release include legal and privacy copy, publication rights for client evidence, notification recipients, analytics provider, any external AI hosting and production deployment.

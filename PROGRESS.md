@@ -93,3 +93,9 @@
 - Widened the shared page layout, reduced side padding on smaller screens and aligned the About and Portfolio grids with the shared navigation and footer. Blog articles and policies keep readable line lengths.
 - Playwright verified 38 public pages at five widths without horizontal overflow. At 1440px, the shared margins measured 36px per side, down from 140px. At 1920px, they measured 168px, down from 380px. See [Audit report](AUDIT_REPORT.md#horizontal-spacing-follow-up) for all five measurements.
 - Lint, type checking, the production build and all five existing Playwright tests passed locally.
+
+## Full-page spacing and side margin rollback
+
+- Restored the previous horizontal margins and kept the tighter section, card and form spacing. Adjusted tablet product grids, mobile portfolio filters and the footer layout for the restored widths.
+- Reused the shared heading animation on About so its sections and cards are present on the first render. Kept Portfolio and Testimonial transitions for subsequent interactions.
+- Local production QA passed at six widths from 320px to 1920px across 38 public URLs, the 404 page and the leads dashboard using a synthetic fixture. Build, lint, type checking and all five Playwright tests passed.

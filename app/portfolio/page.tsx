@@ -77,7 +77,7 @@ export default function PortfolioPage() {
       <JsonLd data={portfolioSchema} />
       <PortfolioHero />
 
-      <section className="pb-7">
+      <section className="pb-[var(--intro-space)]">
         <div className="container-page">
           <div className="rounded-2xl border border-brand-orange/20 bg-brand-orange/[0.04] p-5 sm:p-6">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -122,7 +122,7 @@ export default function PortfolioPage() {
       </section>
 
       <div className="container-page">
-        <div className="mb-6 flex flex-col gap-2 border-b border-[var(--border-glass)] pb-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-4 flex flex-col gap-2 border-b border-[var(--border-glass)] pb-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="eyebrow">Client projects</span>
             <h2 className="heading-md mt-3">Built for clients, with their permission to show.</h2>
