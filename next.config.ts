@@ -16,12 +16,13 @@ const securityHeaders = [
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
   { key: 'X-Permitted-Cross-Domain-Policies', value: 'none' },
   {
-    // A partial CSP that hardens framing, forms and plugin embedding without
-    // restricting Next.js' inline bootstrap scripts. Full nonce-based CSP is
-    // possible later once all third-party embeds are enumerated.
+    // Base CSP enforced on all routes. Restricts scripts, styles, images,
+    // fonts and connections to same-origin (plus inline scripts/styles needed
+    // by Next.js hydration). Tighten further once nonce-based deployment is
+    // verified; violations are reported via the report-only header below.
     key: 'Content-Security-Policy',
     value:
-      "base-uri 'self'; form-action 'self'; frame-ancestors 'self'; object-src 'none'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
   },
 ]
 
@@ -48,7 +49,7 @@ const nextConfig: NextConfig = {
           ...securityHeaders,
           ...(process.env.NODE_ENV === 'production' ? [{
             key: 'Content-Security-Policy-Report-Only',
-            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'",
+            value: "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; report-uri /api/csp-report",
           }] : []),
         ],
       },
