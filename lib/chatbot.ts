@@ -16,6 +16,7 @@ const publicTopics = new Set([
   'automation', 'whatsapp', 'website-assistant', 'lead-follow-up', 'document-automation',
   'solutions', 'pricing', 'payment', 'custom-software', 'erp-crm', 'process',
   'timeline', 'support', 'demo', 'contact', 'documentation', 'website', 'blog',
+  'costs', 'integrations',
 ])
 
 export function retrieveChatSources(input: string) {
