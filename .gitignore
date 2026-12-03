@@ -51,4 +51,9 @@ test-record.mjs
 *.tsbuildinfo
 next-env.d.ts
 
+# local/test artifacts - do not commit
+8d8bd9a2-a537-4e34-b540-7ce84380c6c1.png
+WEBSITE_IMPROVEMENT.md
+readinstruction.txt
+
 .vercel
