@@ -59,3 +59,14 @@
 - Deployed dpl_73Fiyur8MonL1xptueVJyfGbDwhJ ready on https://medhavya.com (production URL aliased) with all audit-driven fixes in place.
 - Code: A11Y contrast/links/LCP, SEC readiness, SEC CSP, SEC chat privacy, SEO metadata, ARCH CI/hooks/runtime, SEC JSON-LD, PERF video, and more.
 - All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (4/4 passed), production build (56 pages generated).
+
+## 6 December 2026: Deployed to Vercel production (post-audit-improvements).
+
+- Deployed dpl_73Fiyur8MonL1xptueVJyfGbDwhJ ready on https://medhavya.com (production URL aliased) with all audit-driven fixes in place.
+- Code: A11Y contrast/links/LCP, SEC readiness, SEC CSP, SEC chat privacy, SEO metadata, ARCH CI/hooks/runtime, SEC JSON-LD, PERF video, and more.
+- All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (4/4 passed), production build (56 pages generated).
+
+## 6 December 2026: Deployed to Vercel production (site-wide spacing).
+
+- Deployed dpl_46HFvQwhuePPf3VR9GDKGtDxff ready on https://medhavya.com (production URL aliased) with the standardized page introduction and section spacing changes in place.
+- Code: shared `.section`, `.page-intro`, `.page-content` spacing tokens applied across templates, legal pages, private lead layout and footer; verified with lint (exit 0), TypeScript (exit 0), production build (56 pages generated) and Playwright (4/4 passed).
