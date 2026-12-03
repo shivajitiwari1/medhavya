@@ -78,6 +78,11 @@
 - Code: added curated `costs` and `integrations` knowledge entries to the offline assistant matcher and expanded the Playwright evaluation set with pricing and CRM integration questions.
 - All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (5/5 passed), production build (56 pages generated).
 
+## 6 December 2026: Deployed to Vercel production (page-specific social previews).
+
+- Deployed dpl_Hozmqv9A2UJzEu1j7QG3uNjtSU7R ready on https://medhavya.com (production URL aliased) with page-specific social preview images for services, products, product details, AI automation, blog, blog articles and portfolio.
+- All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (5/5 passed), production build (78 pages generated).
+
 ## 6 December 2026: Deployed to Vercel production (site-wide spacing).
 
 - Deployed dpl_46HFvQwhuePPf3VR9GDKGtDxff ready on https://medhavya.com (production URL aliased) with the standardized page introduction and section spacing changes in place.
