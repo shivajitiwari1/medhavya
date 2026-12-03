@@ -20,3 +20,15 @@
   - Addressed five pre-deployment gaps: .env.example documented, IndexNow key configurable via env var, auth/CORS centralized in proxy.ts, production lead-storage warning added, hardcoded email fallbacks removed.
   - Deployment dpl_EWXZk9yAVhbRFHVPxxuVq3GVFcep ready on https://medhavya.com (production URL aliased).
   - Vercel deployment protection enabled (vercel_authentication).
+
+## 5 December 2026 — Audit-driven improvements (from CURRENT_WEBSITE_AUDIT.md, PERFORMANCE_AUDIT.md, SECURITY_AUDIT.md, SEO_AUDIT.md)
+
+- **A11Y-01 (P1) Contrast:** Darkened light-mode `--text-muted` (#55637a → #475569) and `--text-dim` (#526179 → #334155) in `app/globals.css` for WCAG AA contrast on light backgrounds.
+- **A11Y-02 (P1) Inline links:** Added persistent underlines to all links on privacy, terms and refund pages so they don't rely on color alone.
+- **PERF-01 (P1) Portfolio LCP:** Removed initial `opacity: 0` animation from `sections/portfolio/PortfolioHero.tsx` so the heading renders immediately.
+- **SEC-08 (P1) Readiness check:** Added `/api/ready` endpoint that reports app, mail, and database subsystem health with 503 on degradation.
+- **SEC-03 (P2) CSP hardening:** Moved full CSP from report-only to enforced on all routes; added `/api/csp-report` endpoint for violation monitoring with `report-uri` in production.
+- **SEC-04 (P2) Chat privacy:** Added dismissible pre-entry privacy notice banner in the chat widget warning against sharing personal/confidential details; references the existing "New conversation" clear-history control.
+- **SEO-03 (P3) Metadata lengths:** Trimmed titles and meta descriptions on 6 pages (careers, solutions, pricing, ai-automation, documentation, book-demo) to recommended character limits.
+- **ARCH-01 (P2) CI:** Added `.github/workflows/ci.yml` running npm audit, typecheck, lint, build, and Playwright tests on push/PR.
+- **ARCH-02 (P3) Unused code:** Deleted three unused hook modules (`useAnimatedCounter`, `useDomainLocale`, `useScrollProgress`) confirmed unimported anywhere.
