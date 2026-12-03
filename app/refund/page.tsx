@@ -51,13 +51,13 @@ export default function RefundPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">Requesting a Refund</h2>
-            <p>To request a refund, email us at <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange hover:underline">shivajitiwari@medhavya.com</a> with your project details and reason for the request. We will respond within 2 business days.</p>
+            <p>To request a refund, email us at <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep">shivajitiwari@medhavya.com</a> with your project details and reason for the request. We will respond within 2 business days.</p>
           </section>
 
         </div>
 
         <div className="mt-12 pt-8 border-t border-[var(--border-glass)]">
-          <Link href="/" className="text-brand-orange hover:underline text-sm">← Back to Home</Link>
+          <Link href="/" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep text-sm">← Back to Home</Link>
         </div>
       </div>
     </div>
