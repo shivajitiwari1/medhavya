@@ -47,3 +47,9 @@
 - Addressed five pre-deployment gaps: .env.example documented, IndexNow key configurable via env var, auth/CORS centralized in proxy.ts, production lead-storage warning added, hardcoded email fallbacks removed.
 - Deployment dpl_EWXZk9yAVhbRFHVPxxuVq3GVFcep ready on https://medhavya.com (production URL aliased).
 - Vercel deployment protection enabled (vercel_authentication).
+
+## 6 December 2026: Deployed to Vercel production (post-audit-improvements).
+
+- Deployed dpl_73Fiyur8MonL1xptueVJyfGbDwhJ ready on https://medhavya.com (production URL aliased) with all audit-driven fixes in place.
+- Code: A11Y contrast/links/LCP, SEC readiness, SEC CSP, SEC chat privacy, SEO metadata, ARCH CI/hooks/runtime, SEC JSON-LD, PERF video, and more.
+- All verification checks passed before deploy: lint (exit 0), TypeScript (exit 0), Playwright (4/4 passed), production build (56 pages generated).
