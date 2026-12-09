@@ -25,18 +25,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'trading-platform',
-    title: 'Intelligence-Driven Trading Platform',
-    description:
-      'AI-powered trading platform with real-time market data, analytics dashboard, portfolio tracking, and algorithmic trading signals.',
-    techStack: ['Next.js', 'React', 'Node.js', 'Chart.js'],
-    category: 'ai',
-    imageUrl: '/images/projects/thumb-trading.jpeg',
-    videoUrl: '/videos/06-trading-platform.webm',
-    liveUrl: 'https://trading-web-bice.vercel.app',
-    featured: true,
-  },
-  {
     id: 'school-erp',
     title: 'EduManage — School ERP System',
     description:
