@@ -28,7 +28,19 @@
       "Bash(npx vercel *)",
       "Bash(vercel --prod)",
       "PowerShell($env:NODE_TLS_REJECT_UNAUTHORIZED = '0'; Set-Location \"e:\\\\Demo Website\\\\SSGroup\"; vercel --prod 2>&1)",
-      "PowerShell($env:NODE_TLS_REJECT_UNAUTHORIZED = '0'; Set-Location \"e:\\\\Demo Website\\\\SSGroup\"; vercel --prod --name ssgrouptech 2>&1)"
+      "PowerShell($env:NODE_TLS_REJECT_UNAUTHORIZED = '0'; Set-Location \"e:\\\\Demo Website\\\\SSGroup\"; vercel --prod --name ssgrouptech 2>&1)",
+      "Bash(NODE_TLS_REJECT_UNAUTHORIZED=0 vercel alias set ss-group-tech-b7u3rshdp-shivajireacts-projects.vercel.app ssgrouptech.com)",
+      "Bash(NODE_TLS_REJECT_UNAUTHORIZED=0 vercel alias set ss-group-tech-b7u3rshdp-shivajireacts-projects.vercel.app www.ssgrouptech.com)",
+      "Bash(npx playwright *)",
+      "Bash(ffmpeg -version)",
+      "Bash(node test-record.mjs)",
+      "Bash(npm list *)",
+      "Bash(NODE_TLS_REJECT_UNAUTHORIZED=0 vercel alias set ss-group-tech-gnow7lz37-shivajireacts-projects.vercel.app ssgrouptech.com)",
+      "Bash(NODE_TLS_REJECT_UNAUTHORIZED=0 vercel alias set ss-group-tech-gnow7lz37-shivajireacts-projects.vercel.app www.ssgrouptech.com)",
+      "Bash(curl -s \"https://www.ssgrouptech.com/api/indexnow\")",
+      "Bash(curl -sk \"https://www.ssgrouptech.com/api/indexnow\")",
+      "Bash(curl -sk \"https://www.google.com/ping?sitemap=https://ssgrouptech.com/sitemap.xml\" -o /dev/null -w \"%{http_code}\")",
+      "WebSearch"
     ],
     "additionalDirectories": [
       "e:\\Demo Website\\SSGroup"

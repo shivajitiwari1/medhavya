@@ -10,7 +10,7 @@ const values = [
 export default function AboutValues() {
   return (
     <section className="section bg-[var(--bg-secondary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container-page">
         <div className="mb-[var(--section-heading-gap)] text-center">
           <span className="text-[color:var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">
             Our Values
