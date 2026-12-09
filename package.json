@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit --incremental false",
-    "test": "node --test tests/website.test.mjs"
+    "test": "node --test tests/website.test.mjs",
+    "verify:budgets": "node scripts/check-transfer-budgets.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.5.0",
