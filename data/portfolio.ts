@@ -26,6 +26,17 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'ai-lead-generation',
+    title: 'AI Lead Generation Platform',
+    description:
+      'AI-powered lead generation workspace for discovering, capturing, qualifying, and managing sales leads with agent-assisted workflows.',
+    techStack: ['Next.js', 'React', 'Node.js', 'AI'],
+    category: 'ai',
+    imageUrl: '/images/projects/thumb-aileadgen.png',
+    liveUrl: 'https://ai-lead-generation-lac.vercel.app/',
+    featured: true,
+  },
+  {
     id: 'trading-platform',
     title: 'Intelligence-Driven Trading Platform',
     description:
@@ -50,14 +61,14 @@ export const projects: Project[] = [
   },
   {
     id: 'real-estate-erp',
-    title: 'Real Estate ERP System',
+    title: 'Real Estate CRM System',
     description:
-      'Comprehensive real estate ERP for property management companies with lead tracking, site visits, payment schedules, and agent dashboards.',
+      'Comprehensive real estate CRM for property management teams with lead tracking, site visits, payment schedules, and agent dashboards.',
     techStack: ['Next.js', 'Node.js', 'PostgreSQL', 'JWT'],
     category: 'erp',
-    imageUrl: '/images/projects/thumb-erprealestate.jpeg',
+    imageUrl: '/images/projects/thumb-realestatecrm.png',
     videoUrl: '/videos/10-real-estate-erp.webm',
-    liveUrl: 'https://erp-real-state.vercel.app/login',
+    liveUrl: 'https://realestate-crm-jocl.vercel.app/',
   },
   {
     id: 'ticketpro',
