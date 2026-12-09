@@ -7,7 +7,7 @@ import { projects } from '@/data/portfolio'
 import { demoHref } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
-const clientProjectIds = ['oasis-venetia', 'ai-lead-generation', 'stock-erp', 'trading-platform', 'real-estate-erp']
+const clientProjectIds = ['oasis-venetia', 'ai-lead-generation', 'real-estate-erp', 'trading-platform']
 
 const productStyles = {
   'early-access': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-400',

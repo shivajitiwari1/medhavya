@@ -14,18 +14,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    id: 'stock-erp',
-    title: 'Stock Inventory ERP System',
-    description:
-      'Full-featured stock and inventory ERP with multi-user login, product management, purchase orders, sales tracking, and advanced analytics reports.',
-    techStack: ['Next.js', 'Node.js', 'PostgreSQL', 'JWT'],
-    category: 'erp',
-    imageUrl: '/images/projects/thumb-stockerp.jpeg',
-    videoUrl: '/videos/07-stock-inventory-erp.webm',
-    liveUrl: 'https://ssberp.ssgrouptech.com/login',
-    featured: true,
-  },
-  {
     id: 'ai-lead-generation',
     title: 'AI Lead Generation Platform',
     description:
