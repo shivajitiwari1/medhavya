@@ -132,7 +132,6 @@ export default function PortfolioPreview() {
                     url={project.liveUrl ?? '#'}
                     category={project.category}
                     priority={index === 0}
-                    aspectRatio={index === 0 ? '2.1 / 1' : '16 / 10'}
                   />
                   <div className="flex flex-1 flex-col p-2.5">
                     <div className="flex items-center justify-between gap-2">

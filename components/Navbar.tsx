@@ -155,7 +155,7 @@ export default function Navbar() {
       <nav className="container-page flex items-center justify-between gap-4" aria-label="Main navigation">
         <Logo />
 
-        <div className="hidden items-center gap-0.5 lg:flex">
+        <div className="hidden items-center gap-0.5 lg:ml-auto lg:flex">
           {navItems.map((item) => {
             const active = isActive(pathname, item.href)
             if (!item.children) {
