@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { createRateLimit, getClientIp, isSameOrigin, limited, readJson } from './security'
 import { persistLead, validateLead, type ValidatedLead } from './leads'
 import { leadReference, submitLead } from './lead-submission'
+import { submissionVelocity, submissionVelocityPolicy } from './abuse'
 import { getTransporter, isMailConfigured, mailFromHeader } from './mailer'
 import { COMPANY_NAME } from './site'
 
@@ -54,6 +55,20 @@ export function leadRoute(form: 'demo' | 'contact') {
     if (!isSameOrigin(request)) return NextResponse.json({ error: 'Forbidden.' }, { status: 403 })
     const retryAfter = checkRate(getClientIp(request))
     if (retryAfter) return limited('Too many requests. Please try again in a few minutes.', retryAfter)
+
+    const clientIp = getClientIp(request)
+    const velocity = submissionVelocity(clientIp)
+    if (velocity.count > submissionVelocityPolicy.max) {
+      console.warn(JSON.stringify({
+        event: 'submission_velocity_exceeded',
+        ip: clientIp,
+        form,
+        count: velocity.count,
+        windowMs: submissionVelocityPolicy.windowMs,
+        retryAfterSeconds: velocity.retryAfterSeconds,
+      }))
+      return limited('Too many submissions. Please try again later.', velocity.retryAfterSeconds)
+    }
     const { data, error } = await readJson(request, 24_000)
     if (error) return error
     if (typeof data.website === 'string' && data.website.trim()) {
