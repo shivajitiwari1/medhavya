@@ -10,6 +10,7 @@
 | 6. Optional assistant | P1 | Disabled-by-default model selection, public sources, safe fallback, mock and optional local adapter | Mock evaluation passed. Local Ollama runtime requires configuration. |
 | AI-01 | P2 | Assistant evaluation corpus coverage for pricing, integrations and new topics | Added costs and integrations entries; five assistant scenarios passing. |
 | DATA-01 | P2 | Cursor-based pagination for the private lead listing | Converted listing query to keyset pagination with cursor filter. |
+| SEC-09 | P3 | Security.txt disclosure expiry monitoring | Expiry verified valid until 2027-12-31; no code change required. |
 | 7. Release | P1 | Build, lint, types, Playwright, performance evidence, backup and rollback instructions | Local release candidate. Hosted staging and production approval pending. |
 | Site-wide spacing | P2 | Align page spacing and keep headings and in-page links clear of the navigation | Verified locally across 38 public pages and the 404 page |
 | Page motion | P2 | Add subtle, visible page entrances and one-time section motion with reduced-motion support | Verified locally across 38 public pages |
