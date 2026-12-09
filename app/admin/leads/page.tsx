@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import { consultationCounts, getLeadDetail, getLeadHistory, leadStatuses, listLeads } from '@/lib/lead-database'
+import { consultationCounts, getLeadDetail, getLeadHistory, leadStatuses, listLeads, type LeadCursor } from '@/lib/lead-database'
 import { isLeadId, leadFilters, leadManagerEnabled, leadRole } from '@/lib/lead-admin'
 import LeadUpdateForm from './LeadUpdateForm'
 
@@ -25,12 +25,20 @@ export default async function ManageLeads({ searchParams }: {
   }
   const filters = leadFilters(params)
   const records = listLeads(filters, pageSize + 1)
+  const hasMore = records.length > pageSize
+  const nextCursor: LeadCursor | null = hasMore
+    ? { receivedAt: records[pageSize - 1].lead.receivedAt, id: records[pageSize - 1].lead.id }
+    : null
   const selectedId = params.get('id')
   const selected = isLeadId(selectedId) ? getLeadDetail(selectedId) : null
   const conversion = role === 'admin' ? consultationCounts() : null
   const query = new URLSearchParams({ q: filters.query, status: filters.status })
-  const pageHref = (page: number) => `/admin/leads?${new URLSearchParams({ ...Object.fromEntries(query), page: String(page + 1) })}`
-  const selectedHref = (id: string) => `${pageHref(filters.page)}&id=${encodeURIComponent(id)}`
+  const listHref = (cursor?: LeadCursor | null) => {
+    const href = new URLSearchParams(query)
+    if (cursor) href.set('cursor', Buffer.from(JSON.stringify({ receivedAt: cursor.receivedAt, id: cursor.id }), 'utf8').toString('base64'))
+    return `/admin/leads?${href.toString()}`
+  }
+  const selectedHref = (id: string) => `${listHref(filters.cursor)}&id=${encodeURIComponent(id)}`
 
   return (
     <section className="page-content container-page">
@@ -73,8 +81,7 @@ export default async function ManageLeads({ searchParams }: {
             ))}
           </ul>
           <nav aria-label="Lead pages" className="mt-4 flex gap-4 text-sm">
-            {filters.page > 0 && <Link href={pageHref(filters.page - 1)}>Previous page</Link>}
-            {records.length > pageSize && <Link href={pageHref(filters.page + 1)}>Next page</Link>}
+            {hasMore && nextCursor && <Link href={listHref(nextCursor)}>Next page</Link>}
           </nav>
         </div>
 

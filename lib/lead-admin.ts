@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from 'node:crypto'
-import { leadStatuses, type LeadStatus, type LeadQuery } from './lead-database'
+import { leadStatuses, type LeadCursor, type LeadStatus, type LeadQuery } from './lead-database'
 
 type LeadRole = 'admin' | 'reviewer'
 
@@ -34,10 +34,22 @@ export function isLeadId(id: unknown): id is string {
 }
 
 export function leadFilters(params: URLSearchParams): LeadQuery {
-  const page = Number(params.get('page') || 1)
+  const cursorParam = params.get('cursor')?.trim()
+  let cursor: LeadCursor | null = null
+  if (cursorParam) {
+    try {
+      const decoded = Buffer.from(cursorParam, 'base64').toString('utf8')
+      const parsed = JSON.parse(decoded) as { receivedAt?: unknown; id?: unknown }
+      if (typeof parsed.receivedAt === 'string' && typeof parsed.id === 'string') {
+        cursor = { receivedAt: parsed.receivedAt, id: parsed.id }
+      }
+    } catch {
+      cursor = null
+    }
+  }
   return {
     query: (params.get('q') || '').trim().slice(0, 120),
     status: leadStatus(params.get('status')) ?? '',
-    page: Number.isInteger(page) && page > 0 && page <= 10_000 ? page - 1 : 0,
+    cursor,
   }
 }

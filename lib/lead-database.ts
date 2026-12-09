@@ -7,10 +7,15 @@ import { ensurePrivatePath } from './private-path'
 export const leadStatuses = ['NEW', 'QUALIFIED', 'CONTACTED', 'PROPOSAL', 'WON', 'LOST'] as const
 export type LeadStatus = (typeof leadStatuses)[number]
 
+export interface LeadCursor {
+  receivedAt: string
+  id: string
+}
+
 export interface LeadQuery {
   query: string
   status: LeadStatus | ''
-  page: number
+  cursor?: LeadCursor | null
 }
 
 interface LeadRow {
@@ -111,9 +116,20 @@ export function listLeads(filters: LeadQuery, limit: number) {
     SELECT id, status, payload FROM leads
     WHERE (? = '' OR status = ?)
       AND (? = '' OR instr(lower(name || ' ' || email || ' ' || company || ' ' || interest || ' ' || id), lower(?)) > 0)
+      AND (? IS NULL OR received_at < ? OR (received_at = ? AND id < ?))
     ORDER BY received_at DESC, id DESC
-    LIMIT ? OFFSET ?
-  `).all(filters.status, filters.status, search, search, limit, filters.page * (limit - 1)) as unknown as LeadRow[]
+    LIMIT ?
+  `).all(
+    filters.status,
+    filters.status,
+    '',
+    search,
+    filters.cursor?.receivedAt ?? null,
+    filters.cursor?.receivedAt ?? null,
+    filters.cursor?.receivedAt ?? null,
+    filters.cursor?.id ?? null,
+    limit,
+  ) as unknown as LeadRow[]
   return rows.map((row) => ({
     lead: JSON.parse(row.payload) as ValidatedLead,
     status: row.status,

@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
   // Block cross-site navigation to the export even when the browser has cached Basic credentials.
   if (!isSameOrigin(request)) return NextResponse.json({ error: 'Forbidden.' }, { status: 403 })
   try {
-    const records = listLeads({ ...leadFilters(request.nextUrl.searchParams), page: 0 }, 10_001)
+    const records = listLeads(leadFilters(request.nextUrl.searchParams), 10_001)
     if (records.length > 10_000) {
       return NextResponse.json({ error: 'Narrow the filters before exporting more than 10,000 leads.' }, { status: 422 })
     }
