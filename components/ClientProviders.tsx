@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion'
 import { usePathname } from 'next/navigation'
 import { ThemeProvider } from 'next-themes'
 import { useEffect } from 'react'
+import WebVitals from '@/components/WebVitals'
 
 const ScrollProgress = dynamic(() => import('@/components/ScrollProgress'), { ssr: false })
 
@@ -40,6 +41,7 @@ export default function ClientProviders({ children }: { children: React.ReactNod
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
       <MotionConfig reducedMotion="user">
         <ScrollProgress />
+        <WebVitals />
         {children}
       </MotionConfig>
     </ThemeProvider>

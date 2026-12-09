@@ -11,14 +11,23 @@ export async function POST(request: NextRequest) {
   if (retry) return limited('Please wait before recording another event.', retry)
   const { data, error } = await readJson(request, 256)
   if (error) return error
-  if (data.event !== 'consultation_click') {
-    return NextResponse.json({ error: 'Unknown event.' }, { status: 400 })
+  const event = typeof data.event === 'string' ? data.event : ''
+
+  if (event === 'consultation_click') {
+    try {
+      recordConsultationClick()
+      return new NextResponse(null, { status: 204 })
+    } catch {
+      console.warn(JSON.stringify({ event: 'conversion_metric_failed', requestId: crypto.randomUUID() }))
+      return new NextResponse(null, { status: 503 })
+    }
   }
-  try {
-    recordConsultationClick()
+
+  if (event === 'web_vitals') {
+    // Field performance metrics (FCP, LCP, CLS, TTFB) are observational only and
+    // are not persisted to the lead store; they just acknowledge receipt.
     return new NextResponse(null, { status: 204 })
-  } catch {
-    console.warn(JSON.stringify({ event: 'conversion_metric_failed', requestId: crypto.randomUUID() }))
-    return new NextResponse(null, { status: 503 })
   }
+
+  return NextResponse.json({ error: 'Unknown event.' }, { status: 400 })
 }
