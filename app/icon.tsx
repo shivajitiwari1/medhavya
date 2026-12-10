@@ -15,13 +15,13 @@ export default function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(135deg, #080C14 0%, #0D1422 55%, #111827 100%)',
+          background: '#F97316',
           borderRadius: 96,
         }}
       >
         <span
           style={{
-            color: '#F97316',
+            color: '#ffffff',
             fontSize: 340,
             fontWeight: 800,
             letterSpacing: -14,
