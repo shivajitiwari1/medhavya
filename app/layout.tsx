@@ -78,6 +78,19 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE_URL,
   },
+  icons: [
+    {
+      url: '/icon',
+      type: 'image/png',
+      sizes: '512x512',
+    },
+    {
+      url: '/apple-touch-icon.png',
+      type: 'image/png',
+      sizes: '180x180',
+      rel: 'apple-touch-icon',
+    },
+  ],
   // Add verification tokens through environment variables rather than
   // committing placeholder values that would fail Search Console checks.
   ...(process.env.GOOGLE_SITE_VERIFICATION
