@@ -80,6 +80,11 @@ export const metadata: Metadata = {
   },
   icons: [
     {
+      url: '/favicon.svg',
+      type: 'image/svg+xml',
+      sizes: 'any',
+    },
+    {
       url: '/favicon.ico',
       type: 'image/x-icon',
       sizes: 'any',
