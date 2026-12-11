@@ -100,3 +100,8 @@
 - Restored the previous horizontal margins and kept the tighter section, card and form spacing. Adjusted tablet product grids, mobile portfolio filters and the footer layout for the restored widths.
 - Reused the shared heading animation on About so its sections and cards are present on the first render. Kept Portfolio and Testimonial transitions for subsequent interactions.
 - Local production QA passed at six widths from 320px to 1920px across 38 public URLs, the 404 page and the leads dashboard using a synthetic fixture. Build, lint, type checking and all five Playwright tests passed.
+
+## Favicon correction (11 December 2026)
+
+- Replaced the starter favicon with the existing Medhavya icon and consolidated `/favicon.ico` under the App Router.
+- Verified the branded icon on the running local development server and in Chrome on Home and Services in the production build. Lint, type checking, the production build and all five Playwright scenarios passed locally. Deployment was outside the scope of this update.

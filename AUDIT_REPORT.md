@@ -70,3 +70,9 @@ Playwright measured 38 sitemap pages at all five widths against local production
 - Standardized vertical spacing across introductions, sections, heading groups, cards, forms and the footer. Between consecutive standard sections, the padding contributes 96px down from 128px at desktop widths and 72px down from 88px at phone widths.
 - Full-page captures revealed that About cards and headings could render transparent until scrolled into view. The affected content now renders visibly from the server and About headings use the site's shared entrance animation. Portfolio cards and the first testimonial also render visibly before animation begins.
 - Playwright checked all 38 sitemap URLs, the 404 page and the leads dashboard with a synthetic database at widths from 320px to 1920px. All 240 checks passed for heading clearance, restored gutters and document overflow. The footer demo link was clickable at each width. Build, lint, TypeScript and all five browser tests passed.
+
+## Favicon correction (11 December 2026)
+
+- The starter `app/favicon.ico` took precedence over the branded `public/favicon.ico`. The branded file now lives at `app/favicon.ico`, and Next.js generates the favicon link automatically.
+- Chrome verified one versioned ICO link on Home and Services in a local production build. The linked ICO and direct `/favicon.ico` URL returned the branded bytes, and Chrome decoded all tab icon assets. The running `localhost:3000` development server also returned the branded bytes. Production hosting was outside this check.
+- ESLint, TypeScript, the production build and all five Playwright scenarios passed. The suite covered 38 indexed pages at four widths and used mock mail and synthetic lead records.

@@ -85,11 +85,6 @@ export const metadata: Metadata = {
       sizes: 'any',
     },
     {
-      url: '/favicon.ico',
-      type: 'image/x-icon',
-      sizes: 'any',
-    },
-    {
       url: '/icon',
       type: 'image/png',
       sizes: '512x512',
