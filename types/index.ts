@@ -78,6 +78,7 @@ export interface Product {
   secondaryCtaHref?: string
   icon: LucideIcon
   preview: 'stockflow' | 'lead-assistant' | 'document-ai'
+  heroScreenshot?: { src: string; alt: string }
   bestFor: string[]
   faqs: FAQItem[]
   metaTitle: string

@@ -281,6 +281,29 @@ test('mobile dashboard, enquiry placement and director portrait render correctly
   }
 })
 
+test('AI Lead Assistant shows the website screenshot in its responsive hero', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' })
+  try {
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(`${baseURL}/products/ai-lead-assistant`)
+      const heading = page.getByRole('heading', { level: 1 })
+      const screenshot = page.getByRole('img', { name: /AI Lead Gen website/ })
+      await screenshot.evaluate((image) => image.decode())
+      const headingBox = await heading.boundingBox()
+      const imageBox = await screenshot.boundingBox()
+      assert.ok(width === 1440 ? imageBox.x > headingBox.x + headingBox.width : imageBox.y > headingBox.y + headingBox.height)
+      const fullScreenshot = page.getByRole('link', { name: 'View full website screenshot' })
+      assert.equal((await api.get(await fullScreenshot.getAttribute('href'))).status(), 200)
+      await page.screenshot({ path: resolve(artifacts, `ai-lead-assistant-hero-${width}.png`) })
+    }
+    await page.goto(`${baseURL}/products/stockflow`)
+    assert.equal(await page.getByRole('img', { name: /AI Lead Gen website/ }).count(), 0)
+  } finally {
+    await page.close()
+  }
+})
+
 test('reviewed pages meet text contrast checks in both themes', { timeout: 90_000 }, async () => {
   const routes = [
     '/', '/services', '/products', '/portfolio', '/about', '/directors', '/pricing',

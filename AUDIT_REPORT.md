@@ -97,3 +97,15 @@ Playwright measured 38 sitemap pages at all five widths against local production
 - Axe found zero text-contrast violations in 52 local scans covering 13 routes at 390px and 1440px in both themes. The standard browser suite checked 39 indexed routes at 360px, 768px, 1024px and 1440px. All seven scenarios passed, including keyboard return from the assistant, portfolio controls, form submission with mock mail and synthetic records, and the new portrait crop.
 - `/directors` includes a responsive crop of the supplied portrait and a profile based on the résumé dated 9 December 2026. The profile uses the résumé's professional headline. The About page, company footer and sitemap link to the page.
 - ESLint, TypeScript, the production build and all 16 existing transfer budgets passed. Verification used the local production build. Hosted mail delivery and the rest of the site's accessibility require separate checks.
+
+### Production verification
+
+- Promoted release `446a1a1` on the existing Vercel project at `https://medhavya.vercel.app`. Vercel deployment `dpl_14GvPXWBvwcxAxLQbJX1rNPzVMFp` built 79 static pages from a standalone archive of the committed source.
+- Chrome verified the live Directors page and portrait at 390px and 1440px, plus the seven dashboard bars, mobile assistant, Contact form placement and demo form link. The health endpoint and sitemap returned HTTP 200.
+- The readiness endpoint reported unconfigured mail. The sitemap uses `medhavya.com` as its canonical origin. That domain is outside this Vercel project's domain assignments.
+
+## AI Lead Assistant hero screenshot (12 December 2026)
+
+- The AI Lead Assistant hero uses the supplied AI Lead Gen landing-page capture with a top-aligned crop and a link to the full image. The original image bytes match the supplied PNG.
+- Chrome verified the image in the right column at 1440px and stacked below the content at 390px. The full image returned HTTP 200, and StockFlow kept its own preview. Lint, TypeScript, the production build, 16 transfer budget checks and all eight browser scenarios passed locally.
+- The authenticated Vercel team can publish to `medhavya.vercel.app`. Vercel denied access to `medhavya.com` in that team.

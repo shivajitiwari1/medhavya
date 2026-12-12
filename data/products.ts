@@ -139,6 +139,10 @@ export const products: Product[] = [
     secondaryCtaHref: '/pricing#automation',
     icon: Bot,
     preview: 'lead-assistant',
+    heroScreenshot: {
+      src: '/images/products/ai-lead-gen-website.png',
+      alt: 'AI Lead Gen website with its green robot and sales automation overview',
+    },
     bestFor: [
       'Service businesses with inbound enquiries',
       'Real estate and property teams',

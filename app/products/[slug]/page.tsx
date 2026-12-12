@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import {
@@ -179,11 +180,35 @@ export default async function ProductPage({ params }: Props) {
 
             <div className="intro-visual relative mx-auto w-full max-w-[580px]">
               <div aria-hidden="true" className="absolute -inset-4 rounded-3xl bg-brand-orange/10 blur-2xl" />
-              <ProductPreview
-                variant={product.preview}
-                label={`${product.name} product preview`}
-                className="relative"
-              />
+              {product.heroScreenshot ? (
+                <figure className="relative overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-elevated)] shadow-[var(--shadow-card)]">
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image
+                      src={product.heroScreenshot.src}
+                      alt={product.heroScreenshot.alt}
+                      fill
+                      sizes="(max-width: 639px) 92vw, (min-width: 1024px) and (max-width: 1359px) 44vw, 580px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="border-t border-[var(--border-glass)] px-4 py-3 text-sm">
+                    <a
+                      href={product.heroScreenshot.src}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 font-medium text-[var(--accent-orange)] underline underline-offset-4"
+                    >
+                      View full website screenshot <ArrowUpRight size={14} aria-hidden="true" />
+                    </a>
+                  </figcaption>
+                </figure>
+              ) : (
+                <ProductPreview
+                  variant={product.preview}
+                  label={`${product.name} product preview`}
+                  className="relative"
+                />
+              )}
             </div>
           </div>
         </div>

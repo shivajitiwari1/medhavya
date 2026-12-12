@@ -121,3 +121,9 @@
 - Corrected the audited contrast issues, moved support controls out of the mobile content area, brought both enquiry forms forward and simplified the homepage preview with a working sample chart.
 - Added `/directors` with Shivaji Tiwari's cropped portrait and résumé-based profile. The About page and company footer link to it.
 - All local release checks and seven Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#design-fixes-and-directors-page-12-december-2026) for measured results.
+- Deployed commit `446a1a1` to `https://medhavya.vercel.app` and verified the live Directors page, portrait and mobile changes in Chrome. The production health check passed. Mail is unconfigured in this Vercel project.
+
+## AI Lead Assistant hero screenshot (12 December 2026)
+
+- Replaced the hero mockup with the supplied AI Lead Gen website screenshot. The preview preserves its desktop placement and stacks on phones. A link opens the full capture.
+- Passed lint, type checking, the production build, transfer budget checks and all eight Playwright scenarios. See [Audit report](AUDIT_REPORT.md#ai-lead-assistant-hero-screenshot-12-december-2026) for coverage.
