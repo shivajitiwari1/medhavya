@@ -130,3 +130,5 @@ Playwright measured 38 sitemap pages at all five widths against local production
 - Added the `sunnytotsdaycare.com` website to the client portfolio as a web project. The live site is branded Sunrise Daycare and describes a play-based daycare and kindergarten for children aged 12 months to 5 years in Ghaziabad. The entry uses that published name, description and live URL.
 - Captured a 1280×720 (16:9) homepage thumbnail and verified the card in the third grid position at 1440px and in the stacked layout at 390px. The tech labels use the verified Next.js and Vercel response headers.
 - The prerendered portfolio HTML includes the project title, thumbnail and live URL. Lint, TypeScript, the 79-page production build and all eight Playwright scenarios passed locally.
+- Promoted commit `25ef7eb` as Vercel deployment `dpl_4EHpERqhmeTt858WTyqo8ncXYdim`, aliased to `https://medhavya.vercel.app`.
+- Live verification at 390px and 1440px confirmed the Sunrise Daycare card, its loaded thumbnail, the `https://sunnytotsdaycare.com/` live-preview link and no horizontal overflow. The portfolio HTML and thumbnail returned HTTP 200, and the linked site returned HTTP 200.

@@ -146,3 +146,4 @@
 
 - Added `https://sunnytotsdaycare.com/` (branded Sunrise Daycare) to the client portfolio as a web project with a 16:9 homepage capture, the site's published description and a live preview link.
 - Verified the card at 390px and 1440px and added a prerendered-HTML assertion for the title, thumbnail and URL. Lint, type checking, the 79-page production build and all eight Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#portfolio-addition-sunrise-daycare-12-december-2026) for coverage.
+- Deployed commit `25ef7eb` to `https://medhavya.vercel.app` as `dpl_4EHpERqhmeTt858WTyqo8ncXYdim` and verified the live card, thumbnail and live-preview link at mobile and desktop widths.
