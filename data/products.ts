@@ -139,9 +139,35 @@ export const products: Product[] = [
     secondaryCtaHref: '/pricing#automation',
     icon: Bot,
     preview: 'lead-assistant',
-    heroScreenshot: {
-      src: '/images/products/ai-lead-gen-website.png',
-      alt: 'AI Lead Gen website with its green robot and sales automation overview',
+    heroGallery: {
+      screenshots: [
+        {
+          src: '/images/products/ai-lead-gen-website.png',
+          alt: 'AI Lead Gen landing page with its green robot and sales automation overview',
+          width: 2561,
+          height: 3791,
+          label: 'Landing page',
+          fit: 'pan',
+        },
+        {
+          src: '/images/products/ai-lead-gen-signin.png',
+          alt: 'AI Lead Gen sign-in page with the welcome back form',
+          width: 2561,
+          height: 1237,
+          label: 'Sign in',
+          fit: 'cover',
+        },
+        {
+          src: '/images/products/ai-lead-gen-leads.png',
+          alt: 'AI Lead Gen leads workspace with pipeline navigation and lead filters',
+          width: 2561,
+          height: 1237,
+          label: 'Leads workspace',
+          fit: 'contain',
+        },
+      ],
+      websiteUrl: 'https://ai-lead-generation-lac.vercel.app/',
+      websiteLabel: 'Visit AI Lead Gen website',
     },
     bestFor: [
       'Service businesses with inbound enquiries',

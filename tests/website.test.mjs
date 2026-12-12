@@ -281,26 +281,86 @@ test('mobile dashboard, enquiry placement and director portrait render correctly
   }
 })
 
-test('AI Lead Assistant shows the website screenshot in its responsive hero', async () => {
+test('AI Lead Assistant shows three website screenshots in an auto-scroll slider', async () => {
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   try {
     for (const width of [390, 1440]) {
       await page.setViewportSize({ width, height: 900 })
       await page.goto(`${baseURL}/products/ai-lead-assistant`)
       const heading = page.getByRole('heading', { level: 1 })
-      const screenshot = page.getByRole('img', { name: /AI Lead Gen website/ })
+      const screenshot = page.getByRole('img', { name: /AI Lead Gen landing page/ })
       await screenshot.evaluate((image) => image.decode())
       const headingBox = await heading.boundingBox()
       const imageBox = await screenshot.boundingBox()
       assert.ok(width === 1440 ? imageBox.x > headingBox.x + headingBox.width : imageBox.y > headingBox.y + headingBox.height)
-      const fullScreenshot = page.getByRole('link', { name: 'View full website screenshot' })
+      assert.equal(await page.locator('.screenshot-pan-track').evaluate((track) => getComputedStyle(track).animationName), 'none')
+      const fullScreenshot = page.getByRole('link', { name: 'Open full Landing page screenshot in a new tab' })
       assert.equal((await api.get(await fullScreenshot.getAttribute('href'))).status(), 200)
+      const website = page.getByRole('link', { name: 'Visit AI Lead Gen website' })
+      assert.equal(await website.getAttribute('href'), 'https://ai-lead-generation-lac.vercel.app/')
       await page.screenshot({ path: resolve(artifacts, `ai-lead-assistant-hero-${width}.png`) })
     }
+
+    const panelOpacity = (index) =>
+      page.locator(`#screenshot-panel-${index}`).evaluate((panel) => getComputedStyle(panel).opacity)
+    assert.equal(await panelOpacity(0), '1')
+    await page.getByRole('button', { name: 'Next screenshot' }).click()
+    await page.waitForTimeout(60)
+    assert.equal(await panelOpacity(1), '1')
+    assert.equal(await panelOpacity(0), '0')
+    const signIn = page.getByRole('img', { name: /AI Lead Gen sign-in page/ })
+    await signIn.evaluate((image) => image.decode())
+    const signInLink = page.getByRole('link', { name: 'Open full Sign in screenshot in a new tab' })
+    assert.equal((await api.get(await signInLink.getAttribute('href'))).status(), 200)
+
+    await page.getByRole('button', { name: 'Show Leads workspace' }).click()
+    await page.waitForTimeout(60)
+    assert.equal(await panelOpacity(2), '1')
+    assert.equal(await panelOpacity(1), '0')
+    const leads = page.getByRole('img', { name: /AI Lead Gen leads workspace/ })
+    await leads.evaluate((image) => image.decode())
+    const leadsLink = page.getByRole('link', { name: 'Open full Leads workspace screenshot in a new tab' })
+    assert.equal((await api.get(await leadsLink.getAttribute('href'))).status(), 200)
+
     await page.goto(`${baseURL}/products/stockflow`)
-    assert.equal(await page.getByRole('img', { name: /AI Lead Gen website/ }).count(), 0)
+    assert.equal(await page.getByRole('img', { name: /AI Lead Gen/ }).count(), 0)
   } finally {
     await page.close()
+  }
+
+  const motionPage = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' })
+  try {
+    await motionPage.goto(`${baseURL}/products/ai-lead-assistant`)
+    const track = motionPage.locator('.screenshot-pan-track')
+    await track.locator('img').evaluate((image) => image.decode())
+    const sizes = await track.evaluate((element) => ({
+      frame: element.closest('a').getBoundingClientRect().height,
+      track: element.getBoundingClientRect().height,
+    }))
+    assert.ok(sizes.track > sizes.frame * 1.5, 'the tall screenshot must travel inside the frame')
+    const animation = await track.evaluate((element) => {
+      const cssAnimation = element.getAnimations().find((item) => item.animationName === 'screenshot-pan')
+      if (!cssAnimation) return null
+      cssAnimation.pause()
+      const at = (time) => {
+        cssAnimation.currentTime = time
+        element.getBoundingClientRect()
+        return getComputedStyle(element).transform
+      }
+      return {
+        name: cssAnimation.animationName,
+        top: at(0),
+        middle: at(5000),
+        bottom: at(10000),
+      }
+    })
+    assert.equal(animation?.name, 'screenshot-pan')
+    assert.notEqual(animation.top, animation.middle)
+    assert.notEqual(animation.middle, animation.bottom)
+    assert.equal(await motionPage.getByRole('button', { name: 'Pause the screenshot slideshow' }).count(), 1)
+    await motionPage.screenshot({ path: resolve(artifacts, 'ai-lead-assistant-hero-scroll.png') })
+  } finally {
+    await motionPage.close()
   }
 })
 

@@ -60,6 +60,21 @@ export interface ProductBenefit {
   description: string
 }
 
+export interface ProductScreenshot {
+  src: string
+  alt: string
+  width: number
+  height: number
+  label: string
+  fit?: 'pan' | 'contain' | 'cover'
+}
+
+export interface ProductGallery {
+  screenshots: ProductScreenshot[]
+  websiteUrl: string
+  websiteLabel: string
+}
+
 export interface Product {
   id: string
   slug: string
@@ -78,7 +93,7 @@ export interface Product {
   secondaryCtaHref?: string
   icon: LucideIcon
   preview: 'stockflow' | 'lead-assistant' | 'document-ai'
-  heroScreenshot?: { src: string; alt: string }
+  heroGallery?: ProductGallery
   bestFor: string[]
   faqs: FAQItem[]
   metaTitle: string

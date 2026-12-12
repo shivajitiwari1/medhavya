@@ -132,4 +132,11 @@
 
 - Replaced the unreachable `shivajitiwariint-AI/medhavya` origin with `shivajitiwari1/medhavya` and published `main` at `079c3c4`, two commits ahead of the previous remote head `438a986`.
 - Re-ran local release checks before publishing: lint, type checking, the 79-page production build, 16 transfer budgets, zero-vulnerability npm audit and all eight Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#github-main-sync-and-vercel-release-12-december-2026) for coverage.
-- Deployed the same source to the existing `medhavya` Vercel project and verified the live site. Deployment identifiers and live checks are recorded in the audit report.
+- Deployed the same source to the existing `medhavya` Vercel project at `https://medhavya.vercel.app` and verified the live site. Deployment identifiers and live checks are recorded in the audit report.
+- Mail and database storage remain unconfigured in this Vercel project, so the readiness endpoint reports a degraded state. The public site, health endpoint and all 39 sitemap routes responded normally.
+
+## AI Lead Assistant screenshot slider (12 December 2026)
+
+- Replaced the single hero capture with a three-slide slider: the landing page, the sign-in screen and the leads workspace. The tall landing page pans from top to bottom while the active slide is shown.
+- Added previous/next buttons, position dots, keyboard arrow navigation, hover and focus pause, an explicit pause control and a static reduced-motion fallback. Each slide opens its full-resolution image, and a website link sits directly below the slider.
+- Verified the three slides at 390px and 1440px. Lint, type checking, the 79-page production build, 16 transfer budgets, the zero-vulnerability audit and all eight Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#ai-lead-assistant-screenshot-slider-12-december-2026) for coverage.

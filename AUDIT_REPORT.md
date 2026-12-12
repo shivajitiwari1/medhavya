@@ -114,4 +114,11 @@ Playwright measured 38 sitemap pages at all five widths against local production
 
 - Re-ran the local release checks on Node.js 24.21.0 at commit `079c3c4`. ESLint, TypeScript and the Next.js production build passed; the build generated 79 static pages. All 16 transfer budgets passed, `npm audit --audit-level=moderate` reported zero vulnerabilities, and all 8 Playwright scenarios passed against the local production build.
 - Replaced the unreachable `shivajitiwariint-AI/medhavya` origin with the requested `shivajitiwari1/medhavya` and published `main` at `079c3c4`, two commits ahead of the previous remote head `438a986`.
-- Deployed the same source to the existing Vercel project with the CLI. Live checks and deployment identifiers are recorded below.
+- Deployed the same source as `dpl_CHwUfzjTwS3HZq1s3up2XQ7wzhfo`, aliased to `https://medhavya.vercel.app`. Vercel deployment protection remains enabled.
+- Live checks returned HTTP 200 for the health endpoint and all 39 sitemap routes. Six representative routes rendered at 390px and 1440px with one main heading, no horizontal overflow and no page errors. The Directors portrait and AI Lead Gen hero image loaded when scrolled into view. The readiness endpoint returned 503 because mail and database storage are not configured in this Vercel project, consistent with earlier releases.
+
+## AI Lead Assistant screenshot slider (12 December 2026)
+
+- Replaced the single cropped hero capture with a three-slide carousel: the full landing page, the sign-in screen and the leads workspace. The tall landing capture pans from top to bottom; the wide captures use cover and contain fits inside the same rounded card.
+- Each slide links to its full-resolution PNG. The card footer links to the current full screenshot, and a website link to `https://ai-lead-generation-lac.vercel.app/` sits directly below the slider. Previous/next buttons, position dots, keyboard arrow support, hover/focus pause and an explicit pause control are included. Reduced-motion users get a static first slide and no autoplay.
+- Verified the three slides at 390px and 1440px, both full-image links and the live website link. The 39-route metadata and layout suite, 16 transfer budgets, zero-vulnerability audit and all eight Playwright scenarios passed. The animation test samples the pan transform at the top, middle and bottom of its 11-second cycle.
