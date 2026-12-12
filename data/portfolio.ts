@@ -25,6 +25,16 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    id: 'sunrise-daycare',
+    title: 'Sunrise Daycare — Play-Based Daycare & Preschool',
+    description:
+      'Play-based daycare and kindergarten website for children aged 12 months to 5 years in Ghaziabad, with class and fee details, admissions information and free-tour enquiries.',
+    techStack: ['Next.js', 'React', 'Vercel'],
+    category: 'web',
+    imageUrl: '/images/projects/thumb-sunrisedaycare.png',
+    liveUrl: 'https://sunnytotsdaycare.com/',
+  },
+  {
     id: 'school-erp',
     title: 'EduManage — School ERP System',
     description:

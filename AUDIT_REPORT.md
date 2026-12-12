@@ -124,3 +124,9 @@ Playwright measured 38 sitemap pages at all five widths against local production
 - Verified the three slides at 390px and 1440px, both full-image links and the live website link. The 39-route metadata and layout suite, 16 transfer budgets, zero-vulnerability audit and all eight Playwright scenarios passed. The animation test samples the pan transform at the top, middle and bottom of its 11-second cycle.
 - Promoted commit `2d955ac` as Vercel deployment `dpl_5FzmsCCbfwUVWu64uBUy3kZhXsfz`, aliased to `https://medhavya.vercel.app`, with deployment protection still enabled.
 - Live verification at 390px and 1440px confirmed all three slides activate and navigate, each full-resolution PNG returns HTTP 200, the website link sits below the slider and points to `https://ai-lead-generation-lac.vercel.app/` (HTTP 200), and the page has no horizontal overflow. The production pan animation moves from top to bottom and the pause control is present. The health endpoint returned HTTP 200; the readiness endpoint still reports mail and database storage as unconfigured.
+
+## Portfolio addition: Sunrise Daycare (12 December 2026)
+
+- Added the `sunnytotsdaycare.com` website to the client portfolio as a web project. The live site is branded Sunrise Daycare and describes a play-based daycare and kindergarten for children aged 12 months to 5 years in Ghaziabad. The entry uses that published name, description and live URL.
+- Captured a 1280×720 (16:9) homepage thumbnail and verified the card in the third grid position at 1440px and in the stacked layout at 390px. The tech labels use the verified Next.js and Vercel response headers.
+- The prerendered portfolio HTML includes the project title, thumbnail and live URL. Lint, TypeScript, the 79-page production build and all eight Playwright scenarios passed locally.

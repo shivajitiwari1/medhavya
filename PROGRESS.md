@@ -141,3 +141,8 @@
 - Added previous/next buttons, position dots, keyboard arrow navigation, hover and focus pause, an explicit pause control and a static reduced-motion fallback. Each slide opens its full-resolution image, and a website link sits directly below the slider.
 - Verified the three slides at 390px and 1440px. Lint, type checking, the 79-page production build, 16 transfer budgets, the zero-vulnerability audit and all eight Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#ai-lead-assistant-screenshot-slider-12-december-2026) for coverage.
 - Deployed commit `2d955ac` to `https://medhavya.vercel.app` as `dpl_5FzmsCCbfwUVWu64uBUy3kZhXsfz` and verified all three slides, their full-image links, the website link below the slider and the production pan animation in Chrome.
+
+## Sunrise Daycare portfolio entry (12 December 2026)
+
+- Added `https://sunnytotsdaycare.com/` (branded Sunrise Daycare) to the client portfolio as a web project with a 16:9 homepage capture, the site's published description and a live preview link.
+- Verified the card at 390px and 1440px and added a prerendered-HTML assertion for the title, thumbnail and URL. Lint, type checking, the 79-page production build and all eight Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#portfolio-addition-sunrise-daycare-12-december-2026) for coverage.

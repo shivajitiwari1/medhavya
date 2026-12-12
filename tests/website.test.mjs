@@ -480,6 +480,10 @@ test('API validation, duplicate protection, guardrails and public metadata files
   }
   const missing = await api.get('/this-page-does-not-exist')
   assert.equal(missing.status(), 404)
+  const portfolioHtml = await (await api.get('/portfolio')).text()
+  assert.match(portfolioHtml, /Sunrise Daycare/)
+  assert.match(portfolioHtml, /https:\/\/sunnytotsdaycare\.com\//)
+  assert.match(portfolioHtml, /thumb-sunrisedaycare\.png/)
   assert.equal((await api.post('/api/contact', { data: { message: 'Invalid' } })).status(), 400)
   const uuid = randomUUID()
   const contact = {
