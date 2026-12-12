@@ -105,3 +105,8 @@
 
 - Replaced the starter favicon with the existing Medhavya icon and consolidated `/favicon.ico` under the App Router.
 - Verified the branded icon on the running local development server and in Chrome on Home and Services in the production build. Lint, type checking, the production build and all five Playwright scenarios passed locally. Deployment was outside the scope of this update.
+
+## GitHub and Vercel release (12 December 2026)
+
+- Prepared `main` in `shivajitiwari1/medhavya` as the production source for the existing Medhavya Vercel project.
+- Lint, TypeScript, the production build, transfer budgets and all five Playwright scenarios passed. The npm advisory check reported zero vulnerabilities. See [Audit report](AUDIT_REPORT.md#github-and-vercel-release-12-december-2026) for coverage.

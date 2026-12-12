@@ -76,3 +76,9 @@ Playwright measured 38 sitemap pages at all five widths against local production
 - The starter `app/favicon.ico` took precedence over the branded `public/favicon.ico`. The branded file now lives at `app/favicon.ico`, and Next.js generates the favicon link automatically.
 - Chrome verified one versioned ICO link on Home and Services in a local production build. The linked ICO and direct `/favicon.ico` URL returned the branded bytes, and Chrome decoded all tab icon assets. The running `localhost:3000` development server also returned the branded bytes. Production hosting was outside this check.
 - ESLint, TypeScript, the production build and all five Playwright scenarios passed. The suite covered 38 indexed pages at four widths and used mock mail and synthetic lead records.
+
+## GitHub and Vercel release (12 December 2026)
+
+- On Node.js 24.21.0, ESLint, TypeScript and the Next.js production build passed. The build generated 78 static pages. All 16 measured routes met their transfer budgets, and `npm audit --audit-level=moderate` reported zero vulnerabilities.
+- All five Playwright scenarios passed against the local production build in Chrome. The suite checked 38 indexed pages at 360, 768, 1024 and 1440 pixels. The 10 axe scans reported zero violations.
+- Playwright exercised navigation, portfolio controls, the consultation and demo forms, the private lead workflow and API validation. Form tests used mock mail and synthetic records. Production delivery and live lead storage were outside the local test coverage.
