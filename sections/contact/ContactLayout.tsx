@@ -229,139 +229,15 @@ export default function ContactLayout() {
     <section className="section pt-2">
       <div className="container-page">
         <div className="grid gap-6 lg:grid-cols-[0.82fr_1.18fr] lg:gap-10">
-          {/* Left: context + contact routes */}
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <span className="eyebrow">Start a conversation</span>
-            <h2 className="heading-lg mt-4">
-              Tell us what
-              <br />
-              <span className="text-gradient">you&apos;re building.</span>
-            </h2>
-            <p className="lead mt-4 max-w-md">
-              A short brief is enough. We&apos;ll come back with questions, a realistic
-              timeline and a fixed scope — not a generic sales deck.
-            </p>
-
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-              <a
-                href="mailto:shivajitiwari@medhavya.com"
-                className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/30 hover:bg-[var(--surface-hover)]"
-              >
-                <span className="icon-tile size-10 !rounded-lg">
-                  <Mail size={17} />
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-xs text-[var(--text-muted)]">Email</span>
-                  <span className="mt-0.5 block truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-[color:var(--accent-orange)]">
-                    shivajitiwari@medhavya.com
-                  </span>
-                </span>
-              </a>
-
-              <a
-                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi Medhavya! I'd like to discuss a project.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]"
-              >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-500">
-                  <MessageCircle size={17} />
-                </span>
-                <span>
-                  <span className="block text-xs text-[var(--text-muted)]">WhatsApp</span>
-                  <span className="mt-0.5 block text-sm font-semibold text-[var(--text-primary)] group-hover:text-emerald-500">
-                    +91 85956 92452
-                  </span>
-                </span>
-              </a>
-
-              <a
-                href={`tel:+${waNumber}`}
-                className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/30 hover:bg-[var(--surface-hover)]"
-              >
-                <span className="icon-tile size-10 !rounded-lg">
-                  <Phone size={17} />
-                </span>
-                <span>
-                  <span className="block text-xs text-[var(--text-muted)]">Call</span>
-                  <span className="mt-0.5 block text-sm font-semibold text-[var(--text-primary)] group-hover:text-[color:var(--accent-orange)]">
-                    +91 85956 92452
-                  </span>
-                </span>
-              </a>
-            </div>
-
-            <div className="mt-6 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5">
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-dim)]">
-                <Sparkles size={13} className="text-[color:var(--accent-orange)]" />
-                What happens next
-              </p>
-              <ol className="mt-4 space-y-3.5">
-                {nextSteps.map((step, index) => (
-                  <li key={step.title} className="flex gap-3">
-                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-brand-orange/25 bg-brand-orange/10 font-mono text-[0.6rem] font-semibold text-[color:var(--accent-orange)]">
-                      {index + 1}
-                    </span>
-                    <span>
-                      <span className="block text-sm font-medium text-[var(--text-primary)]">
-                        {step.title}
-                      </span>
-                      <span className="mt-0.5 block text-xs leading-relaxed text-[var(--text-muted)]">
-                        {step.desc}
-                      </span>
-                    </span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
-              <span className="inline-flex items-center gap-1.5">
-                <Clock size={13} className="text-[color:var(--accent-orange)]" />
-                Mon–Fri, 9:00–18:00 IST
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <MapPin size={13} className="text-[color:var(--accent-orange)]" />
-                Noida, India · remote worldwide
-              </span>
-            </div>
-
-            <div className="mt-5 flex items-center gap-2">
-              {[
-                { label: 'LinkedIn', href: 'https://www.linkedin.com/company/medhavya', Icon: LinkedInIcon },
-                { label: 'X / Twitter', href: 'https://twitter.com/medhavya', Icon: XIcon },
-                { label: 'GitHub', href: 'https://github.com/shivajitiwari1', Icon: GitHubIcon },
-              ].map(({ label, href, Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="inline-flex size-9 items-center justify-center rounded-lg border border-[var(--border-glass)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:border-brand-orange/35 hover:text-[color:var(--accent-orange)]"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-              <Link
-                href="/book-demo"
-                className="ms-auto inline-flex items-center gap-1.5 text-xs font-medium text-[color:var(--accent-orange)] hover:underline"
-              >
-                <Calendar size={13} />
-                Book a call
-              </Link>
-            </div>
-          </div>
-
-          {/* Right: form / success state */}
-          <div>
+          {/* Project brief */}
+          <div className="lg:col-start-2 lg:row-start-1">
             <div className="surface-strong overflow-hidden">
               <div className="border-b border-[var(--border-glass)] bg-[var(--surface)] px-[var(--panel-padding)] py-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h3 className="font-display text-lg font-semibold text-[var(--text-primary)]">
+                    <h2 className="font-display text-lg font-semibold text-[var(--text-primary)]">
                       Send a project brief
-                    </h3>
+                    </h2>
                     <p className="mt-1 text-xs text-[var(--text-muted)]">
                       Takes about two minutes. No obligation.
                     </p>
@@ -706,6 +582,130 @@ export default function ContactLayout() {
               </span>
               <Link href="/#faq" className="inline-flex items-center gap-1 font-medium text-[var(--text-muted)] hover:text-[color:var(--accent-orange)]">
                 Common questions <ArrowRight size={12} />
+              </Link>
+            </div>
+          </div>
+
+          {/* Contact options and next steps */}
+          <div className="lg:sticky lg:top-28 lg:col-start-1 lg:row-start-1 lg:self-start">
+            <span className="eyebrow">Start a conversation</span>
+            <h2 className="heading-lg mt-4">
+              Tell us what
+              <br />
+              <span className="text-gradient">you&apos;re building.</span>
+            </h2>
+            <p className="lead mt-4 max-w-md">
+              A short brief is enough. We&apos;ll come back with questions, a realistic
+              timeline and a fixed scope — not a generic sales deck.
+            </p>
+
+            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
+              <a
+                href="mailto:shivajitiwari@medhavya.com"
+                className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/30 hover:bg-[var(--surface-hover)]"
+              >
+                <span className="icon-tile size-10 !rounded-lg">
+                  <Mail size={17} />
+                </span>
+                <span className="min-w-0">
+                  <span className="block text-xs text-[var(--text-muted)]">Email</span>
+                  <span className="mt-0.5 block truncate text-sm font-semibold text-[var(--text-primary)] group-hover:text-[color:var(--accent-orange)]">
+                    shivajitiwari@medhavya.com
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent("Hi Medhavya! I'd like to discuss a project.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-emerald-500/35 hover:bg-[var(--surface-hover)]"
+              >
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/10 text-emerald-500">
+                  <MessageCircle size={17} />
+                </span>
+                <span>
+                  <span className="block text-xs text-[var(--text-muted)]">WhatsApp</span>
+                  <span className="mt-0.5 block text-sm font-semibold text-[var(--text-primary)] group-hover:text-emerald-500">
+                    +91 85956 92452
+                  </span>
+                </span>
+              </a>
+
+              <a
+                href={`tel:+${waNumber}`}
+                className="group flex items-center gap-3.5 rounded-xl border border-[var(--border-glass)] bg-[var(--surface)] p-4 transition-colors hover:border-brand-orange/30 hover:bg-[var(--surface-hover)]"
+              >
+                <span className="icon-tile size-10 !rounded-lg">
+                  <Phone size={17} />
+                </span>
+                <span>
+                  <span className="block text-xs text-[var(--text-muted)]">Call</span>
+                  <span className="mt-0.5 block text-sm font-semibold text-[var(--text-primary)] group-hover:text-[color:var(--accent-orange)]">
+                    +91 85956 92452
+                  </span>
+                </span>
+              </a>
+            </div>
+
+            <div className="mt-6 rounded-2xl border border-[var(--border-glass)] bg-[var(--surface)] p-5">
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--text-dim)]">
+                <Sparkles size={13} className="text-[color:var(--accent-orange)]" />
+                What happens next
+              </p>
+              <ol className="mt-4 space-y-3.5">
+                {nextSteps.map((step, index) => (
+                  <li key={step.title} className="flex gap-3">
+                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-brand-orange/25 bg-brand-orange/10 font-mono text-[0.6rem] font-semibold text-[color:var(--accent-orange)]">
+                      {index + 1}
+                    </span>
+                    <span>
+                      <span className="block text-sm font-medium text-[var(--text-primary)]">
+                        {step.title}
+                      </span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-[var(--text-muted)]">
+                        {step.desc}
+                      </span>
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[var(--text-muted)]">
+              <span className="inline-flex items-center gap-1.5">
+                <Clock size={13} className="text-[color:var(--accent-orange)]" />
+                Mon–Fri, 9:00–18:00 IST
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <MapPin size={13} className="text-[color:var(--accent-orange)]" />
+                Noida, India · remote worldwide
+              </span>
+            </div>
+
+            <div className="mt-5 flex items-center gap-2">
+              {[
+                { label: 'LinkedIn', href: 'https://www.linkedin.com/company/medhavya', Icon: LinkedInIcon },
+                { label: 'X / Twitter', href: 'https://twitter.com/medhavya', Icon: XIcon },
+                { label: 'GitHub', href: 'https://github.com/shivajitiwari1', Icon: GitHubIcon },
+              ].map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={label}
+                  className="inline-flex size-9 items-center justify-center rounded-lg border border-[var(--border-glass)] bg-[var(--surface)] text-[var(--text-muted)] transition-colors hover:border-brand-orange/35 hover:text-[color:var(--accent-orange)]"
+                >
+                  <Icon size={15} />
+                </a>
+              ))}
+              <Link
+                href="/book-demo"
+                className="ms-auto inline-flex items-center gap-1.5 text-xs font-medium text-[color:var(--accent-orange)] hover:underline"
+              >
+                <Calendar size={13} />
+                Book a call
               </Link>
             </div>
           </div>

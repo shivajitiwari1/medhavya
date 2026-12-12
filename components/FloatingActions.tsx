@@ -15,11 +15,12 @@ export default function FloatingActions() {
   }, [])
 
   return (
-    <div className="fixed bottom-5 left-4 z-50 flex flex-col items-start gap-3 sm:left-6">
+    <div className="fixed bottom-5 left-6 z-50 hidden flex-col items-start gap-3 lg:flex">
       {/* Scroll to top */}
       <button
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         aria-label="Scroll to top"
+        tabIndex={showTop ? 0 : -1}
         className={`w-11 h-11 rounded-full glass border border-[var(--border-glass)] text-[var(--text-muted)] hover:text-brand-orange hover:border-brand-orange/40 transition-all duration-300 flex items-center justify-center shadow-lg ${showTop ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4 pointer-events-none'}`}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

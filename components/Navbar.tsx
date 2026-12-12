@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Bot, ChevronDown, Menu, MessageCircle, X } from 'lucide-react'
 import Logo from './Logo'
 import ThemeToggle from './ThemeToggle'
 import { products } from '@/data/products'
 import { automationServices } from '@/data/automation'
+import { whatsappUrl } from '@/lib/site'
 import { cn } from '@/lib/utils'
 
 interface NavChild {
@@ -278,6 +279,19 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-1 lg:hidden">
+          <button
+            id="medha-mobile-launcher"
+            type="button"
+            aria-label="Ask Medha"
+            aria-haspopup="dialog"
+            onClick={() => {
+              setMobileOpen(false)
+              window.dispatchEvent(new Event('medha:open'))
+            }}
+            className="inline-flex size-10 items-center justify-center rounded-xl text-[var(--accent-orange)] transition-colors hover:bg-[var(--surface-hover)]"
+          >
+            <Bot size={20} aria-hidden="true" />
+          </button>
           <ThemeToggle />
           <button
             ref={mobileToggle}
@@ -416,6 +430,9 @@ export default function Navbar() {
                   <Link href="/book-demo" className="btn btn-primary w-full">
                     Book a Demo <ArrowUpRight size={16} />
                   </Link>
+                  <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" className="btn btn-ghost w-full">
+                    <MessageCircle size={16} aria-hidden="true" /> WhatsApp Us
+                  </a>
                   <div className="flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
                     <a href="mailto:shivajitiwari@medhavya.com" className="truncate hover:text-[color:var(--accent-orange)]">
                       shivajitiwari@medhavya.com

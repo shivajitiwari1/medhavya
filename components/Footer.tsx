@@ -25,6 +25,7 @@ const footerLinks = {
   ],
   Company: [
     { label: 'About', href: '/about' },
+    { label: 'Directors', href: '/directors' },
     { label: 'Portfolio', href: '/portfolio' },
     { label: 'Contact', href: '/contact' },
   ],
@@ -164,6 +165,9 @@ export default function Footer() {
             <span className="hidden items-center gap-1.5 sm:inline-flex">
               Built with care in India
             </span>
+            <a href="#top" className="inline-flex min-h-9 items-center text-[var(--text-muted)] hover:text-[var(--accent-orange)] lg:hidden">
+              Back to top
+            </a>
             <Link
               href="/book-demo"
               className="inline-flex min-h-9 items-center gap-1 text-[var(--text-muted)] transition-colors hover:text-[color:var(--accent-orange)]"

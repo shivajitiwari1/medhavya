@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/site'
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPaths = [
     '', '/products', '/ai-automation', '/solutions', '/pricing', '/services',
-    '/portfolio', '/about', '/blog', '/book-demo', '/documentation', '/contact',
+    '/portfolio', '/about', '/directors', '/blog', '/book-demo', '/documentation', '/contact',
     '/faq', '/careers', '/privacy', '/terms', '/refund',
   ]
   return [

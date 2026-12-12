@@ -104,20 +104,20 @@ export default async function BookDemoPage({
         breadcrumb={[{ label: 'Home', href: '/' }, { label: 'Book a demo' }]}
         actions={
           <>
+            <a href="#demo-form" className="btn btn-primary">
+              Request a demo <ArrowRight size={15} />
+            </a>
             <a
               href={whatsappUrl(
                 'Hi Medhavya! I would like to book a free demo.'
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-primary"
+              className="btn btn-ghost"
             >
               <MessageCircle size={16} />
               Prefer WhatsApp? Message us
             </a>
-            <Link href="/products" className="btn btn-ghost">
-              Explore products <ArrowRight size={15} />
-            </Link>
           </>
         }
       >
@@ -141,7 +141,10 @@ export default async function BookDemoPage({
       <section className="section border-t border-[var(--border-glass)]">
         <div className="container-page">
           <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-            <div className="space-y-4">
+            <div id="demo-form" tabIndex={-1} className="lg:col-start-2 lg:row-start-1">
+              <DemoForm defaultInterest={defaultInterest} />
+            </div>
+            <div className="space-y-4 lg:col-start-1 lg:row-start-1">
               <div className="surface p-5 sm:p-6">
                 <span className="eyebrow">What happens next</span>
                 <ol className="mt-5 space-y-5">
@@ -227,7 +230,6 @@ export default async function BookDemoPage({
               </div>
             </div>
 
-            <DemoForm defaultInterest={defaultInterest} />
           </div>
 
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-brand-orange/20 bg-brand-orange/[0.05] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
@@ -241,6 +243,9 @@ export default async function BookDemoPage({
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:flex-row">
+              <Link href="/products" className="btn btn-ghost btn-sm shrink-0">
+                Explore products
+              </Link>
               <Link href="/pricing" className="btn btn-ghost btn-sm shrink-0">
                 See pricing
               </Link>

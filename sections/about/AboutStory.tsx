@@ -1,3 +1,6 @@
+import Link from 'next/link'
+import { ArrowRight } from 'lucide-react'
+
 const milestones = [
   { value: '2019', label: 'Founded' },
   { value: '03', label: 'Product lines' },
@@ -34,6 +37,9 @@ export default function AboutStory() {
               Today, Medhavya powers businesses across manufacturing, retail, services, and
               ecommerce — with software that&apos;s fast, reliable, and built to last.
             </p>
+            <Link href="/directors" className="btn btn-ghost mt-5 w-fit">
+              Meet the directors <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
 
           <div className="intro-visual grid grid-cols-2 gap-3 sm:gap-4">

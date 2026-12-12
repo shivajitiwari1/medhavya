@@ -71,7 +71,7 @@ test('all indexed pages at four widths, metadata, links and accessibility', { ti
   const sitemap = await api.get('/sitemap.xml')
   assert.equal(sitemap.status(), 200)
   const urls = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url))
-  assert.equal(urls.length, 38)
+  assert.equal(urls.length, 39)
   assert.equal(new Set(urls.map(({ pathname }) => pathname)).size, urls.length)
   const inventory = new Set(urls.map(({ pathname }) => pathname))
   const all = []
@@ -80,7 +80,7 @@ test('all indexed pages at four widths, metadata, links and accessibility', { ti
   const idsByRoute = new Map()
   const titles = new Map()
   const descriptions = new Map()
-  const representative = new Set(['/', '/services', '/portfolio', '/contact', '/book-demo'])
+  const representative = new Set(['/', '/services', '/portfolio', '/contact', '/book-demo', '/directors'])
 
   await Promise.all([360, 768, 1024, 1440].map(async (width) => {
     const reducedMotion = width === 1024 ? 'no-preference' : 'reduce'
@@ -207,6 +207,7 @@ test('navigation, mobile keyboard access, filters, video dialog and FAQ', async 
     const menu = page.getByRole('button', { name: 'Open menu' })
     await menu.click()
     await page.locator('#mobile-menu a').first().waitFor({ state: 'visible' })
+    assert.match(await page.locator('#mobile-menu').getByRole('link', { name: 'WhatsApp Us' }).getAttribute('href'), /^https:\/\/wa\.me\//)
     await page.keyboard.press('Escape')
     await menu.waitFor({ state: 'visible' })
     assert.equal(await menu.evaluate((element) => element === document.activeElement), true)
@@ -232,6 +233,7 @@ test('navigation, mobile keyboard access, filters, video dialog and FAQ', async 
     await page.getByRole('link', { name: /evaluate a RAG assistant/i }).first().click()
     await page.waitForURL('**/blog/evaluate-a-rag-assistant-before-launch')
     const assistant = page.getByRole('button', { name: 'Ask Medha' })
+    assert.equal(await assistant.getAttribute('id'), 'medha-mobile-launcher')
     await assistant.click()
     const chat = page.getByRole('dialog', { name: /Medha, the Medhavya/ })
     await chat.getByRole('textbox', { name: 'Message Medha' }).fill('What is StockFlow?')
@@ -243,6 +245,77 @@ test('navigation, mobile keyboard access, filters, video dialog and FAQ', async 
   } finally {
     await page.close()
   }
+})
+
+test('mobile dashboard, enquiry placement and director portrait render correctly', async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' })
+  try {
+    await page.goto(baseURL)
+    const bars = page.getByRole('img', { name: 'Sample order volume across seven days' }).locator(':scope > div')
+    assert.equal(await bars.count(), 7)
+    assert.ok((await bars.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height))).every((height) => height > 0))
+    assert.equal(await page.getByRole('link', { name: 'Chat on WhatsApp' }).count(), 0)
+
+    await page.goto(`${baseURL}/contact`)
+    assert.ok((await page.locator('#name').boundingBox()).y < 844)
+    await page.goto(`${baseURL}/book-demo`)
+    assert.ok((await page.locator('#demo-name').boundingBox()).y < 1050)
+    await page.getByRole('link', { name: 'Request a demo', exact: true }).click()
+    await page.waitForURL('**/book-demo#demo-form')
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'demo-form')
+
+    await page.goto(`${baseURL}/about`)
+    await page.getByRole('link', { name: 'Meet the directors' }).click()
+    await page.waitForURL('**/directors')
+    const portrait = page.getByRole('img', { name: /Portrait of/ })
+    await portrait.scrollIntoViewIfNeeded()
+    await page.waitForFunction(() => document.querySelector('main img')?.naturalWidth > 0)
+    const crop = await portrait.evaluate((image) => {
+      const style = getComputedStyle(image)
+      return { fit: style.objectFit, width: image.clientWidth, height: image.clientHeight }
+    })
+    assert.equal(crop.fit, 'cover')
+    assert.equal(crop.width, crop.height)
+  } finally {
+    await page.close()
+  }
+})
+
+test('reviewed pages meet text contrast checks in both themes', { timeout: 90_000 }, async () => {
+  const routes = [
+    '/', '/services', '/products', '/portfolio', '/about', '/directors', '/pricing',
+    '/contact', '/book-demo', '/blog', '/faq', '/products/document-ai', '/privacy',
+  ]
+  const combinations = ['dark', 'light'].flatMap((theme) => [390, 1440].map((width) => ({ theme, width })))
+  const screenshots = new Set(['/', '/portfolio', '/contact', '/book-demo', '/directors'])
+  const results = await Promise.all(combinations.map(async ({ theme, width }) => {
+    const page = await browser.newPage({ viewport: { width, height: width === 390 ? 844 : 900 }, reducedMotion: 'reduce' })
+    await page.addInitScript((initialTheme) => localStorage.setItem('theme', initialTheme), theme)
+    try {
+      const scans = []
+      for (const route of routes) {
+        await page.goto(baseURL + route)
+        await page.waitForFunction((expectedTheme) => document.documentElement.classList.contains(expectedTheme), theme)
+        await page.evaluate(() => document.fonts.ready)
+        await page.addScriptTag({ path: require.resolve('axe-core/axe.min.js') })
+        const violations = await page.evaluate(async () => {
+          const { violations } = await window.axe.run({ runOnly: ['color-contrast'] })
+          return violations.flatMap((violation) => violation.nodes.map(({ html, failureSummary }) => ({ html, failureSummary })))
+        })
+        scans.push({ route, theme, width, violations })
+        if (screenshots.has(route)) {
+          const slug = route === '/' ? 'home' : route.slice(1)
+          await page.screenshot({ path: resolve(artifacts, `${slug}-${theme}-${width}-review.png`), animations: 'disabled' })
+        }
+      }
+      return scans
+    } finally {
+      await page.close()
+    }
+  }))
+  const scans = results.flat()
+  await writeFile(resolve(artifacts, 'theme-contrast.json'), JSON.stringify(scans, null, 2))
+  assert.deepEqual(scans.filter(({ violations }) => violations.length), [])
 })
 
 test('consultation and demo forms, consent, mock mail and private lead workflow', async () => {

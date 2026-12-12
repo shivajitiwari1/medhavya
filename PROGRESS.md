@@ -110,3 +110,14 @@
 
 - Published `main` in `shivajitiwari1/medhavya` and deployed commit `858f8ac` to the existing Vercel project at `https://medhavya.vercel.app` from a clean GitHub checkout. Vercel requires GitHub write or admin access to switch the project's automatic deployment source.
 - Lint, TypeScript, the production build, transfer budgets and all five Playwright scenarios passed. The npm advisory check reported zero vulnerabilities. See [Audit report](AUDIT_REPORT.md#github-and-vercel-release-12-december-2026) for coverage.
+
+## Live design review (12 December 2026)
+
+- Checked both public URLs at six widths in light and dark themes. The layouts fit the tested viewports. The review found targeted improvements in color contrast, mobile floating controls, enquiry form placement and the homepage dashboard preview.
+- The mobile menu, Escape focus return, theme toggle and ERP filter worked on both URLs. See [Audit report](AUDIT_REPORT.md#live-design-review-12-december-2026) for measurements and coverage.
+
+## Design fixes and Directors page (12 December 2026)
+
+- Corrected the audited contrast issues, moved support controls out of the mobile content area, brought both enquiry forms forward and simplified the homepage preview with a working sample chart.
+- Added `/directors` with Shivaji Tiwari's cropped portrait and résumé-based profile. The About page and company footer link to it.
+- All local release checks and seven Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#design-fixes-and-directors-page-12-december-2026) for measured results.

@@ -53,23 +53,23 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">5. Third-Party Services</h2>
-            <p>This site is hosted on Vercel. By using our site you are also subject to <a href="https://vercel.com/legal/privacy-policy" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep" target="_blank" rel="noopener noreferrer">Vercel&apos;s Privacy Policy</a>. We may link to third-party tools (Calendly, WhatsApp) which have their own privacy policies.</p>
+            <p>This site is hosted on Vercel. By using our site you are also subject to <a href="https://vercel.com/legal/privacy-policy" className="text-[var(--accent-orange)] underline underline-offset-4 hover:underline-offset-2" target="_blank" rel="noopener noreferrer">Vercel&apos;s Privacy Policy</a>. We may link to third-party tools (Calendly, WhatsApp) which have their own privacy policies.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">6. Your Rights</h2>
-            <p>You have the right to request access to, correction of, or deletion of any personal data we hold about you. To exercise these rights, email us at <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep">shivajitiwari@medhavya.com</a>.</p>
+            <p>You have the right to request access to, correction of, or deletion of any personal data we hold about you. To exercise these rights, email us at <a href="mailto:shivajitiwari@medhavya.com" className="text-[var(--accent-orange)] underline underline-offset-4 hover:underline-offset-2">shivajitiwari@medhavya.com</a>.</p>
           </section>
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">7. Contact</h2>
             <p className="mb-3"><span className="font-semibold">Data controller:</span> {COMPANY_NAME} (Medhavya).</p>
-            <p>For any privacy-related questions, contact us at <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep">shivajitiwari@medhavya.com</a>.</p>
+            <p>For any privacy-related questions, contact us at <a href="mailto:shivajitiwari@medhavya.com" className="text-[var(--accent-orange)] underline underline-offset-4 hover:underline-offset-2">shivajitiwari@medhavya.com</a>.</p>
           </section>
         </div>
 
         <div className="mt-8 border-t border-[var(--border-glass)] pt-5">
-          <Link href="/" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep text-sm">← Back to Home</Link>
+          <Link href="/" className="text-[var(--accent-orange)] underline underline-offset-4 hover:underline-offset-2 text-sm">← Back to Home</Link>
         </div>
       </div>
     </div>

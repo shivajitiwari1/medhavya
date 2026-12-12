@@ -5,7 +5,7 @@ export default function PortfolioHero() {
   return (
     <section className="page-intro relative overflow-hidden text-center">
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-brand-navy/30 rounded-full blur-[100px]" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[250px] bg-brand-navy/10 rounded-full blur-[100px] dark:bg-brand-navy/30" />
       </div>
       <div className="max-w-4xl mx-auto px-4 relative z-10">
         <motion.div animate={{ y: [10, 0] }} transition={{ duration: 0.4 }}>

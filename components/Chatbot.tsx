@@ -225,7 +225,9 @@ export default function Chatbot() {
 
   useEffect(() => {
     if (!open) {
-      document.getElementById('medha-launcher')?.focus()
+      const mobileLauncher = document.getElementById('medha-mobile-launcher')
+      const launcher = mobileLauncher?.getClientRects().length ? mobileLauncher : document.getElementById('medha-launcher')
+      launcher?.focus()
       return
     }
     const timer = window.setTimeout(() => inputRef.current?.focus(), 180)
@@ -357,7 +359,7 @@ export default function Chatbot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-3 bottom-20 z-[70] flex flex-col overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-primary)] shadow-[0_40px_100px_-28px_rgba(0,0,0,0.85)] sm:inset-x-auto sm:right-5 sm:w-[24.5rem]"
+            className="fixed inset-x-3 bottom-3 z-[70] flex flex-col overflow-hidden rounded-2xl border border-[var(--border-glass)] bg-[var(--bg-primary)] shadow-[0_40px_100px_-28px_rgba(0,0,0,0.85)] sm:inset-x-auto sm:right-5 sm:w-[24.5rem] lg:bottom-20"
             style={{ height: 'min(35rem, calc(100dvh - 6.5rem))' }}
           >
             <div className="relative overflow-hidden bg-[linear-gradient(135deg,#0b101b_0%,#16233a_70%,#1e3a5f_100%)] px-4 py-3.5 text-white">

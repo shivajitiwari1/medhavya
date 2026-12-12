@@ -26,17 +26,17 @@ interface ProductPreviewProps {
 }
 
 const shell =
-  'relative overflow-hidden rounded-2xl border border-white/10 bg-[#080c14] shadow-[0_36px_90px_-45px_rgba(0,0,0,0.95)]'
+  'product-preview relative overflow-hidden rounded-2xl border border-white/10 bg-[#080c14] shadow-[0_36px_90px_-45px_rgba(0,0,0,0.95)]'
 
 const panel = 'rounded-lg border border-white/[0.07] bg-white/[0.025]'
 const tinyLabel =
   'font-mono text-[0.45rem] uppercase tracking-[0.16em] text-slate-400 sm:text-[0.5rem]'
 const tinyText = 'text-[0.58rem] leading-relaxed text-slate-300 sm:text-[0.62rem]'
 
-function Chrome({ url, label }: { url: string; label: string }) {
+function Chrome({ url, label, className }: { url: string; label: string; className?: string }) {
   return (
     <>
-      <div className="flex items-center gap-2 border-b border-white/[0.06] bg-white/[0.025] px-3 py-2">
+      <div className={cn('flex items-center gap-2 border-b border-white/[0.06] bg-white/[0.025] px-3 py-2', className)}>
         <div className="flex items-center gap-1.5">
           <span className="size-1.5 rounded-full bg-[#FF5F57] sm:size-2" />
           <span className="size-1.5 rounded-full bg-[#FFBD2E] sm:size-2" />
@@ -64,7 +64,7 @@ function Sidebar({ active }: { active: 'overview' | 'inventory' | 'leads' | 'doc
   return (
     <aside className="hidden w-[92px] shrink-0 border-r border-white/[0.06] bg-white/[0.015] p-2.5 sm:block">
       <div className="flex items-center gap-1.5 px-1">
-        <span className="flex size-5 items-center justify-center rounded-md bg-gradient-to-br from-orange-400 to-orange-600 text-white">
+        <span className="flex size-5 items-center justify-center rounded-md bg-gradient-to-br from-orange-400 to-orange-600 text-brand-ink">
           <span className="font-display text-[0.6rem] font-bold">M</span>
         </span>
         <span className="truncate font-display text-[0.6rem] font-semibold text-slate-200">
@@ -101,17 +101,17 @@ function OverviewPreview() {
   return (
     <div className="flex">
       <Sidebar active="overview" />
-      <div className="min-w-0 flex-1 p-2.5 sm:p-3.5">
+      <div className="min-w-0 flex-1 p-3 sm:p-3.5">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="font-display text-[0.78rem] font-semibold text-slate-100 sm:text-sm">
+            <p className="font-display text-sm font-semibold text-slate-100">
               Business overview
             </p>
-            <p className="mt-0.5 text-[0.48rem] text-slate-400 sm:text-[0.52rem]">
-              Sample workspace · product preview
+            <p className="mt-0.5 text-xs text-slate-400 sm:text-[0.62rem]">
+              Sample workspace
             </p>
           </div>
-          <span className="flex items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 font-mono text-[0.42rem] uppercase tracking-[0.12em] text-emerald-400">
+          <span className="hidden items-center gap-1 rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 font-mono text-[0.5rem] uppercase tracking-[0.12em] text-emerald-400 sm:flex">
             <span className="size-1 rounded-full bg-emerald-400" /> Synced
           </span>
         </div>
@@ -124,13 +124,13 @@ function OverviewPreview() {
           ].map(({ label, value, icon: Icon, note }) => (
             <div key={label} className={cn(panel, 'px-2 py-1.5')}>
               <div className="flex items-center justify-between">
-                <p className={tinyLabel}>{label}</p>
-                <Icon size={9} className="text-orange-400" />
+                <p className="text-[0.65rem] leading-tight text-slate-300 sm:text-[0.58rem]">{label}</p>
+                <Icon size={9} className="hidden shrink-0 text-orange-400 sm:block" aria-hidden="true" />
               </div>
-              <p className="mt-0.5 font-display text-sm font-semibold leading-none text-white sm:text-base">
+              <p className="mt-1 font-display text-base font-semibold leading-none text-white">
                 {value}
               </p>
-              <p className="mt-0.5 font-mono text-[0.4rem] uppercase tracking-wider text-slate-400">
+              <p className="mt-0.5 hidden font-mono text-[0.5rem] uppercase tracking-wider text-slate-400 sm:block">
                 {note}
               </p>
             </div>
@@ -140,29 +140,28 @@ function OverviewPreview() {
         <div className="mt-2 grid gap-1.5 sm:grid-cols-[1.15fr_0.85fr]">
           <div className={cn(panel, 'p-2')}>
             <div className="flex items-center justify-between">
-              <p className={tinyLabel}>Sales activity</p>
-              <span className="rounded-full bg-orange-400/10 px-1.5 py-0.5 font-mono text-[0.38rem] uppercase tracking-wider text-orange-300">
+              <p className="text-xs font-medium text-slate-200">Sales activity</p>
+              <span className="rounded-full bg-orange-400/10 px-1.5 py-0.5 text-[0.65rem] text-orange-300">
                 Orders
               </span>
             </div>
-            <div className="mt-2 flex h-14 items-end gap-1.5 sm:h-16">
+            <div className="mt-2 flex h-14 items-end gap-1.5 sm:h-16" role="img" aria-label="Sample order volume across seven days">
               {orderBars.map((height, index) => (
-                <div key={index} className="flex flex-1 flex-col justify-end gap-1">
-                  <div
-                    className="rounded-sm bg-gradient-to-t from-orange-600/80 to-orange-400/90"
-                    style={{ height: `${height}%` }}
-                  />
-                </div>
+                <div
+                  key={index}
+                  className="flex-1 rounded-sm bg-gradient-to-t from-orange-600/80 to-orange-400/90"
+                  style={{ height: `${height}%` }}
+                />
               ))}
             </div>
-            <div className="mt-1 flex justify-between font-mono text-[0.38rem] text-slate-400">
+            <div className="mt-1 grid grid-cols-7 gap-1.5 text-center font-mono text-[0.65rem] text-slate-300" aria-hidden="true">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, index) => (
                 <span key={`${day}-${index}`}>{day}</span>
               ))}
             </div>
           </div>
 
-          <div className={cn(panel, 'p-2')}>
+          <div className={cn(panel, 'hidden p-2 sm:block')}>
             <div className="flex items-center justify-between">
               <p className={tinyLabel}>AI automation</p>
               <Bot size={10} className="text-orange-400" />
@@ -425,7 +424,7 @@ function DocumentPreview() {
               <ScanLine size={9} className="text-orange-400" />
             </div>
             <div className="mt-1.5 rounded-md border border-white/[0.06] bg-white p-2 text-slate-800">
-              <p className="font-mono text-[0.34rem] uppercase tracking-wider text-slate-400">Sample invoice</p>
+              <p className="font-mono text-[0.34rem] uppercase tracking-wider text-slate-600">Sample invoice</p>
               <p className="mt-1 font-display text-[0.5rem] font-bold">Supplier name</p>
               <div className="mt-2 space-y-1">
                 <div className="h-1 w-3/4 rounded bg-slate-200" />
@@ -434,7 +433,7 @@ function DocumentPreview() {
               </div>
               <div className="mt-2 grid grid-cols-3 gap-1 border-t border-slate-200 pt-1.5">
                 {['Item', 'Qty', 'Rate'].map((label) => (
-                  <span key={label} className="font-mono text-[0.32rem] uppercase text-slate-400">{label}</span>
+                  <span key={label} className="font-mono text-[0.32rem] uppercase text-slate-600">{label}</span>
                 ))}
               </div>
               <div className="mt-1 space-y-1">
@@ -515,12 +514,12 @@ export default function ProductPreview({
 
   return (
     <figure className={cn(shell, className)} aria-label={label ?? 'Medhavya product dashboard preview'}>
-      <Chrome url={chrome.url} label={chrome.label} />
+      <Chrome url={chrome.url} label={chrome.label} className={variant === 'overview' ? 'hidden sm:flex' : undefined} />
       {variant === 'overview' && <OverviewPreview />}
       {variant === 'stockflow' && <StockFlowPreview />}
       {variant === 'lead-assistant' && <LeadAssistantPreview />}
       {variant === 'document-ai' && <DocumentPreview />}
-      <figcaption className="border-t border-white/[0.06] bg-white/[0.015] px-3 py-1.5 font-mono text-[0.4rem] uppercase tracking-[0.14em] text-slate-400">
+      <figcaption className={cn('border-t border-white/[0.06] bg-white/[0.015] px-3 py-1.5 font-mono uppercase tracking-[0.14em] text-slate-400', variant === 'overview' ? 'text-[0.6rem] sm:text-[0.5rem]' : 'text-[0.4rem]')}>
         Product preview · sample data · not a live account
       </figcaption>
     </figure>

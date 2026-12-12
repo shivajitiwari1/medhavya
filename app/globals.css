@@ -1,15 +1,15 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-:where(.light) :is(.text-orange-300, .text-orange-300\/80, .text-orange-200\/80) {
+:where(.light) :is(.text-orange-300, .text-orange-300\/80, .text-orange-200\/80):not(:where(.product-preview *)) {
   color: var(--accent-orange);
 }
 
-:where(.light) :is(.text-emerald-400, .text-emerald-500) {
+:where(.light) :is(.text-emerald-400, .text-emerald-500):not(:where(.product-preview *)) {
   color: #065f46;
 }
 
-:where(.light) .text-sky-300 {
+:where(.light) .text-sky-300:not(:where(.product-preview *)) {
   color: #075985;
 }
 
@@ -18,6 +18,7 @@
   --color-brand-deep: #ea580c;
   --color-brand-glow: #fb923c;
   --color-brand-navy: #1e3a5f;
+  --color-brand-ink: #210d04;
 
   --font-display: var(--font-geist-sans), system-ui, sans-serif;
   --font-body: var(--font-geist-sans), system-ui, sans-serif;
@@ -317,7 +318,7 @@
 
   .btn-primary {
     background: linear-gradient(135deg, #fb923c 0%, #f97316 45%, #ea580c 100%);
-    color: #210d04;
+    color: var(--color-brand-ink);
     box-shadow: 0 14px 34px -16px rgba(249, 115, 22, 0.7);
   }
 

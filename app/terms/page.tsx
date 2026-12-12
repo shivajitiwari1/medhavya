@@ -71,12 +71,12 @@ export default function TermsPage() {
 
           <section>
             <h2 className="text-xl font-display font-semibold text-[var(--text-primary)] mb-3">9. Contact</h2>
-            <p>For questions about these terms, contact <a href="mailto:shivajitiwari@medhavya.com" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep">shivajitiwari@medhavya.com</a>.</p>
+            <p>For questions about these terms, contact <a href="mailto:shivajitiwari@medhavya.com" className="text-[var(--accent-orange)] underline underline-offset-4 hover:underline-offset-2">shivajitiwari@medhavya.com</a>.</p>
           </section>
         </div>
 
         <div className="mt-8 border-t border-[var(--border-glass)] pt-5">
-          <Link href="/" className="text-brand-orange underline underline-offset-4 hover:underline-offset-2 hover:text-brand-deep text-sm">← Back to Home</Link>
+          <Link href="/" className="text-[var(--accent-orange)] underline underline-offset-4 hover:underline-offset-2 text-sm">← Back to Home</Link>
         </div>
       </div>
     </div>

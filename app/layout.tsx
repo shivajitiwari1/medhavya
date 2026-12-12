@@ -245,6 +245,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <JsonLd data={organizationSchema} />
       </head>
       <body
+        id="top"
         className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
       >
         <ClientProviders>

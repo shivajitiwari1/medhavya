@@ -83,3 +83,17 @@ Playwright measured 38 sitemap pages at all five widths against local production
 - All five Playwright scenarios passed against the local production build in Chrome. The suite checked 38 indexed pages at 360, 768, 1024 and 1440 pixels. The 10 axe scans reported zero violations.
 - Playwright exercised navigation, portfolio controls, the consultation and demo forms, the private lead workflow and API validation. Form tests used mock mail and synthetic records. Production delivery and live lead storage were outside the local test coverage.
 - The first GitHub Actions run passed the dependency audit, TypeScript, ESLint, build and transfer budget checks. Its browser step failed because the runner lacked Playwright's Chromium executable. CI now installs Chromium and its system dependencies before running the suite.
+
+## Live design review (12 December 2026)
+
+- Reviewed `medhavya.com` and `medhavya.vercel.app` in Chrome. Each URL received 96 layout checks across 12 representative routes, light and dark themes and widths from 320 to 1920 pixels. No tested page had horizontal overflow or a missing heading. The URLs serve different stylesheet assets and produced the same measured layout and accessibility findings.
+- Axe ran on 12 routes at 390px and 1440px in both themes for each URL. It found contrast failures in 20 of the 48 scans on each URL across seven routes. Examples include white text on orange at 2.80:1, dark orange within the dashboard preview at 2.27:1, and light-theme blog labels as low as 3.02:1. Normal-sized text requires 4.5:1. Automated checks do not establish full accessibility coverage.
+- At 390px, the first Contact and Book a Demo inputs sat 1,387px and 2,097px from the top. The assistant covered 29 × 34 pixels of the first portfolio card's Live Preview link at the sampled scroll position. The homepage Sales Activity chart rendered all seven bars at zero height. The mobile menu, Escape focus return, theme toggle and ERP filter worked on both URLs.
+- Prioritize contrast, reposition fixed controls around content, bring enquiry forms earlier on mobile and simplify the dashboard preview at phone widths. This was a read-only review of the live UI. Forms were not submitted.
+
+## Design fixes and Directors page (12 December 2026)
+
+- At 390px, the first Contact field moved from 1,387px to 455px and the first Book a Demo field moved from 2,097px to 931px. The demo hero links directly to the form. Ask Medha is in the mobile header, and WhatsApp is in the menu. A Chrome hit test confirmed the sampled portfolio Live Preview link was clear of the controls. The homepage sample chart rendered seven visible bars.
+- Axe found zero text-contrast violations in 52 local scans covering 13 routes at 390px and 1440px in both themes. The standard browser suite checked 39 indexed routes at 360px, 768px, 1024px and 1440px. All seven scenarios passed, including keyboard return from the assistant, portfolio controls, form submission with mock mail and synthetic records, and the new portrait crop.
+- `/directors` includes a responsive crop of the supplied portrait and a profile based on the résumé dated 9 December 2026. The profile uses the résumé's professional headline. The About page, company footer and sitemap link to the page.
+- ESLint, TypeScript, the production build and all 16 existing transfer budgets passed. Verification used the local production build. Hosted mail delivery and the rest of the site's accessibility require separate checks.

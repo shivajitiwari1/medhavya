@@ -43,15 +43,15 @@ export default function Hero() {
           </nav>
         </div>
 
-        <figure className="intro-visual min-w-0">
+        <div className="intro-visual min-w-0">
           <ProductPreview variant="overview" label="Sample Medhavya business dashboard" />
-          <figcaption className="mt-3 text-sm text-[var(--text-muted)]">
+          <p className="mt-3 text-sm text-[var(--text-muted)]">
             Sample operations dashboard
             <Link href="/products/stockflow" className="ml-3 font-medium text-[var(--accent-orange)] underline underline-offset-4">
               Explore StockFlow
             </Link>
-          </figcaption>
-        </figure>
+          </p>
+        </div>
       </div>
     </section>
   )

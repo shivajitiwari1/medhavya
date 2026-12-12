@@ -37,7 +37,7 @@ export default function FAQPage() {
 
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-8 text-center lg:mb-10">
-          <span className="text-brand-orange font-semibold text-sm uppercase tracking-widest">FAQ</span>
+          <span className="text-[var(--accent-orange)] font-semibold text-sm uppercase tracking-widest">FAQ</span>
           <h1 className="text-5xl font-display font-bold text-[var(--text-primary)] mt-3 mb-5">
             Frequently Asked <span className="text-gradient">Questions</span>
           </h1>
@@ -50,9 +50,9 @@ export default function FAQPage() {
               key={i}
               className="glass rounded-xl group"
             >
-              <summary className="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-[var(--text-primary)] hover:text-brand-orange transition-colors list-none">
+              <summary className="flex items-center justify-between px-6 py-5 cursor-pointer font-semibold text-[var(--text-primary)] hover:text-[var(--accent-orange)] transition-colors list-none">
                 {faq.question}
-                <span className="ml-4 text-brand-orange flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
+                <span className="ml-4 text-[var(--accent-orange)] flex-shrink-0 text-xl leading-none group-open:rotate-45 transition-transform duration-200">+</span>
               </summary>
               <div className="px-6 pb-5 text-[var(--text-muted)] text-sm leading-relaxed">
                 {faq.answer}
@@ -66,14 +66,14 @@ export default function FAQPage() {
           <p className="text-[var(--text-muted)] text-sm mb-6">Book a free consultation and we&apos;ll answer your questions.</p>
           <Link
             href="/book-demo"
-            className="inline-flex items-center gap-2 bg-brand-orange hover:bg-brand-deep text-white font-semibold px-8 py-3 rounded-xl transition-colors"
+            className="btn btn-primary"
           >
             Book a Free Demo
           </Link>
         </div>
 
         <div className="mt-8 border-t border-[var(--border-glass)] pt-5">
-          <Link href="/" className="text-brand-orange hover:underline text-sm">← Back to Home</Link>
+          <Link href="/" className="text-[var(--accent-orange)] underline underline-offset-4 text-sm">← Back to Home</Link>
         </div>
       </div>
     </div>
