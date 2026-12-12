@@ -37,5 +37,8 @@ jobs:
       - name: Run transfer budget checks
         run: npm run verify:budgets
 
+      - name: Install Chromium for Playwright
+        run: npx playwright-core install --with-deps chromium
+
       - name: Run Playwright tests
         run: npm test

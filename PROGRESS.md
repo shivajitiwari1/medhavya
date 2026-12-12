@@ -108,5 +108,5 @@
 
 ## GitHub and Vercel release (12 December 2026)
 
-- Prepared `main` in `shivajitiwari1/medhavya` as the production source for the existing Medhavya Vercel project.
+- Published `main` in `shivajitiwari1/medhavya` and deployed commit `858f8ac` to the existing Vercel project at `https://medhavya.vercel.app` from a clean GitHub checkout. Vercel requires GitHub write or admin access to switch the project's automatic deployment source.
 - Lint, TypeScript, the production build, transfer budgets and all five Playwright scenarios passed. The npm advisory check reported zero vulnerabilities. See [Audit report](AUDIT_REPORT.md#github-and-vercel-release-12-december-2026) for coverage.
