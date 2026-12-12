@@ -109,3 +109,9 @@ Playwright measured 38 sitemap pages at all five widths against local production
 - The AI Lead Assistant hero uses the supplied AI Lead Gen landing-page capture with a top-aligned crop and a link to the full image. The original image bytes match the supplied PNG.
 - Chrome verified the image in the right column at 1440px and stacked below the content at 390px. The full image returned HTTP 200, and StockFlow kept its own preview. Lint, TypeScript, the production build, 16 transfer budget checks and all eight browser scenarios passed locally.
 - The authenticated Vercel team can publish to `medhavya.vercel.app`. Vercel denied access to `medhavya.com` in that team.
+
+## GitHub main sync and Vercel release (12 December 2026)
+
+- Re-ran the local release checks on Node.js 24.21.0 at commit `079c3c4`. ESLint, TypeScript and the Next.js production build passed; the build generated 79 static pages. All 16 transfer budgets passed, `npm audit --audit-level=moderate` reported zero vulnerabilities, and all 8 Playwright scenarios passed against the local production build.
+- Replaced the unreachable `shivajitiwariint-AI/medhavya` origin with the requested `shivajitiwari1/medhavya` and published `main` at `079c3c4`, two commits ahead of the previous remote head `438a986`.
+- Deployed the same source to the existing Vercel project with the CLI. Live checks and deployment identifiers are recorded below.

@@ -127,3 +127,9 @@
 
 - Replaced the hero mockup with the supplied AI Lead Gen website screenshot. The preview preserves its desktop placement and stacks on phones. A link opens the full capture.
 - Passed lint, type checking, the production build, transfer budget checks and all eight Playwright scenarios. See [Audit report](AUDIT_REPORT.md#ai-lead-assistant-hero-screenshot-12-december-2026) for coverage.
+
+## GitHub main sync and Vercel release (12 December 2026)
+
+- Replaced the unreachable `shivajitiwariint-AI/medhavya` origin with `shivajitiwari1/medhavya` and published `main` at `079c3c4`, two commits ahead of the previous remote head `438a986`.
+- Re-ran local release checks before publishing: lint, type checking, the 79-page production build, 16 transfer budgets, zero-vulnerability npm audit and all eight Playwright scenarios passed. See [Audit report](AUDIT_REPORT.md#github-main-sync-and-vercel-release-12-december-2026) for coverage.
+- Deployed the same source to the existing `medhavya` Vercel project and verified the live site. Deployment identifiers and live checks are recorded in the audit report.
